@@ -52,8 +52,10 @@ def boxed(L, words, x, y, em, z, behind=False, tone='white', turn=0):
 def round_body(L, words, y=None):
     """The words run round his body like a belt, each when it is said."""
     if not words: return
-    radius = .62; total = sum(s.width(w[0], 'bold', -.045) for w in words) + .22 * (len(words) - 1); size = min(.125, .80 / total); low = y or min(BOTTOM - .02, max(.655, L.chin + .15))
-    L.circle(words, .5, low - radius / L.ratio, radius, 0, size, .10, how='glide', together=False, font='tightbold')
+    from .reading import rows
+    long = lambda v: sum(s.width(w[0], 'bold', -.045) for w in v) + .22 * (len(v) - 1); lines = rows(words, 1, 2) if len(words) > 3 and .80 / long(words) < .062 else [words]
+    radius = .62; size = min(.125 if len(lines) == 1 else .085, .80 / max(long(v) for v in lines)); low = y or min(BOTTOM - .02, max(.655, L.chin + .15)); low = min(BOTTOM - .015, low + .025 * (len(lines) - 1))
+    for n, line in enumerate(lines): L.circle(line, .5, low - (len(lines) - 1 - n) * 1.08 * size / L.ratio - radius / L.ratio, radius, 0, size, .10, how='glide', together=False, font='bold')          # a long line in two rows: one would be too thin to read
     for p in L.pieces:
         if p['kind'] == 'word' and p['circle']: p.update(shade=.55, sound='tick')
 

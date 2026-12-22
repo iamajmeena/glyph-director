@@ -29,7 +29,7 @@ def arrange(lines, keys, feels, wishes):
         if part == 'cone' and count < 3: part = 'wave'
         if part in ('smile', 'tilt') and count < 2: part = 'swing'
         if part in recent[-1:]: part = next(p for p in ('swing', 'tiny', 'halo', 'ribbon') if p not in recent[-2:])
-        part = wishes[i].get('part') or part; zone = {PARTS[part][0]} | ({'side'} if part == 'hero' or part == 'wave' and count > 1 else set()); new = wishes[i].get('scene', fresh) or not i or bool(zone & taken)
+        part = wishes[i].get('part') or part; zone = {PARTS[part][0]} | ({'side'} if part == 'hero' or part == 'wave' and count > 1 else set()); new = wishes[i].get('scene', fresh) or not i or bool(zone & taken) or part in ('smile', 'tilt') and 'side' in taken          # curved rows would run through the words beside him
         taken = zone if new else taken | zone; result.append((part, bool(new))); recent.append(part); fresh = False; at += 1
     return result
 
@@ -96,6 +96,15 @@ class Stage:
         x = (x0 + x1 - sum(wide) - gap * (len(words) - 1)) / 2 if middle or spread and len(words) == 1 else x0
         for w, v in zip(words, wide): self.text(w, x + v / 2, y, size * k, z, font='thin', track=-.07, glow=.38); x += v + gap
 
+    def column(self, words, x, y, em, wide, z=0):
+        """Rows of two or three words beside him, straight under each other and as large as the free wall allows: a whole sentence to read, not a staircase of single words."""
+        if not words: return
+        from .reading import rows
+        long = lambda row: sum(s.width(w[0], 'type', -.05) for w in row) + .24 * (len(row) - 1); lines = max((rows(words, 1, n) for n in range(1, 5)), key=lambda some: round(min(1.4 * em, wide / max(long(v) for v in some)), 3) - .002 * len(some)); size = min(1.4 * em, wide / max(long(v) for v in lines))
+        for n, row in enumerate(lines):
+            at = x
+            for w in row: v = s.width(w[0], 'type', -.05) * size; self.text(w, at + v / 2, y + n * .98 * size / self.ratio, size, z, font='type', track=-.05); at += v + .24 * size
+
 
 def stage(L, part, key, rest, tone, i, mates=()):
     """Put the pieces of one line into the room."""
@@ -124,10 +133,10 @@ def stage(L, part, key, rest, tone, i, mates=()):
         x0, x1 = side; wide = x1 - x0; y = max(TOP + .08, L.y - .10) + (.10 if 'halo' in mates and part != 'tiny' else 0)
         if part == 'tiny':
             em = min(.082, .88 * wide / max(2.2, max(s.width(w[0], 'thin', -.07) for w in words) + .8))
-            for n, w in enumerate(words): L.text(w, x0 + .12 * wide + (0, .55, .22, .85)[n % 4] * em, y + n * .78 * em / r, em, .06, font='thin', track=-.07, align=-1, glow=.38)
+            L.column(words, x0 + .02, y, em, wide - .03, .06)
         elif part == 'side':
             _, foot = L.gold(big, x0, y - .055, min(.62, wide + .45 * L.rx), .13, -.08, 'slide', tone, align=-1, behind=True); em = min(.058, .70 * wide / (max((s.width(w[0], 'thin', -.07) for w in rest), default=1) + .8))
-            for n, w in enumerate(rest): L.text(w, x0 + .30 * wide + (0, .5, .2, .8)[n % 4] * em, foot + (1.0 + n * .78) * em / r, em, .05, font='thin', track=-.07, align=-1, glow=.38)
+            L.column(rest, x0 + .02, foot + 1.35 * em / r, em, wide - .03, .05)
         elif part == 'pair':
             em = L.fit(' '.join(w[0] for w in rest) or 'a', 'bold', .8 * wide, .105)
             below = rest and rest[0][1] > big[0][1]; _, foot = L.gold(big, x0, y - .02 if below else y + .018, wide + .03, .13, .08, 'grow', tone, align=-1, shine=True)
@@ -137,7 +146,7 @@ def stage(L, part, key, rest, tone, i, mates=()):
             for n, w in enumerate(before[:3]): y += (1.02 if n else .85) * em * 1.35 * .86 / r; L.text(w, x0 + (0, .20, .08)[n] * wide, y, em, z + .03 * n, 'fly', font='tall', tall=1.35, track=-.02, align=-1)
             half = .27 * wide; c = L.at(x0 + .18 * wide + half, y + .025 + half / r, z + .1); far = L.at(min(.80, L.x + .02), BOTTOM - .06, z + .1); stay = L.until - big[0][1]
             L.add(dict(kind='plate', text=big[0][0], start=big[0][1], end=L.until, spot=c, size=half * L.u(z + .1), roll=.75 if stay > 1.25 else 0, to=None if any(PARTS[m][0] == 'low' for m in mates) else far[:2], behind=False)); em = .06
-            for n, w in enumerate(after): L.text(w, x0 + .30 * wide + .4 * n * em, y + .025 + 2 * half / r + .052 + n * .8 * em / r, em, z, font='thin', track=-.07, align=-1, glow=.38)
+            L.column(after, x0 + .02, y + .025 + 2 * half / r + .052, em, wide - .03, z)
     elif part in ('smile', 'tilt'):
         rows = [words[:max(1, len(words) // 2)], words[max(1, len(words) // 2):]] if part == 'smile' or len(words) < 3 else [words[:-2], [words[-2]], [words[-1]]] if len(words) > 3 else [[w] for w in words]
         if part == 'smile': a, b = L.at(-.12, L.chin + .02, -.05), L.at(1.12, L.chin + .02, -.05); L.add(dict(kind='strip', start=L.start - .02, end=L.until, spot=(0, 0, -.05), band=(a[0], b[0], a[1], .15 * L.u(-.05)), behind=True))
@@ -150,7 +159,7 @@ def stage(L, part, key, rest, tone, i, mates=()):
         if part == 'wave':
             deep = L.crown - TOP < .13; L.gold(big, .5, top, 1 - 2 * WALL, high + (.05 if deep else 0), -.06, 'wave', tone, behind=True)
             em = min(.070, max(.03, (side[1] - LEFT - .02) / (max((s.width(w[0], 'thin', -.07) for w in rest), default=1) + .8))); y = L.y + .02
-            for n, w in enumerate(rest): L.text(w, LEFT + .02 + (0, .5, .2, .8)[n % 4] * em, y + n * .78 * em / r, em, .05, font='thin', track=-.07, align=-1, glow=.38)
+            L.column(rest, LEFT + .02, y, em, max(.24, L.x - L.rx - .035 - LEFT - .02), .05)
         else:
             z = -.06; piece, y = L.gold(big, LEFT, top + .02, .36, high * .9, z, 'wave', tone, align=-1, behind=True); wide = s.width(piece['text'], 'tall', .022) * piece['size'] / L.u(z); x = LEFT + wide + .012; mid = (top + .02 + y) / 2; up, down = L.at(1.12, mid - .085, z), L.at(1.12, mid + .055, z); a = L.at(x, mid, z); begin = rest[0][1] - .1 if rest else big[-1][2]
             L.add(dict(kind='cone', start=begin, end=L.until, spot=(0, 0, z), corners=(a[:2], up[:2], down[:2]), dot=.0165 * L.u(z), behind=True)); angle = math.degrees(math.atan2(up[1] - a[1], up[0] - a[0])); at = x + .055
@@ -209,6 +218,7 @@ def build(edit, touches=lambda a, b: {}, look=None):
             'scene_id': f'scene_{i + 1:04d}', 'caption_id': f'scene_{i + 1:04d}_r1', 'row': 0, 'shot': part, 'start_frame': start + ctx['timeline_start'], 'end_frame': max(start + 2, round(until * fps)) + ctx['timeline_start'], 'scene': {'behind': part in look.BEHIND, 'length': 1, 'elements': [{'hero_index': 0, 'word_frames': [[round(line[key or 0][1] * fps) - start, round(line[key or 0][2] * fps) - start]]}], 'effect': {k: v for k, v in (('mood', 'mono' if feels[i] == 'bad' else ''), ('opening', 'flash' if wish.get('opening') else '')) if v}}})
     if getattr(look, 'FULL_WISHES', False): scene['wishes'] = edit['lines']
     if hasattr(look, 'finish'): look.finish(scene, clips, finish)
+    if edit.get('style') != 'youtube': rescue(scene, edit, lines)
     scene['own'] = edit.get('grade') != 'style'; scene['lit'] = []             # the owner: the video keeps its own colours; the light of the style comes only for a moment, where the line means something bad
     for a, b in scene['bad']:
         if not scene['lit'] or a - scene['lit'][-1][1] > 4: scene['lit'].append((a, min(b, a + 2.4)))
@@ -247,6 +257,52 @@ def small_sounds(scene, clips, fps):
 def eval_fps(value):
     from .captions import fps_fraction
     return fps_fraction(value)
+
+
+def reach(p, scene, size):
+    """(seconds, points): where a settled word stands on the screen, or None for one that is gone before."""
+    nexts = [k for k, _, _ in scene['keys'] if k > p['start'] + .12]; t = min(p['end'] - .16, p['start'] + .6, nexts[0] - .02 if nexts else 1e9); view = s.view_at(scene['keys'], t); points = []
+    if t < p['start']: return None
+    for outline, spot, k in s.letters_of(p)[0]:
+        m = s._flat(*s._matrix(p, spot, s.move('', 1, 0, 1), view, size), view, size); b = outline.getBounds()
+        if m: points += [m.mapXY(x, y) for x in (b.left(), b.centerX(), b.right()) for y in (b.top(), b.centerY(), b.bottom())]
+    return (t, view, [(q.x() / size[0], q.y() / size[1]) for q in points]) if points else None
+
+
+def rescue(scene, edit, lines):
+    """The last look before a person sees it: a sentence that ended on the face or outside the frame (a very near, very low or very high face leaves no room where the style wants it) moves as a whole
+    to the larger free part, under the chin or over the hair, and becomes smaller if it must. A sentence that is not better afterwards stays as it was."""
+    for p in scene['pieces']:
+        if p['kind'] == 'word' and p['size'] < .02: p['size'] = .05                # there was no room at all where the style wanted it
+    if edit.get('track'):                                                       # a face that already fills the frame is not pushed closer still
+        x0, _, x1, _ = typical([b for b in during(edit['track'], -1, 1e9)]); near = max(1.0, .60 / max(.05, x1 - x0)); scene['keys'] = [(k, (min(v[0], near), *v[1:]), cut) for k, v, cut in scene['keys']]
+    wrong = faults(scene, edit)
+    if not wrong: return
+    ratio = edit['context']['height'] / edit['context']['width']; size = (900, round(900 * ratio)); starts = [line[0][1] for line in lines]
+    for i, begin in enumerate(starts):
+        stop = starts[i + 1] - .05 if i + 1 < len(starts) else 1e9; bad = [w for w in wrong if begin - .2 <= w[0] < stop]
+        if not bad: continue
+        group = [p for p in scene['pieces'] if begin - .2 <= p['start'] < stop and (not p.get('behind') or p.get('circle')) and isinstance(p.get('spot'), tuple) and p['kind'] not in ('card', 'float', 'page')]; seen = [v for v in (reach(p, scene, size) for p in group if p['kind'] == 'word') if v]
+        if not seen: continue
+        t, view, _ = seen[-1]; points = [q for v in seen for q in v[2]]; x0, x1, y0, y1 = min(q[0] for q in points), max(q[0] for q in points), min(q[1] for q in points), max(q[1] for q in points); boxes = during(edit.get('track') or [], t - .3, t + .3); rooms = [(TOP, .755)]
+        if boxes:
+            cx, cy, rx, ry = head(typical(boxes)); top, foot = (s.on_screen((cx, (cy + n * ry) * ratio, 0), view, ratio)[1] for n in (-1, 1)); rooms = [(max(TOP, foot + .02), .755), (TOP, min(.70, top - .015))]
+        wide, high = max(.01, x1 - x0), max(.01, y1 - y0); fit = lambda r: min(1, (.89 - LEFT) / wide, max(0, r[1] - r[0]) / high); mid = ((x0 + x1) / 2, (y0 + y1) / 2); before = [dict(p) for p in group]
+        cost = lambda some: sum(3 if 'face' in w[1] else 1 for w in some)          # a word on the face is worse than one near the edge
+        ways = sorted(rooms, key=lambda r: -(fit(r) + (.12 if r is rooms[0] else 0)))
+        if boxes and any('face' in w[1] for w in bad): ways.append((TOP, max(TOP + .10, min(cy - .55 * ry, TOP + .16))))          # no room at all: over the hair, never over the mouth
+        for n, room in enumerate(ways):
+            k = fit(room)
+            if k < .22: continue
+            x = min(.89 - k * wide / 2, max(LEFT + k * wide / 2, mid[0])); y = min(room[1] - k * high / 2, max(room[0] + k * high / 2, mid[1]))
+            for p in group:
+                here = s.on_screen(p['spot'], view, ratio); near = s.on_screen((p['spot'][0] + .01, p['spot'][1], p['spot'][2]), view, ratio)[0] - here[0] or .01; to = (x + (here[0] - mid[0]) * k, y + (here[1] - mid[1]) * k)
+                p['spot'] = (p['spot'][0] + (to[0] - here[0]) * .01 / near, p['spot'][1] + (to[1] - here[1]) * ratio * .01 / near, p['spot'][2])
+                if isinstance(p.get('size'), (int, float)): p['size'] *= k
+                if isinstance(p.get('box'), tuple): p['box'] = tuple(v * k for v in p['box'])
+                if p.get('circle'): p['circle'] = (p['circle'][0] * k, *p['circle'][1:]); p['behind'] = False
+            if cost([w for w in faults(scene, edit) if begin - .2 <= w[0] < stop]) < cost(bad) or n == 2: break
+            for p, old in zip(group, before): p.clear(); p.update(old)
 
 
 def faults(scene, edit):

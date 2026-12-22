@@ -74,4 +74,11 @@ class Spelling(unittest.TestCase):
         for hindi, roman in (('नहीं', 'nahi'), ('स्कूल', 'school'), ('लोगों', 'logon'), ('काम', 'kaam'), ('पहले', 'pehle'), ('बड़ा', 'bada'), ('क्योंकि', 'kyunki')): self.assertEqual(hinglish(hindi), roman)
 
 
+class FirstTime(unittest.TestCase):
+    def test_a_style_is_found_by_its_name(self):
+        from glyph_auto.captions import CaptionError
+        for said in ('night', 'Night Signal', 'night-signal', 'nigt signal'): self.assertEqual(reel.style_id(said), 'night')
+        with self.assertRaisesRegex(CaptionError, 'Night Signal'): reel.style_id('hollywood')
+
+
 if __name__ == '__main__': unittest.main()

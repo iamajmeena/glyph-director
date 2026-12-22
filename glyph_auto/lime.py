@@ -31,7 +31,7 @@ def arrange(lines, keys, feels, wishes):
         part, count = order[at % len(order)], len(words); has = keys[i] is not None and 3 <= len(words[keys[i]]) <= 11; digit = number_in(words)
         if (feels[i] or shows[i]) and has: part = 'poster'
         if any(.75 < amber.card_shape(v['file']) < 1.34 for v in wishes[i].get('pictures', ())) and count <= 5: part = 'label'          # a logo: the bar is made for it
-        elif digit is not None and not feels[i] and not shows[i]: part = 'count'
+        elif digit is not None and digit <= 3 and words[digit].strip('.,!?') != '0' and not feels[i] and not shows[i]: part = 'count'
         low = [p for p in fits if fits[p](count) and p not in recent[-1:] and (has or p != 'combo')] or ['glass']
         if part == 'poster' and not has or part in fits and (not fits[part](count) or part in recent[-1:] or part == 'combo' and not has) and not (part == 'label' and shows[i]): part = longest_ago(low, recent)
         said = [w.get('words') for w in wishes[max(0, i - 1):i + 1]]
@@ -96,7 +96,7 @@ def stage(L, part, key, rest, tone, i, mates=()):
         else: used = heavy_row(L, big, x0, x1, foot, min(room, .23), z, tone, True)
         tag = after if no_chest else after[:1]; side = x1 - (L.x + L.rx) - .01
         if tag:                                                                 # beside his head when there is room for readable letters, else over the upper corner of the green word
-            long = s.width(' '.join(w[0] for w in tag).upper(), 'geo', -.02) + .7; beside = side / long > .044; wide = side if beside else .52; em = min(.066, wide / long)
+            long = s.width(' '.join(w[0] for w in tag).upper(), 'geo', -.02) + .7; beside = side / long > .044; wide = side if beside else .82; em = min(.066, wide / long)
             sticker(L, tag, .895 - em * long / 2, foot - .010 if beside else foot - used + .004, em, z + .03, tone, 9, wide=wide, behind=True)
         if not no_chest: small_row(L, after[1:], .5, min(BOTTOM - .04, L.chin + .175), .070, .06, tone)
         crescent(L, strong[1] + .12)
@@ -109,7 +109,7 @@ def stage(L, part, key, rest, tone, i, mates=()):
         for w, k in zip(pair, sizes):
             half = s.width(w[0].upper(), FONT, TRACK) * em * k / 2; p = heavy(L, w, x + half, foot, em * k, tall, z + (.02 if w is strong else 0), tone if w is strong else 'white'); x += 2 * half + .05 * em
             if count: value = int(w[0].strip('.,!?%+₹$')); p['count'] = (max(9, 10 ** (len(str(value)))) - 1 if value == 0 else 0, value, .85)
-        lead = pair[0]; low = high * (1 if lead is strong else .74); sticker(L, tag, .5 if count else min(.5, left + .13), foot - low - .010, .062, z + .05, tone, 11, wide=.52 if count else .34)
+        lead = pair[0]; low = high * (1 if lead is strong else .74); sticker(L, tag, .5 if count else min(.5, left + .13), foot - low - .010, .062, z + .05, tone, 11, wide=.82 if count else .34)
         small_row(L, under, .5, foot + .040, .068, z + .02, tone)
     elif part == 'label':
         z = .08; y = min(BOTTOM - .06, L.chin + .13); wide, high = .74, .115; shown = L.slot if isinstance(L.slot, dict) else None; c = L.at(.5, y, z); u = L.u(z)

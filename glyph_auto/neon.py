@@ -52,11 +52,16 @@ def stage(L, part, key, rest, tone, i, mates=()):
         L.add(dict(kind='pixels', mode='run', start=max(0, at - .08), end=min(L.until, at + .75), spot=(0, 0, z + .002), box=(a[0], b[1], b[0], a[1]), hue=hue, behind=True, how=''))
         if rest: small(L, words, foot - em * tall * s.cap(font) / r - .020 if L.shows else min(BOTTOM - .055, L.chin + .165), hue, .062 if L.shows else .088)          # the whole sentence is typed; over the sign when a picture lies on the chest
     elif part == 'pill':
-        z = .09; y = min(BOTTOM - .10, L.chin + .15); wide, high = .74, .115; c = L.at(.5, y, z); u = L.u(z); shown = L.slot if isinstance(L.slot, dict) else None
+        z = .09; y = min(BOTTOM - .10, L.chin + .15); wide, high = .80, .115; shown = L.slot if isinstance(L.slot, dict) else None
+        x0 = .5 - wide / 2 + (.195 if shown else .055); x1 = .5 + wide / 2 - .20; long = lambda v: s.width(' '.join(w[0] for w in v), 'thin', -.03); rows = []
+        for v in (before, big, after):                                            # a long line breaks in two in a taller bar, small print is not read
+            if v is not big and len(v) > 2 and (x1 - x0) / long(v) < .042: from .reading import rows as even; rows += even(v, 1, 2); high += .026
+            elif v: rows.append(v)
+        c = L.at(.5, y, z); u = L.u(z)
         L.add(dict(kind='pixels', mode='ring', start=L.start, end=L.until, spot=(c[0], c[1], z - .02), box=(0, 0, min(.36, (y - L.chin - .012) * r) * u, 0), hue=hue, behind=False, how=''))
         L.add(dict(kind='pill', start=L.start, end=L.until, spot=c, box=(wide * u, high * r * u), icon=(shown or {}).get('file'), press=big[0][1] + .42, hue=hue, behind=False, how=''))
-        x0 = .5 - wide / 2 + (.195 if shown else .055); x1 = .5 + wide / 2 - .165; rows = [v for v in (before, big, after) if v]; sizes = [.088 if v is big else .050 for v in rows]
-        sizes = [min(e, (x1 - x0) / s.width(' '.join(w[0] for w in v), 'bold' if v is big else 'thin', -.03)) for e, v in zip(sizes, rows)]; total = sum(1.12 * e for e in sizes) / r; k = min(1, .100 / total); at = y - total * k / 2
+        sizes = [.088 if v is big else .050 for v in rows]
+        sizes = [min(e, (x1 - x0) / s.width(' '.join(w[0] for w in v), 'bold' if v is big else 'thin', -.03)) for e, v in zip(sizes, rows)]; total = sum(1.12 * e for e in sizes) / r; k = min(1, (high - .015) / total); at = y - total * k / 2
         for v, e in zip(rows, sizes):
             e *= k; font = 'bold' if v is big else 'thin'; at += 1.12 * e / r; x = x0
             for w in v: L.text((w[0][:1].upper() + w[0][1:] if v is big and w is v[0] else w[0], *w[1:]), x, at - .24 * e / r, e, z + .004, 'write', font=font, track=-.03, align=-1); x += s.width(w[0] + ' ', font, -.03) * e

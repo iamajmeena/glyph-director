@@ -23,7 +23,7 @@
 					Source = "Style",
 					Page = "Controls",
 					ControlGroup = 1,
-					Default = "BlackItalic",
+					Default = "Black Italic",
 				},
 				Size = InstanceInput {
 					SourceOp = "GlyphStyle1",
@@ -409,7 +409,7 @@
 					Inputs = {
 						Text = Input { Value = "it pays" },
 						Font = Input { Value = "Montserrat" },
-						Style = Input { Value = "BlackItalic" },
+						Style = Input { Value = "Black Italic" },
 						Size = Input { Value = 0.06875 },
 						Entrance = Input { Value = 11 },
 						Red = Input { Value = 0.858824 },

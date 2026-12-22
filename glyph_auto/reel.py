@@ -189,6 +189,14 @@ def render(edit, target, height=720, style=None, seconds=None, progress=print, c
     return own_video.render({'clips': clips}, edit['video'], edit['context'], target, edit.get('start', 0), progress, cancelled, tall=height, pictures_on_top=extras(edit, clips), broll=edit.get('broll', ()), cutouts=cutouts, sounds=effects, music=backing(edit, spoken, voice, sounds.breath(clips, fps)), level=level)
 
 
+def style_id(name):
+    """'Night Signal', 'night signal' and 'night' are the same style; a small typing slip is understood too."""
+    import difflib
+    names = {k: k for k in mixing.EDITS} | {v['name'].lower(): k for k, v in mixing.EDITS.items()}; asked = ' '.join(name.lower().replace('-', ' ').replace('_', ' ').split()); near = difflib.get_close_matches(asked, names, 1, .8)
+    if asked in names or near: return names[asked if asked in names else near[0]]
+    raise CaptionError(f'There is no style called "{name}". Choose one of: ' + ', '.join(v['name'] for v in mixing.EDITS.values()))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(prog='glyph_auto.reel', description='Edit a talking-head reel in one of the Glyph Motions styles.')
     sub = parser.add_subparsers(dest='do', required=True)
@@ -205,7 +213,8 @@ def main(argv=None):
             for key, e in mixing.EDITS.items(): print(f'{key:10} {e["name"]:15} {e["about"]}')
             return 0
         if args.do == 'plan':
-            if args.style not in mixing.EDITS: raise CaptionError('Unknown style. Choose one of: ' + ', '.join(mixing.EDITS))
+            args.style = style_id(args.style); path = Path(args.video)
+            if not path.is_file(): raise CaptionError(f'There is no file "{path.name}" at this place. Check the name and the folder.')
             edit = plan(args.video, args.style, args.language, args.start, args.seconds, say)
             out = Path(args.out or str(Path(args.video).with_suffix('')) + '.edit.json')
             rows = ',\n  '.join(json.dumps(line, ensure_ascii=False) for line in edit.pop('lines'))
@@ -222,7 +231,9 @@ def main(argv=None):
         for key in (args.styles.split(',') if args.styles else mixing.EDITS):
             print(render(edit, folder / f'{mixing.EDITS[key]["name"]}.mp4', args.height, key, args.seconds, lambda x: say(x) if str(x).startswith(('Checked', 'Please')) else None, cutouts), flush=True)
         return 0
-    except (CaptionError, OSError, json.JSONDecodeError) as problem:
+    except Exception as problem:
+        if type(problem).__module__.startswith('av'): print('Problem: This file cannot be read as a video. It may be damaged or not fully downloaded.', file=sys.stderr); return 2
+        if not isinstance(problem, (CaptionError, OSError, json.JSONDecodeError)): raise
         print('Problem:', problem, file=sys.stderr); return 2
 
 

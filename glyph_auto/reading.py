@@ -80,8 +80,9 @@ def put(L, words, y, most, room, z, how, font, track=0, limit=18, x=.5, up=False
     other: a second such area with more room, for a sentence that would be smaller than `small` in the first. Returns the pieces."""
     from . import space as s
     done = []; high = s.cap(font); lowest, deepest = area or (0, 1)
+    if deepest - lowest < .06: lowest, deepest = max(0, min(lowest, .70)), max(deepest, min(.77, lowest + .06), .06)          # a face that fills the frame leaves no room: a small sentence is better than none
     def best(group, top, foot):
-        found = (0, None)
+        found = (0, [' '.join(w[0] for w in group)]); foot = max(foot, top + .05)
         for many in (1, 2, 3):
             way = [' '.join(w[0] for w in r) for r in rows(group, 1, many)] if many > 1 else [' '.join(w[0] for w in group)]
             em = min(most, *(room / max(.05, s.width(v, font, track)) for v in way), (foot - top) * L.ratio / (high + .24 + (len(way) - 1) * pitch))

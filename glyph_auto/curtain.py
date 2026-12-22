@@ -59,7 +59,17 @@ def script(L, words, y, z, size=.092, middle=False, behind=True, x0=EDGE, x1=1 -
 def caps(L, words, y, size, z=.10, sag=None, font='caps'):
     """White capitals on a shallow bowl over the chest, each word when it is said. The bowl hangs level: its lowest point is in the middle."""
     if not words: return
-    words = [(w[0].upper(), *w[1:]) for w in words]; total = s.width(' '.join(w[0] for w in words), font, .02); size = min(size, (1 - 2 * EDGE) / total); r = max(.36, total * size / 1.25)
+    words = [(w[0].upper(), *w[1:]) for w in words]
+    if len(words) > 2 and len(' '.join(w[0] for w in words)) > 17:                 # a long line hangs in two rows with the same bend, or it would be too small to read
+        from .reading import rows
+        pair = rows(words, 17, 2); long = max(s.width(' '.join(w[0] for w in v), font, .02) for v in pair); size = min(size, (1 - 2 * EDGE) / long); r = max(.36, long * size / 1.25); low = min(y + .02, BOTTOM - .012)
+        for n, row in enumerate(pair): bowl(L, row, low - (len(pair) - 1 - n) * 1.12 * size / L.ratio, size, z, font, r)
+        return
+    total = s.width(' '.join(w[0] for w in words), font, .02); size = min(size, (1 - 2 * EDGE) / total); bowl(L, words, y, size, z, font, max(.36, total * size / 1.25))
+
+
+def bowl(L, words, y, size, z, font, r):
+    """One row on the bowl, its lowest point at y."""
     wide = [s.width(w[0], font, .02) * size for w in words]; gap = .28 * size; at = -(sum(wide) + gap * (len(words) - 1)) / 2
     for w, v in zip(words, wide): L.text(w, .5, y - r / L.ratio, size, z, 'write', font=font, track=.02, circle=(r * L.u(z), math.degrees((at + v / 2) / r), True), glow=.22); at += v + gap
 
@@ -88,7 +98,7 @@ def stage(L, part, key, rest, tone, i, mates=()):
         if rest: small = min(.062, 1.9 * radius / max(.1, s.width(' '.join(w[0] for w in rest).upper(), 'caps', .02))); ring(L, rest, radius, small, z, lambda n: 'white', 'caps'); gone += .95 * small
         ring(L, big, gone, em, z + .02, lambda n: 'scarlet', 'geo')
     elif part == 'ring':
-        radius = max(L.rx * 1.55, L.ry * r * 1.16); size = min(.082, 2.75 * radius / s.width(' '.join(w[0] for w in words).upper(), 'geo', .02)); ring(L, words, radius, size, -.02, lambda n: 'scarlet' if n % 2 or n == key else 'white', 'geo')
+        radius = max(L.rx * 1.55, L.ry * r * 1.16); size = min(.092, 2.95 * radius / s.width(' '.join(w[0] for w in words).upper(), 'geo', .02)); ring(L, words, radius, size, -.02, lambda n: 'scarlet' if n == key else 'white', 'geo')
     elif part in ('punch', 'pays'):
         font, slant = ('geo', 0) if part == 'punch' else ('lean', 0); text = big[0][0].upper(); room = BOTTOM - .015 - L.chin - .03; em = L.fit(text, font, 1 - 2 * EDGE - .04, .19, -.01); em = min(em, .56 * room * r / s.cap(font)); y = L.chin + (.075 if before else .035) + em * s.cap(font) / r; z = .08
         L.text((text, *big[0][1:]), .5, y, em, z, 'in' if part == 'punch' else 'fly', font=font, fill='scarlet', track=-.01, glow=0)
@@ -96,7 +106,7 @@ def stage(L, part, key, rest, tone, i, mates=()):
     elif part == 'under': caps(L, words, min(BOTTOM - .03, L.chin + .17), .095)
     elif part == 'chest':                                                       # one thin word at a time, like a print on the shirt
         for w in joined(words, getattr(L, 'stop', L.until), 16):
-            text = w[0].upper(); em = L.fit(text, 'light', .70, .105, 0); p = L.text((text, *w[1:]), .5, min(BOTTOM - .04, L.chin + .135), em, .03, 'write', font='light', track=0, slant=12); p['end'] = w[2]
+            text = w[0].upper(); em = L.fit(text, 'caps', .74, .098, 0); p = L.text((text, *w[1:]), .5, min(BOTTOM - .04, L.chin + .135), em, .03, 'write', font='caps', track=0, slant=12); p['end'] = w[2]
     elif part == 'note':                                                        # handwriting and thin words beside him
         x0, x1 = LEFT + .01, max(LEFT + .24, L.x - L.rx - .03); wide = x1 - x0; y = max(TOP + .10, L.y - .10); rows = [('thin', w) if w in rest else ('hand', w) for w in words]
         for kind, w in rows:
