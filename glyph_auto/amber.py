@@ -273,8 +273,24 @@ def reach(p, scene, size):
 def rescue(scene, edit, lines):
     """The last look before a person sees it: a sentence that ended on the face or outside the frame (a very near, very low or very high face leaves no room where the style wants it) moves as a whole
     to the larger free part, under the chin or over the hair, and becomes smaller if it must. A sentence that is not better afterwards stays as it was."""
-    for p in scene['pieces']:
-        if p['kind'] == 'word' and p['size'] < .02: p['size'] = .05                # there was no room at all where the style wanted it
+    begins = [line[0][1] for line in lines]
+    for i, begin in enumerate(begins):                                           # there was no room at all where the style wanted the sentence: its rows are set anew, readable, one under the other
+        rows = [p for p in scene['pieces'] if p['kind'] == 'word' and begin - .2 <= p['start'] < (begins[i + 1] - .05 if i + 1 < len(begins) else 1e9)]; tiny = [p for p in rows if p['size'] < .02]
+        for p in tiny: p['size'] = .05
+        if not tiny or any(p.get('circle') for p in rows) or len({p['end'] for p in rows}) > 1: continue
+        rows.sort(key=lambda p: p['spot'][1]); y = rows[0]['spot'][1]
+        kept, had = [dict(p) for p in rows], len(faults(scene, edit))
+        for n, p in enumerate(rows):
+            if p not in tiny: p['size'] = max(p['size'], .085)
+            if n: y += .58 * (p['size'] + rows[n - 1]['size'])
+            p['spot'] = (p['spot'][0], y, p['spot'][2])
+        boxes = during(edit.get('track') or [], begin, rows[0]['end']); first, last = rows[0], rows[-1]; high = last['spot'][1] - first['spot'][1] + .6 * (first['size'] + last['size'])
+        if boxes and any(p.get('behind') for p in rows):                             # above the hair, not behind it: as large as the room there allows
+            _, cy, _, ry = head(typical(boxes)); crown = (cy - ry) * edit['context']['height'] / edit['context']['width'] - .012; up = first['spot'][1] - .6 * first['size']; k = min(1, (crown - up) / high)
+            if k > .5:
+                for p in rows: p['spot'] = (p['spot'][0], up + (p['spot'][1] - up) * k, p['spot'][2]); p['size'] *= k
+        if len(faults(scene, edit)) > had:                                        # no gain: as it was
+            for p, old in zip(rows, kept): p.clear(); p.update(old)
     if edit.get('track'):                                                       # a face that already fills the frame is not pushed closer still
         x0, _, x1, _ = typical([b for b in during(edit['track'], -1, 1e9)]); near = max(1.0, .60 / max(.05, x1 - x0)); scene['keys'] = [(k, (min(v[0], near), *v[1:]), cut) for k, v, cut in scene['keys']]
     wrong = faults(scene, edit)
