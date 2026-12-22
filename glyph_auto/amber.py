@@ -29,6 +29,7 @@ def arrange(lines, keys, feels, wishes):
         if part == 'cone' and count < 3: part = 'wave'
         if part in ('smile', 'tilt') and count < 2: part = 'swing'
         if part in recent[-1:]: part = next(p for p in ('swing', 'tiny', 'halo', 'ribbon') if p not in recent[-2:])
+        if has and part in ('side', 'pair', 'tiny', 'block') and any(not v.get('logo') for v in wishes[i].get('pictures', ())): part = 'hero' if recent[-1:] != ['hero'] else 'wave'          # words beside him would end under the picture
         part = wishes[i].get('part') or part; zone = {PARTS[part][0]} | ({'side'} if part == 'hero' or part == 'wave' and count > 1 else set()); new = wishes[i].get('scene', fresh) or not i or bool(zone & taken) or part in ('smile', 'tilt') and 'side' in taken          # curved rows would run through the words beside him
         taken = zone if new else taken | zone; result.append((part, bool(new))); recent.append(part); fresh = False; at += 1
     return result
@@ -120,7 +121,7 @@ def stage(L, part, key, rest, tone, i, mates=()):
         top = max(TOP + .045, min(L.crown - .13, .30)); low = min(.70, max(top + .30, L.chin + .16)); z = -.10; rows = [[w] for w in big] if len(big) > 1 else [big]; each = (low - top - .012 * (len(rows) - 1)) / len(rows); gone = top
         for row in rows: piece, y = L.gold(row, WALL + .02, gone, 1 - 2 * WALL - .04, each, z, 'grow', tone, align=-1, behind=True, shine=True); gone = y + .012; L.add(dict(kind='ring', word=piece, start=row[0][1], end=L.until, spot=(0, 0, z), ring=(*L.at(L.x, L.y - .02, z)[:2], 1.6 * L.head[2]), behind=True)) if tone == 'gold' else None
         a, b = L.at(WALL, top - .012, z - .001), L.at(1 - WALL, y + .014, z - .001); L.add(dict(kind='frame', start=big[0][1], end=L.until, spot=(0, 0, z - .001), box=(*a[:2], *b[:2]), behind=True))
-        low_mate = any(PARTS[m][0] == 'low' for m in mates); L.row(rest if low_mate else before, EDGE, 1 - EDGE, top - .022, .062, z, spread=True)
+        low_mate = any(PARTS[m][0] == 'low' for m in mates) or bool(getattr(L, 'shows', False)); L.row(rest if low_mate else before, EDGE, 1 - EDGE, top - .022, .062, z, spread=True)
         if not low_mate: L.row(after, EDGE, 1 - EDGE, max(y + .056, L.chin + .075), .066, .06, middle=True)
     elif part == 'swing':
         radius = min(.41, .50 * (BOTTOM - L.y) * r + .10); y = BOTTOM - radius / r - .012; total = s.width(' '.join(w[0] for w in words), 'bold', -.045); size = min(.150, 2.55 * radius / total); fills = {words.index(big[0]): 'orange'} if big and rest else {}
