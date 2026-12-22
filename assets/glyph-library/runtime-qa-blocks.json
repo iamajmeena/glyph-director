@@ -1,0 +1,7 @@
+{
+  "Glyph_Bounce_Text": {
+    "reason": "Short scene live render escapes the safe zone despite nominal and absolute envelope fitting; duration-dependent LUT/OFX motion needs separate calibration.",
+    "evidence": "output/resume-2026-10-23/dev5-fit-pixels.json, frames 397 and 398",
+    "fallback": "Glyph_Flow_SpringPop"
+  }
+}

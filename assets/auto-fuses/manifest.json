@@ -1,0 +1,11 @@
+{
+  "source_path": "~\\AppData\\Roaming\\Blackmagic Design\\DaVinci Resolve\\Support\\Fusion\\Fuses\\GlyphFlow.fuse",
+  "source_sha256": "7a422458da9e8e0a1c3237fa28699e01af6d482733a443a1e1cc427964fc2c1c",
+  "auto_file": "GlyphMotionsAuto_Flow.fuse",
+  "auto_sha256": "14f21b1ad40a26f2e0a5d5888b02c40f045378ada6ebc123b47bd344a7753db7",
+  "registration": "Fuse.GlyphFlowAuto",
+  "changes": [
+    "Separate class/display/category",
+    "Guard numeric NotifyChanged; no installed original edit"
+  ]
+}

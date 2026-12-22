@@ -1,0 +1,1578 @@
+{
+	Tools = ordered() {
+		Glyph_Launch_TimelineDrop = GroupOperator {
+			CtrlWZoom = false,
+			UserControls = ordered() { GlyphBanner = { LINKS_Name = "<center><img src='data:image/png;base64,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'/></center>", IC_NoReset = true, IC_NoLabel = true, INPID_InputControl = "LabelControl", INP_Passive = true, IC_ControlPage = -1, LBLC_MultiLine = true, LINKID_DataType = "Number" } },
+			Inputs = ordered() {
+				Input1 = InstanceInput {
+					SourceOp = "ChipLabel",
+					Source = "StyledText",
+					Name = "Chip Label",
+					Page = "Controls",
+				},
+				Input2 = InstanceInput {
+					SourceOp = "ChipLabel",
+					Source = "Font",
+					Name = "Font",
+					Page = "Controls",
+					ControlGroup = 216,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "ChipLabel",
+					Source = "Style",
+					Name = "Style",
+					Page = "Controls",
+					ControlGroup = 216,
+				},
+				Input4 = InstanceInput {
+					SourceOp = "ChipLabel",
+					Source = "Red1",
+					Name = "Label Colour",
+					ControlGroup = 214,
+					Page = "Controls",
+					Default = 0.94,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "ChipLabel",
+					Source = "Green1",
+					ControlGroup = 214,
+					Page = "Controls",
+					Default = 0.96,
+				},
+				Input6 = InstanceInput {
+					SourceOp = "ChipLabel",
+					Source = "Blue1",
+					ControlGroup = 214,
+					Page = "Controls",
+					Default = 1,
+				},
+				Input7 = InstanceInput {
+					SourceOp = "ClipAGrow",
+					Source = "TimeScale",
+					Name = "Speed",
+					Default = 1,
+					MinScale = 0.25,
+					MaxScale = 4,
+					Page = "Controls",
+				},
+				Input8 = InstanceInput {
+					SourceOp = "ClipExtColour",
+					Source = "TopLeftRed",
+					Name = "Accent Colour",
+					ControlGroup = 215,
+					Page = "Controls",
+					Default = 0.04,
+				},
+				Input9 = InstanceInput {
+					SourceOp = "ClipExtColour",
+					Source = "TopLeftGreen",
+					ControlGroup = 215,
+					Page = "Controls",
+					Default = 0.52,
+				},
+				Input10 = InstanceInput {
+					SourceOp = "ClipExtColour",
+					Source = "TopLeftBlue",
+					ControlGroup = 215,
+					Page = "Controls",
+					Default = 1,
+				},
+							PubAnimateOut = InstanceInput {
+					SourceOp = "ClipAGrow",
+					Source = "AnimateOut",
+					Name = "Animate Out",
+					Default = 0,
+					Page = "Controls",
+				},
+							PubMotionBlurSwitch = InstanceInput {
+					SourceOp = "ChipDrop",
+					Source = "MotionBlurSwitch",
+					Name = "Motion Blur",
+					Default = 0,
+					Page = "Controls",
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "Camera",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo {
+				Pos = { 0, 0 },
+				Flags = { AllowPan = false, ConnectedToSelf = true, AutoSnap = true },
+				Size = { 350, 300, 175, 24.2424 },
+				Direction = "Horizontal",
+				PipeStyle = "Direct",
+				Scale = 1,
+				Offset = { 0, 0 }
+			},
+			Tools = ordered() {
+				CanvasFitW = PublishNumber {
+					CtrlWZoom = false,
+					Inputs = {
+						Value = Input { Expression = "floor(1920*min(comp:GetPrefs('Comp.FrameFormat.Width')/1920, comp:GetPrefs('Comp.FrameFormat.Height')/1080) + 0.5)", },
+					},
+				},
+				CanvasFitH = PublishNumber {
+					CtrlWZoom = false,
+					Inputs = {
+						Value = Input { Expression = "floor(1080*min(comp:GetPrefs('Comp.FrameFormat.Width')/1920, comp:GetPrefs('Comp.FrameFormat.Height')/1080) + 0.5)", },
+					},
+				},
+				Base = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Type = Input { Value = FuID { "Corner" }, },
+					TopLeftRed = Input { Value = 0.004, },
+					TopLeftGreen = Input { Value = 0.08, },
+					TopLeftBlue = Input { Value = 0.16, },
+					TopLeftAlpha = Input { Value = 1, },
+					TopRightRed = Input { Value = 0.004, },
+					TopRightGreen = Input { Value = 0.15, },
+					TopRightBlue = Input { Value = 0.29, },
+					TopRightAlpha = Input { Value = 1, },
+					BottomLeftRed = Input { Value = 0, },
+					BottomLeftGreen = Input { Value = 0.235, },
+					BottomLeftBlue = Input { Value = 0.46, },
+					BottomLeftAlpha = Input { Value = 1, },
+					BottomRightRed = Input { Value = 0.008, },
+					BottomRightGreen = Input { Value = 0.067, },
+					BottomRightBlue = Input { Value = 0.125, },
+					BottomRightAlpha = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 121, 48 } },
+				},
+				WindowShape = RectangleMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						MaskWidth = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						MaskHeight = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Center = Input { Value = { 0.5, 0.5 }, },
+					Width = Input { Value = 0.72, },
+					Height = Input { Value = 0.62, },
+					CornerRadius = Input { Value = 0.06, },
+					BorderWidth = Input { Value = 0, },
+					Solid = Input { Value = 1, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 242, 96 } },
+				},
+				Window = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Type = Input { Value = FuID { "Solid" }, },
+					TopLeftRed = Input { Value = 0.035, },
+					TopLeftGreen = Input { Value = 0.05, },
+					TopLeftBlue = Input { Value = 0.09, },
+					TopLeftAlpha = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					EffectMask = Input {
+						SourceOp = "WindowShape",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 363, 144 } },
+				},
+				WindowRimShape = RectangleMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						MaskWidth = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						MaskHeight = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Center = Input { Value = { 0.5, 0.5 }, },
+					Width = Input { Value = 0.72, },
+					Height = Input { Value = 0.62, },
+					CornerRadius = Input { Value = 0.06, },
+					BorderWidth = Input { Value = 0.0012, },
+					Solid = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 484, 192 } },
+				},
+				WindowRim = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Type = Input { Value = FuID { "Solid" }, },
+					TopLeftRed = Input { Value = 0.45, },
+					TopLeftGreen = Input { Value = 0.6, },
+					TopLeftBlue = Input { Value = 0.9, },
+					TopLeftAlpha = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					EffectMask = Input {
+						SourceOp = "WindowRimShape",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 605, 0 } },
+				},
+				MergeWindow = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "Base",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "Window",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 726, 48 } },
+				},
+				MergeRim = Merge {
+					Inputs = {
+					Blend = Input { Value = 0.45, },
+					Background = Input {
+						SourceOp = "MergeWindow",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "WindowRim",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 847, 96 } },
+				},
+				DotShape0 = EllipseMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						MaskWidth = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						MaskHeight = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Center = Input { Value = { 0.165, 0.782 }, },
+					Width = Input { Value = 0.0075, },
+					Height = Input { Value = 0.00748, },
+					BorderWidth = Input { Value = 0, },
+					Solid = Input { Value = 1, },
+					SoftEdge = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 968, 144 } },
+				},
+				Dot0 = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Type = Input { Value = FuID { "Solid" }, },
+					TopLeftRed = Input { Value = 1, },
+					TopLeftGreen = Input { Value = 0.37, },
+					TopLeftBlue = Input { Value = 0.34, },
+					TopLeftAlpha = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					EffectMask = Input {
+						SourceOp = "DotShape0",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1089, 192 } },
+				},
+				MergeDot0 = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeRim",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "Dot0",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1210, 0 } },
+				},
+				DotShape1 = EllipseMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						MaskWidth = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						MaskHeight = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Center = Input { Value = { 0.182, 0.782 }, },
+					Width = Input { Value = 0.0075, },
+					Height = Input { Value = 0.00748, },
+					BorderWidth = Input { Value = 0, },
+					Solid = Input { Value = 1, },
+					SoftEdge = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1331, 48 } },
+				},
+				Dot1 = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Type = Input { Value = FuID { "Solid" }, },
+					TopLeftRed = Input { Value = 1, },
+					TopLeftGreen = Input { Value = 0.74, },
+					TopLeftBlue = Input { Value = 0.18, },
+					TopLeftAlpha = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					EffectMask = Input {
+						SourceOp = "DotShape1",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1452, 96 } },
+				},
+				MergeDot1 = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeDot0",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "Dot1",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1573, 144 } },
+				},
+				DotShape2 = EllipseMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						MaskWidth = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						MaskHeight = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Center = Input { Value = { 0.199, 0.782 }, },
+					Width = Input { Value = 0.0075, },
+					Height = Input { Value = 0.00748, },
+					BorderWidth = Input { Value = 0, },
+					Solid = Input { Value = 1, },
+					SoftEdge = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1694, 192 } },
+				},
+				Dot2 = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Type = Input { Value = FuID { "Solid" }, },
+					TopLeftRed = Input { Value = 0.16, },
+					TopLeftGreen = Input { Value = 0.78, },
+					TopLeftBlue = Input { Value = 0.31, },
+					TopLeftAlpha = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					EffectMask = Input {
+						SourceOp = "DotShape2",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1815, 0 } },
+				},
+				MergeDot2 = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeDot1",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "Dot2",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1936, 48 } },
+				},
+				TitleLineShape = RectangleMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						MaskWidth = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						MaskHeight = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Center = Input { Value = { 0.5, 0.755 }, },
+					Width = Input { Value = 0.72, },
+					Height = Input { Value = 0.0015, },
+					CornerRadius = Input { Value = 0, },
+					BorderWidth = Input { Value = 0, },
+					Solid = Input { Value = 1, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 2057, 96 } },
+				},
+				TitleLine = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Type = Input { Value = FuID { "Solid" }, },
+					TopLeftRed = Input { Value = 0.3, },
+					TopLeftGreen = Input { Value = 0.4, },
+					TopLeftBlue = Input { Value = 0.6, },
+					TopLeftAlpha = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					EffectMask = Input {
+						SourceOp = "TitleLineShape",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 2178, 144 } },
+				},
+				MergeTitleLine = Merge {
+					Inputs = {
+					Blend = Input { Value = 0.4, },
+					Background = Input {
+						SourceOp = "MergeDot2",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "TitleLine",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 2299, 192 } },
+				},
+				ClipAGrowLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 0, RH = { 0.013333, 0 } },
+                    [0.04] = { 0, LH = { 0.026667, 0 }, RH = { 0.04381, 0 } },
+                    [0.05143] = { 0.11363, LH = { 0.04762, 0.11363 }, RH = { 0.05524, 0.11363 } },
+                    [0.06286] = { 0.21105, LH = { 0.05905, 0.21105 }, RH = { 0.06667, 0.21105 } },
+                    [0.07429] = { 0.29352, LH = { 0.07048, 0.29352 }, RH = { 0.078097, 0.29352 } },
+                    [0.08571] = { 0.36227, LH = { 0.081903, 0.36227 }, RH = { 0.08952, 0.36227 } },
+                    [0.09714] = { 0.41857, LH = { 0.09333, 0.41857 }, RH = { 0.10095, 0.41857 } },
+                    [0.10857] = { 0.46364, LH = { 0.10476, 0.46364 }, RH = { 0.11238, 0.46364 } },
+                    [0.12] = { 0.49875, LH = { 0.11619, 0.49875 }, RH = { 0.12381, 0.49875 } },
+                    [0.13143] = { 0.52513, LH = { 0.12762, 0.52513 }, RH = { 0.13524, 0.52513 } },
+                    [0.14286] = { 0.54403, LH = { 0.13905, 0.54403 }, RH = { 0.14667, 0.54403 } },
+                    [0.15429] = { 0.55671, LH = { 0.15048, 0.55671 }, RH = { 0.158097, 0.55671 } },
+                    [0.16571] = { 0.56439, LH = { 0.161903, 0.56439 }, RH = { 0.16952, 0.56439 } },
+                    [0.17714] = { 0.56834, LH = { 0.17333, 0.56834 }, RH = { 0.18095, 0.56834 } },
+                    [0.18857] = { 0.56979, LH = { 0.18476, 0.56979 }, RH = { 0.19238, 0.56979 } },
+                    [0.2] = { 0.57, LH = { 0.19619, 0.57 }, RH = { 0.466667, 0.57 } },
+                    [1] = { 0.57, LH = { 0.733333, 0.57 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				ClipAGrow = LUTLookup {
+					UserControls = ordered() { AnimateOut = { INP_Integer = true, INPID_InputControl = "CheckboxControl", INP_Default = 0, INP_MinAllowed = 0, INP_MaxAllowed = 1, LINKID_DataType = "Number", ICS_ControlPage = "Controls", LINKS_Name = "Animate Out" } },
+					Inputs = {
+						AnimateOut = Input { Value = 0, },
+						TimeOffset = Input { Expression = ":local L=comp.GlobalEnd-comp.GlobalStart+1; local f=time-comp.GlobalStart; local S=TimeScale; if S<=0 then S=1 end; local D=5*comp:GetPrefs(\"Comp.FrameFormat.Rate\")/S; local A=ClipAGrow.AnimateOut; local g; if L<=D then if f<=L/2 or A<0.5 then return 0 end; g=math.min(S*(L-f)/L,0.5) else if f<=L/2 then g=math.min(f/D,0.5) elseif A>=0.5 then g=math.min((L-f)/D,0.5) else g=math.max(1-(L-f)/D,0.5) end end; return f/L-g/S", },
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "ClipAGrowLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Value = 1, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 2420, 120 } },
+				},
+				ClipAShape = RectangleMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						MaskWidth = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						MaskHeight = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Width = Input {
+						SourceOp = "ClipAGrow",
+						Source = "Value",
+					},
+					Height = Input { Value = 0.07, },
+					CornerRadius = Input { Value = 0.25, },
+					Center = Input { Expression = "Point(0.21 + ClipAShape.Width/2, 0.62)", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 2541, 96 } },
+				},
+				ClipAColour = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Type = Input { Value = FuID { "Corner" }, },
+					TopLeftRed = Input { Value = 0.17, },
+					TopLeftGreen = Input { Value = 0.48, },
+					TopLeftBlue = Input { Value = 1, },
+					TopLeftAlpha = Input { Value = 1, },
+					TopRightRed = Input { Value = 0.11, },
+					TopRightGreen = Input { Value = 0.31, },
+					TopRightBlue = Input { Value = 0.85, },
+					TopRightAlpha = Input { Value = 1, },
+					BottomLeftRed = Input { Value = 0.17, },
+					BottomLeftGreen = Input { Value = 0.48, },
+					BottomLeftBlue = Input { Value = 1, },
+					BottomLeftAlpha = Input { Value = 1, },
+					BottomRightRed = Input { Value = 0.11, },
+					BottomRightGreen = Input { Value = 0.31, },
+					BottomRightBlue = Input { Value = 0.85, },
+					BottomRightAlpha = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					EffectMask = Input {
+						SourceOp = "ClipAShape",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 2662, 144 } },
+				},
+				MergeClipA = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeTitleLine",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "ClipAColour",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 2783, 192 } },
+				},
+				ClipBGrowLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 0, RH = { 0.023333, 0 } },
+                    [0.07] = { 0, LH = { 0.046667, 0 }, RH = { 0.07381, 0 } },
+                    [0.08143] = { 0.08173, LH = { 0.07762, 0.08173 }, RH = { 0.08524, 0.08173 } },
+                    [0.09286] = { 0.15181, LH = { 0.08905, 0.15181 }, RH = { 0.09667, 0.15181 } },
+                    [0.10429] = { 0.21113, LH = { 0.10048, 0.21113 }, RH = { 0.108097, 0.21113 } },
+                    [0.11571] = { 0.26058, LH = { 0.111903, 0.26058 }, RH = { 0.11952, 0.26058 } },
+                    [0.12714] = { 0.30108, LH = { 0.12333, 0.30108 }, RH = { 0.13095, 0.30108 } },
+                    [0.13857] = { 0.3335, LH = { 0.13476, 0.3335 }, RH = { 0.14238, 0.3335 } },
+                    [0.15] = { 0.35875, LH = { 0.14619, 0.35875 }, RH = { 0.15381, 0.35875 } },
+                    [0.16143] = { 0.37773, LH = { 0.15762, 0.37773 }, RH = { 0.16524, 0.37773 } },
+                    [0.17286] = { 0.39132, LH = { 0.16905, 0.39132 }, RH = { 0.17667, 0.39132 } },
+                    [0.18429] = { 0.40044, LH = { 0.18048, 0.40044 }, RH = { 0.188097, 0.40044 } },
+                    [0.19571] = { 0.40597, LH = { 0.191903, 0.40597 }, RH = { 0.19952, 0.40597 } },
+                    [0.20714] = { 0.4088, LH = { 0.20333, 0.4088 }, RH = { 0.21095, 0.4088 } },
+                    [0.21857] = { 0.40985, LH = { 0.21476, 0.40985 }, RH = { 0.22238, 0.40985 } },
+                    [0.23] = { 0.41, LH = { 0.22619, 0.41 }, RH = { 0.486667, 0.41 } },
+                    [1] = { 0.41, LH = { 0.743333, 0.41 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				ClipBGrow = LUTLookup {
+					Inputs = {
+						TimeOffset = Input { Expression = ":local L=comp.GlobalEnd-comp.GlobalStart+1; local f=time-comp.GlobalStart; local S=TimeScale; if S<=0 then S=1 end; local D=5*comp:GetPrefs(\"Comp.FrameFormat.Rate\")/S; local A=ClipAGrow.AnimateOut; local g; if L<=D then if f<=L/2 or A<0.5 then return 0 end; g=math.min(S*(L-f)/L,0.5) else if f<=L/2 then g=math.min(f/D,0.5) elseif A>=0.5 then g=math.min((L-f)/D,0.5) else g=math.max(1-(L-f)/D,0.5) end end; return f/L-g/S", },
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "ClipBGrowLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "ClipAGrow.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 2904, 120 } },
+				},
+				ClipBShape = RectangleMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						MaskWidth = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						MaskHeight = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Width = Input {
+						SourceOp = "ClipBGrow",
+						Source = "Value",
+					},
+					Height = Input { Value = 0.07, },
+					CornerRadius = Input { Value = 0.25, },
+					Center = Input { Expression = "Point(0.21 + ClipBShape.Width/2, 0.5)", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 3025, 96 } },
+				},
+				ClipBColour = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Type = Input { Value = FuID { "Corner" }, },
+					TopLeftRed = Input { Value = 0.13, },
+					TopLeftGreen = Input { Value = 0.83, },
+					TopLeftBlue = Input { Value = 0.93, },
+					TopLeftAlpha = Input { Value = 1, },
+					TopRightRed = Input { Value = 0.05, },
+					TopRightGreen = Input { Value = 0.65, },
+					TopRightBlue = Input { Value = 0.72, },
+					TopRightAlpha = Input { Value = 1, },
+					BottomLeftRed = Input { Value = 0.13, },
+					BottomLeftGreen = Input { Value = 0.83, },
+					BottomLeftBlue = Input { Value = 0.93, },
+					BottomLeftAlpha = Input { Value = 1, },
+					BottomRightRed = Input { Value = 0.05, },
+					BottomRightGreen = Input { Value = 0.65, },
+					BottomRightBlue = Input { Value = 0.72, },
+					BottomRightAlpha = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					EffectMask = Input {
+						SourceOp = "ClipBShape",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 3146, 144 } },
+				},
+				MergeClipB = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeClipA",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "ClipBColour",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 3267, 192 } },
+				},
+				ClipCGrowLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 0, RH = { 0.033333, 0 } },
+                    [0.1] = { 0, LH = { 0.066667, 0 }, RH = { 0.10381, 0 } },
+                    [0.11143] = { 0.10167, LH = { 0.10762, 0.10167 }, RH = { 0.11524, 0.10167 } },
+                    [0.12286] = { 0.18883, LH = { 0.11905, 0.18883 }, RH = { 0.12667, 0.18883 } },
+                    [0.13429] = { 0.26262, LH = { 0.13048, 0.26262 }, RH = { 0.138097, 0.26262 } },
+                    [0.14571] = { 0.32414, LH = { 0.141903, 0.32414 }, RH = { 0.14952, 0.32414 } },
+                    [0.15714] = { 0.37451, LH = { 0.15333, 0.37451 }, RH = { 0.16095, 0.37451 } },
+                    [0.16857] = { 0.41484, LH = { 0.16476, 0.41484 }, RH = { 0.17238, 0.41484 } },
+                    [0.18] = { 0.44625, LH = { 0.17619, 0.44625 }, RH = { 0.18381, 0.44625 } },
+                    [0.19143] = { 0.46985, LH = { 0.18762, 0.46985 }, RH = { 0.19524, 0.46985 } },
+                    [0.20286] = { 0.48677, LH = { 0.19905, 0.48677 }, RH = { 0.20667, 0.48677 } },
+                    [0.21429] = { 0.4981, LH = { 0.21048, 0.4981 }, RH = { 0.218097, 0.4981 } },
+                    [0.22571] = { 0.50498, LH = { 0.221903, 0.50498 }, RH = { 0.22952, 0.50498 } },
+                    [0.23714] = { 0.50851, LH = { 0.23333, 0.50851 }, RH = { 0.24095, 0.50851 } },
+                    [0.24857] = { 0.50981, LH = { 0.24476, 0.50981 }, RH = { 0.25238, 0.50981 } },
+                    [0.26] = { 0.51, LH = { 0.25619, 0.51 }, RH = { 0.506667, 0.51 } },
+                    [1] = { 0.51, LH = { 0.753333, 0.51 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				ClipCGrow = LUTLookup {
+					Inputs = {
+						TimeOffset = Input { Expression = ":local L=comp.GlobalEnd-comp.GlobalStart+1; local f=time-comp.GlobalStart; local S=TimeScale; if S<=0 then S=1 end; local D=5*comp:GetPrefs(\"Comp.FrameFormat.Rate\")/S; local A=ClipAGrow.AnimateOut; local g; if L<=D then if f<=L/2 or A<0.5 then return 0 end; g=math.min(S*(L-f)/L,0.5) else if f<=L/2 then g=math.min(f/D,0.5) elseif A>=0.5 then g=math.min((L-f)/D,0.5) else g=math.max(1-(L-f)/D,0.5) end end; return f/L-g/S", },
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "ClipCGrowLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "ClipAGrow.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 3388, 120 } },
+				},
+				ClipCShape = RectangleMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						MaskWidth = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						MaskHeight = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Width = Input {
+						SourceOp = "ClipCGrow",
+						Source = "Value",
+					},
+					Height = Input { Value = 0.07, },
+					CornerRadius = Input { Value = 0.25, },
+					Center = Input { Expression = "Point(0.21 + ClipCShape.Width/2, 0.38)", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 3509, 96 } },
+				},
+				ClipCColour = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Type = Input { Value = FuID { "Corner" }, },
+					TopLeftRed = Input { Value = 0.2, },
+					TopLeftGreen = Input { Value = 0.25, },
+					TopLeftBlue = Input { Value = 0.33, },
+					TopLeftAlpha = Input { Value = 1, },
+					TopRightRed = Input { Value = 0.12, },
+					TopRightGreen = Input { Value = 0.16, },
+					TopRightBlue = Input { Value = 0.23, },
+					TopRightAlpha = Input { Value = 1, },
+					BottomLeftRed = Input { Value = 0.2, },
+					BottomLeftGreen = Input { Value = 0.25, },
+					BottomLeftBlue = Input { Value = 0.33, },
+					BottomLeftAlpha = Input { Value = 1, },
+					BottomRightRed = Input { Value = 0.12, },
+					BottomRightGreen = Input { Value = 0.16, },
+					BottomRightBlue = Input { Value = 0.23, },
+					BottomRightAlpha = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					EffectMask = Input {
+						SourceOp = "ClipCShape",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 3630, 144 } },
+				},
+				MergeClipC = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeClipB",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "ClipCColour",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 3751, 192 } },
+				},
+				ClipExtGrowLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 0, RH = { 0.166667, 0 } },
+                    [0.5] = { 0, LH = { 0.333333, 0 }, RH = { 0.502857, 0 } },
+                    [0.50857] = { 0.02791, LH = { 0.505713, 0.02791 }, RH = { 0.511427, 0.02791 } },
+                    [0.51714] = { 0.05184, LH = { 0.514283, 0.05184 }, RH = { 0.519997, 0.05184 } },
+                    [0.52571] = { 0.07209, LH = { 0.522853, 0.07209 }, RH = { 0.52857, 0.07209 } },
+                    [0.53429] = { 0.08898, LH = { 0.53143, 0.08898 }, RH = { 0.537147, 0.08898 } },
+                    [0.54286] = { 0.10281, LH = { 0.540003, 0.10281 }, RH = { 0.545717, 0.10281 } },
+                    [0.55143] = { 0.11388, LH = { 0.548573, 0.11388 }, RH = { 0.554287, 0.11388 } },
+                    [0.56] = { 0.1225, LH = { 0.557143, 0.1225 }, RH = { 0.562857, 0.1225 } },
+                    [0.56857] = { 0.12898, LH = { 0.565713, 0.12898 }, RH = { 0.571427, 0.12898 } },
+                    [0.57714] = { 0.13362, LH = { 0.574283, 0.13362 }, RH = { 0.579997, 0.13362 } },
+                    [0.58571] = { 0.13673, LH = { 0.582853, 0.13673 }, RH = { 0.58857, 0.13673 } },
+                    [0.59429] = { 0.13862, LH = { 0.59143, 0.13862 }, RH = { 0.597147, 0.13862 } },
+                    [0.60286] = { 0.13959, LH = { 0.600003, 0.13959 }, RH = { 0.605717, 0.13959 } },
+                    [0.61143] = { 0.13995, LH = { 0.608573, 0.13995 }, RH = { 0.614287, 0.13995 } },
+                    [0.62] = { 0.14, LH = { 0.617143, 0.14 }, RH = { 0.746667, 0.14 } },
+                    [1] = { 0.14, LH = { 0.873333, 0.14 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				ClipExtGrow = LUTLookup {
+					Inputs = {
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "ClipExtGrowLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "ClipAGrow.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 3872, 120 } },
+				},
+				ClipExtShape = RectangleMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						MaskWidth = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						MaskHeight = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Width = Input {
+						SourceOp = "ClipExtGrow",
+						Source = "Value",
+					},
+					Height = Input { Value = 0.07, },
+					CornerRadius = Input { Value = 0.25, },
+					Center = Input { Expression = "Point(0.625 + ClipExtShape.Width/2, 0.5)", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 3993, 96 } },
+				},
+				ClipExtColour = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Type = Input { Value = FuID { "Solid" }, },
+					TopLeftRed = Input { Value = 0.04, },
+					TopLeftGreen = Input { Value = 0.52, },
+					TopLeftBlue = Input { Value = 1, },
+					TopLeftAlpha = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					EffectMask = Input {
+						SourceOp = "ClipExtShape",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 4114, 144 } },
+				},
+				MergeClipExt = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeClipC",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "ClipExtColour",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 4235, 192 } },
+				},
+				ChipBase = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Type = Input { Value = FuID { "Solid" }, },
+					TopLeftRed = Input { Value = 0, },
+					TopLeftGreen = Input { Value = 0, },
+					TopLeftBlue = Input { Value = 0, },
+					TopLeftAlpha = Input { Value = 0, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 4356, 0 } },
+				},
+				ChipShape = RectangleMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						MaskWidth = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						MaskHeight = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Center = Input { Value = { 0.5, 0.5 }, },
+					Width = Input { Value = 0.05, },
+					Height = Input { Value = 0.08, },
+					CornerRadius = Input { Value = 0.25, },
+					BorderWidth = Input { Value = 0, },
+					Solid = Input { Value = 1, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 4477, 48 } },
+				},
+				ChipFill = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Type = Input { Value = FuID { "Solid" }, },
+					TopLeftRed = Input { Value = 0.07, },
+					TopLeftGreen = Input { Value = 0.1, },
+					TopLeftBlue = Input { Value = 0.18, },
+					TopLeftAlpha = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					EffectMask = Input {
+						SourceOp = "ChipShape",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 4598, 96 } },
+				},
+				ChipM1 = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "ChipBase",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "ChipFill",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 4719, 144 } },
+				},
+				ChipRimShape = RectangleMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						MaskWidth = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						MaskHeight = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Center = Input { Value = { 0.5, 0.5 }, },
+					Width = Input { Value = 0.05, },
+					Height = Input { Value = 0.08, },
+					CornerRadius = Input { Value = 0.25, },
+					BorderWidth = Input { Value = 0.0015, },
+					Solid = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 4840, 192 } },
+				},
+				ChipRim = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Type = Input { Value = FuID { "Solid" }, },
+					TopLeftRed = Input { Expression = "ClipExtColour.TopLeftRed", },
+					TopLeftGreen = Input { Expression = "ClipExtColour.TopLeftGreen", },
+					TopLeftBlue = Input { Expression = "ClipExtColour.TopLeftBlue", },
+					TopLeftAlpha = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					EffectMask = Input {
+						SourceOp = "ChipRimShape",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 4961, 0 } },
+				},
+				ChipM2 = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "ChipM1",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "ChipRim",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 5082, 48 } },
+				},
+				ChipLabel = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					StyledText = Input { Value = StyledText {
+              Value = "fx"
+            }, },
+					Font = Input { Value = "Inter", },
+					Style = Input { Value = "Semi Bold Italic", },
+					Size = Input { Value = 0.034, },
+					CharacterSpacing = Input { Value = 1, },
+					Center = Input { Value = { 0.5, 0.5 }, },
+					VerticalJustificationNew = Input { Value = 3, },
+					Red1 = Input { Value = 0.94, },
+					Green1 = Input { Value = 0.96, },
+					Blue1 = Input { Value = 1, },
+					HorizontalJustificationNew = Input { Value = 3, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 5203, 96 } },
+				},
+				ChipM3 = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "ChipM2",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "ChipLabel",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 5324, 144 } },
+				},
+				ChipDropCurveLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 1.15, RH = { 0.146667, 1.15 } },
+                    [0.44] = { 1.15, LH = { 0.293333, 1.15 }, RH = { 0.44143, 1.15 } },
+                    [0.44429] = { 1.11086, LH = { 0.44286, 1.11086 }, RH = { 0.445717, 1.11086 } },
+                    [0.44857] = { 1.07872, LH = { 0.447143, 1.07872 }, RH = { 0.45, 1.07872 } },
+                    [0.45286] = { 1.05292, LH = { 0.45143, 1.05292 }, RH = { 0.454287, 1.05292 } },
+                    [0.45714] = { 1.0328, LH = { 0.455713, 1.0328 }, RH = { 0.45857, 1.0328 } },
+                    [0.46143] = { 1.01771, LH = { 0.46, 1.01771 }, RH = { 0.462857, 1.01771 } },
+                    [0.46571] = { 1.007, LH = { 0.464283, 1.007 }, RH = { 0.46714, 1.007 } },
+                    [0.47] = { 1, LH = { 0.46857, 1 }, RH = { 0.47143, 1 } },
+                    [0.47429] = { 0.99606, LH = { 0.47286, 0.99606 }, RH = { 0.475717, 0.99606 } },
+                    [0.47857] = { 0.99453, LH = { 0.477143, 0.99453 }, RH = { 0.48, 0.99453 } },
+                    [0.48286] = { 0.99475, LH = { 0.48143, 0.99475 }, RH = { 0.484287, 0.99475 } },
+                    [0.48714] = { 0.99606, LH = { 0.485713, 0.99606 }, RH = { 0.48857, 0.99606 } },
+                    [0.49143] = { 0.99781, LH = { 0.49, 0.99781 }, RH = { 0.492857, 0.99781 } },
+                    [0.49571] = { 0.99934, LH = { 0.494283, 0.99934 }, RH = { 0.49714, 0.99934 } },
+                    [0.5] = { 1, LH = { 0.49857, 1 }, RH = { 0.666667, 1 } },
+                    [1] = { 1, LH = { 0.833333, 1 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				ChipDropCurve = LUTLookup {
+					Inputs = {
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "ChipDropCurveLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "ClipAGrow.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 5445, 120 } },
+				},
+				ChipDrop = Transform {
+					UserControls = ordered() { MotionBlurSwitch = { INP_Integer = true, INPID_InputControl = "CheckboxControl", INP_Default = 0, INP_MinAllowed = 0, INP_MaxAllowed = 1, LINKID_DataType = "Number", ICS_ControlPage = "Controls", LINKS_Name = "Motion Blur" } },
+					Inputs = {
+						MotionBlurSwitch = Input { Value = 0, },
+						MotionBlur = Input { Expression = "ChipDrop.MotionBlurSwitch", },
+						Quality = Input { Value = 8, },
+						ShutterAngle = Input { Value = 180, },
+					Size = Input {
+						SourceOp = "ChipDropCurve",
+						Source = "Value",
+					},
+					Input = Input {
+						SourceOp = "ChipM3",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 5566, 48 } },
+				},
+				ChipMoveXLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 0.9, RH = { 0.073333, 0.9 } },
+                    [0.22] = { 0.9, LH = { 0.146667, 0.9 }, RH = { 0.224583, 0.9 } },
+                    [0.23375] = { 0.89977, LH = { 0.229167, 0.89977 }, RH = { 0.238333, 0.89977 } },
+                    [0.2475] = { 0.89813, LH = { 0.242917, 0.89813 }, RH = { 0.252083, 0.89813 } },
+                    [0.26125] = { 0.89367, LH = { 0.256667, 0.89367 }, RH = { 0.265833, 0.89367 } },
+                    [0.275] = { 0.885, LH = { 0.270417, 0.885 }, RH = { 0.279583, 0.885 } },
+                    [0.28875] = { 0.8707, LH = { 0.284167, 0.8707 }, RH = { 0.293333, 0.8707 } },
+                    [0.3025] = { 0.84937, LH = { 0.297917, 0.84937 }, RH = { 0.307083, 0.84937 } },
+                    [0.31625] = { 0.81961, LH = { 0.311667, 0.81961 }, RH = { 0.320833, 0.81961 } },
+                    [0.33] = { 0.78, LH = { 0.325417, 0.78 }, RH = { 0.334583, 0.78 } },
+                    [0.34375] = { 0.74039, LH = { 0.339167, 0.74039 }, RH = { 0.348333, 0.74039 } },
+                    [0.3575] = { 0.71063, LH = { 0.352917, 0.71063 }, RH = { 0.362083, 0.71063 } },
+                    [0.37125] = { 0.6893, LH = { 0.366667, 0.6893 }, RH = { 0.375833, 0.6893 } },
+                    [0.385] = { 0.675, LH = { 0.380417, 0.675 }, RH = { 0.389583, 0.675 } },
+                    [0.39875] = { 0.66633, LH = { 0.394167, 0.66633 }, RH = { 0.403333, 0.66633 } },
+                    [0.4125] = { 0.66187, LH = { 0.407917, 0.66187 }, RH = { 0.417083, 0.66187 } },
+                    [0.42625] = { 0.66023, LH = { 0.421667, 0.66023 }, RH = { 0.430833, 0.66023 } },
+                    [0.44] = { 0.66, LH = { 0.435417, 0.66 }, RH = { 0.626667, 0.66 } },
+                    [1] = { 0.66, LH = { 0.813333, 0.66 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				ChipMoveX = LUTLookup {
+					Inputs = {
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "ChipMoveXLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "ClipAGrow.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 5687, 120 } },
+				},
+				ChipMoveYLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 0.73, RH = { 0.073333, 0.73 } },
+                    [0.22] = { 0.73, LH = { 0.146667, 0.73 }, RH = { 0.224583, 0.73 } },
+                    [0.23375] = { 0.72978, LH = { 0.229167, 0.72978 }, RH = { 0.238333, 0.72978 } },
+                    [0.2475] = { 0.7282, LH = { 0.242917, 0.7282 }, RH = { 0.252083, 0.7282 } },
+                    [0.26125] = { 0.72394, LH = { 0.256667, 0.72394 }, RH = { 0.265833, 0.72394 } },
+                    [0.275] = { 0.71562, LH = { 0.270417, 0.71562 }, RH = { 0.279583, 0.71562 } },
+                    [0.28875] = { 0.70192, LH = { 0.284167, 0.70192 }, RH = { 0.293333, 0.70192 } },
+                    [0.3025] = { 0.68148, LH = { 0.297917, 0.68148 }, RH = { 0.307083, 0.68148 } },
+                    [0.31625] = { 0.65296, LH = { 0.311667, 0.65296 }, RH = { 0.320833, 0.65296 } },
+                    [0.33] = { 0.615, LH = { 0.325417, 0.615 }, RH = { 0.334583, 0.615 } },
+                    [0.34375] = { 0.57704, LH = { 0.339167, 0.57704 }, RH = { 0.348333, 0.57704 } },
+                    [0.3575] = { 0.54852, LH = { 0.352917, 0.54852 }, RH = { 0.362083, 0.54852 } },
+                    [0.37125] = { 0.52808, LH = { 0.366667, 0.52808 }, RH = { 0.375833, 0.52808 } },
+                    [0.385] = { 0.51438, LH = { 0.380417, 0.51438 }, RH = { 0.389583, 0.51438 } },
+                    [0.39875] = { 0.50606, LH = { 0.394167, 0.50606 }, RH = { 0.403333, 0.50606 } },
+                    [0.4125] = { 0.5018, LH = { 0.407917, 0.5018 }, RH = { 0.417083, 0.5018 } },
+                    [0.42625] = { 0.50022, LH = { 0.421667, 0.50022 }, RH = { 0.430833, 0.50022 } },
+                    [0.44] = { 0.5, LH = { 0.435417, 0.5 }, RH = { 0.626667, 0.5 } },
+                    [1] = { 0.5, LH = { 0.813333, 0.5 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				ChipMoveY = LUTLookup {
+					Inputs = {
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "ChipMoveYLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "ClipAGrow.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 5808, 120 } },
+				},
+				ChipMovePt = XYPath {
+					Inputs = {
+					X = Input {
+						SourceOp = "ChipMoveX",
+						Source = "Value",
+					},
+					Y = Input {
+						SourceOp = "ChipMoveY",
+						Source = "Value",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 5929, 216 } },
+				},
+				ChipMove = Transform {
+					Inputs = {
+					Center = Input {
+						SourceOp = "ChipMovePt",
+						Source = "Value",
+					},
+					MotionBlur = Input { Value = 1, },
+					Quality = Input { Value = 8, },
+					ShutterAngle = Input { Value = 180, },
+					Input = Input {
+						SourceOp = "ChipDrop",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 6050, 96 } },
+				},
+				MergeChip = Merge {
+					Inputs = {
+					Blend = Input {
+						SourceOp = "ChipFade",
+						Source = "Value",
+					},
+					Background = Input {
+						SourceOp = "MergeClipExt",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "ChipMove",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 6171, 144 } },
+				},
+				ChipFadeLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 0, RH = { 0.066667, 0 } },
+                    [0.2] = { 0, LH = { 0.133333, 0 }, RH = { 0.216667, 0 } },
+                    [0.25] = { 1, LH = { 0.233333, 1 }, RH = { 0.336667, 1 } },
+                    [0.51] = { 1, LH = { 0.423333, 1 }, RH = { 0.53, 1 } },
+                    [0.57] = { 0, LH = { 0.55, 0 }, RH = { 0.713333, 0 } },
+                    [1] = { 0, LH = { 0.856667, 0 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				ChipFade = LUTLookup {
+					Inputs = {
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "ChipFadeLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "ClipAGrow.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 6292, 120 } },
+				},
+				CursorBase = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Type = Input { Value = FuID { "Solid" }, },
+					TopLeftRed = Input { Value = 0, },
+					TopLeftGreen = Input { Value = 0, },
+					TopLeftBlue = Input { Value = 0, },
+					TopLeftAlpha = Input { Value = 0, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 6413, 48 } },
+				},
+				CursorEdgeShape = PolylineMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						MaskWidth = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						MaskHeight = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Polyline = Input { Value = Polyline {
+							Closed = true,
+							Points = {
+								{ X = 0, Y = -0, LX = 0, LY = 0, RX = 0, RY = 0 },
+								{ X = 0, Y = -0.027778, LX = 0, LY = 0, RX = 0, RY = 0 },
+								{ X = 0.004167, Y = -0.021296, LX = 0, LY = 0, RX = 0, RY = 0 },
+								{ X = 0.007292, Y = -0.033333, LX = 0, LY = 0, RX = 0, RY = 0 },
+								{ X = 0.009896, Y = -0.031481, LX = 0, LY = 0, RX = 0, RY = 0 },
+								{ X = 0.006771, Y = -0.019444, LX = 0, LY = 0, RX = 0, RY = 0 },
+								{ X = 0.011979, Y = -0.019444, LX = 0, LY = 0, RX = 0, RY = 0 }
+							}
+						}, },
+					Solid = Input { Value = 1, },
+					BorderWidth = Input { Value = 0.0016, },
+					SoftEdge = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 6534, 96 } },
+				},
+				CursorEdge = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Type = Input { Value = FuID { "Solid" }, },
+					TopLeftRed = Input { Value = 1, },
+					TopLeftGreen = Input { Value = 1, },
+					TopLeftBlue = Input { Value = 1, },
+					TopLeftAlpha = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					EffectMask = Input {
+						SourceOp = "CursorEdgeShape",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 6655, 144 } },
+				},
+				CursorBodyShape = PolylineMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						MaskWidth = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						MaskHeight = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Polyline = Input { Value = Polyline {
+							Closed = true,
+							Points = {
+								{ X = 0, Y = -0, LX = 0, LY = 0, RX = 0, RY = 0 },
+								{ X = 0, Y = -0.027778, LX = 0, LY = 0, RX = 0, RY = 0 },
+								{ X = 0.004167, Y = -0.021296, LX = 0, LY = 0, RX = 0, RY = 0 },
+								{ X = 0.007292, Y = -0.033333, LX = 0, LY = 0, RX = 0, RY = 0 },
+								{ X = 0.009896, Y = -0.031481, LX = 0, LY = 0, RX = 0, RY = 0 },
+								{ X = 0.006771, Y = -0.019444, LX = 0, LY = 0, RX = 0, RY = 0 },
+								{ X = 0.011979, Y = -0.019444, LX = 0, LY = 0, RX = 0, RY = 0 }
+							}
+						}, },
+					Solid = Input { Value = 1, },
+					BorderWidth = Input { Value = 0, },
+					SoftEdge = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 6776, 192 } },
+				},
+				CursorBody = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Type = Input { Value = FuID { "Solid" }, },
+					TopLeftRed = Input { Value = 0.04, },
+					TopLeftGreen = Input { Value = 0.06, },
+					TopLeftBlue = Input { Value = 0.1, },
+					TopLeftAlpha = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					EffectMask = Input {
+						SourceOp = "CursorBodyShape",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 6897, 0 } },
+				},
+				CursorM1 = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "CursorBase",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "CursorEdge",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 7018, 48 } },
+				},
+				CursorM2 = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "CursorM1",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "CursorBody",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 7139, 96 } },
+				},
+				CursorMoveXLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 0.915, RH = { 0.073333, 0.915 } },
+                    [0.22] = { 0.915, LH = { 0.146667, 0.915 }, RH = { 0.224583, 0.915 } },
+                    [0.23375] = { 0.91477, LH = { 0.229167, 0.91477 }, RH = { 0.238333, 0.91477 } },
+                    [0.2475] = { 0.91313, LH = { 0.242917, 0.91313 }, RH = { 0.252083, 0.91313 } },
+                    [0.26125] = { 0.90867, LH = { 0.256667, 0.90867 }, RH = { 0.265833, 0.90867 } },
+                    [0.275] = { 0.9, LH = { 0.270417, 0.9 }, RH = { 0.279583, 0.9 } },
+                    [0.28875] = { 0.8857, LH = { 0.284167, 0.8857 }, RH = { 0.293333, 0.8857 } },
+                    [0.3025] = { 0.86438, LH = { 0.297917, 0.86438 }, RH = { 0.307083, 0.86438 } },
+                    [0.31625] = { 0.83461, LH = { 0.311667, 0.83461 }, RH = { 0.320833, 0.83461 } },
+                    [0.33] = { 0.795, LH = { 0.325417, 0.795 }, RH = { 0.334583, 0.795 } },
+                    [0.34375] = { 0.75539, LH = { 0.339167, 0.75539 }, RH = { 0.348333, 0.75539 } },
+                    [0.3575] = { 0.72563, LH = { 0.352917, 0.72563 }, RH = { 0.362083, 0.72563 } },
+                    [0.37125] = { 0.7043, LH = { 0.366667, 0.7043 }, RH = { 0.375833, 0.7043 } },
+                    [0.385] = { 0.69, LH = { 0.380417, 0.69 }, RH = { 0.389583, 0.69 } },
+                    [0.39875] = { 0.68133, LH = { 0.394167, 0.68133 }, RH = { 0.403333, 0.68133 } },
+                    [0.4125] = { 0.67688, LH = { 0.407917, 0.67688 }, RH = { 0.417083, 0.67688 } },
+                    [0.42625] = { 0.67523, LH = { 0.421667, 0.67523 }, RH = { 0.430833, 0.67523 } },
+                    [0.44] = { 0.675, LH = { 0.435417, 0.675 }, RH = { 0.626667, 0.675 } },
+                    [1] = { 0.675, LH = { 0.813333, 0.675 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				CursorMoveX = LUTLookup {
+					Inputs = {
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "CursorMoveXLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "ClipAGrow.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 7260, 120 } },
+				},
+				CursorMoveYLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 0.705, RH = { 0.073333, 0.705 } },
+                    [0.22] = { 0.705, LH = { 0.146667, 0.705 }, RH = { 0.224583, 0.705 } },
+                    [0.23375] = { 0.70478, LH = { 0.229167, 0.70478 }, RH = { 0.238333, 0.70478 } },
+                    [0.2475] = { 0.7032, LH = { 0.242917, 0.7032 }, RH = { 0.252083, 0.7032 } },
+                    [0.26125] = { 0.69894, LH = { 0.256667, 0.69894 }, RH = { 0.265833, 0.69894 } },
+                    [0.275] = { 0.69062, LH = { 0.270417, 0.69062 }, RH = { 0.279583, 0.69062 } },
+                    [0.28875] = { 0.67692, LH = { 0.284167, 0.67692 }, RH = { 0.293333, 0.67692 } },
+                    [0.3025] = { 0.65648, LH = { 0.297917, 0.65648 }, RH = { 0.307083, 0.65648 } },
+                    [0.31625] = { 0.62796, LH = { 0.311667, 0.62796 }, RH = { 0.320833, 0.62796 } },
+                    [0.33] = { 0.59, LH = { 0.325417, 0.59 }, RH = { 0.334583, 0.59 } },
+                    [0.34375] = { 0.55204, LH = { 0.339167, 0.55204 }, RH = { 0.348333, 0.55204 } },
+                    [0.3575] = { 0.52352, LH = { 0.352917, 0.52352 }, RH = { 0.362083, 0.52352 } },
+                    [0.37125] = { 0.50308, LH = { 0.366667, 0.50308 }, RH = { 0.375833, 0.50308 } },
+                    [0.385] = { 0.48938, LH = { 0.380417, 0.48938 }, RH = { 0.389583, 0.48938 } },
+                    [0.39875] = { 0.48106, LH = { 0.394167, 0.48106 }, RH = { 0.403333, 0.48106 } },
+                    [0.4125] = { 0.4768, LH = { 0.407917, 0.4768 }, RH = { 0.417083, 0.4768 } },
+                    [0.42625] = { 0.47522, LH = { 0.421667, 0.47522 }, RH = { 0.430833, 0.47522 } },
+                    [0.44] = { 0.475, LH = { 0.435417, 0.475 }, RH = { 0.626667, 0.475 } },
+                    [1] = { 0.475, LH = { 0.813333, 0.475 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				CursorMoveY = LUTLookup {
+					Inputs = {
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "CursorMoveYLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "ClipAGrow.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 7381, 120 } },
+				},
+				CursorMovePt = XYPath {
+					Inputs = {
+					X = Input {
+						SourceOp = "CursorMoveX",
+						Source = "Value",
+					},
+					Y = Input {
+						SourceOp = "CursorMoveY",
+						Source = "Value",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 7502, 216 } },
+				},
+				CursorMove = Transform {
+					Inputs = {
+					Center = Input {
+						SourceOp = "CursorMovePt",
+						Source = "Value",
+					},
+					MotionBlur = Input { Value = 1, },
+					Quality = Input { Value = 8, },
+					ShutterAngle = Input { Value = 180, },
+					Input = Input {
+						SourceOp = "CursorM2",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 7623, 144 } },
+				},
+				MergeCursor = Merge {
+					Inputs = {
+					Blend = Input {
+						SourceOp = "MergeCursorFade",
+						Source = "Value",
+					},
+					Background = Input {
+						SourceOp = "MergeChip",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "CursorMove",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 7744, 192 } },
+				},
+				MergeCursorFadeLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 0, RH = { 0.06, 0 } },
+                    [0.18] = { 0, LH = { 0.12, 0 }, RH = { 0.182083, 0 } },
+                    [0.18625] = { 0.23438, LH = { 0.184167, 0.23438 }, RH = { 0.188333, 0.23438 } },
+                    [0.1925] = { 0.4375, LH = { 0.190417, 0.4375 }, RH = { 0.194583, 0.4375 } },
+                    [0.19875] = { 0.60938, LH = { 0.196667, 0.60938 }, RH = { 0.200833, 0.60938 } },
+                    [0.205] = { 0.75, LH = { 0.202917, 0.75 }, RH = { 0.207083, 0.75 } },
+                    [0.21125] = { 0.85938, LH = { 0.209167, 0.85938 }, RH = { 0.213333, 0.85938 } },
+                    [0.2175] = { 0.9375, LH = { 0.215417, 0.9375 }, RH = { 0.219583, 0.9375 } },
+                    [0.22375] = { 0.98438, LH = { 0.221667, 0.98438 }, RH = { 0.225833, 0.98438 } },
+                    [0.23] = { 1, LH = { 0.227917, 1 }, RH = { 0.486667, 1 } },
+                    [1] = { 1, LH = { 0.743333, 1 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				MergeCursorFade = LUTLookup {
+					Inputs = {
+						TimeOffset = Input { Expression = ":local L=comp.GlobalEnd-comp.GlobalStart+1; local f=time-comp.GlobalStart; local S=TimeScale; if S<=0 then S=1 end; local D=5*comp:GetPrefs(\"Comp.FrameFormat.Rate\")/S; local A=ClipAGrow.AnimateOut; local g; if L<=D then if f<=L/2 or A<0.5 then return 0 end; g=math.min(S*(L-f)/L,0.5) else if f<=L/2 then g=math.min(f/D,0.5) elseif A>=0.5 then g=math.min((L-f)/D,0.5) else g=math.max(1-(L-f)/D,0.5) end end; return f/L-g/S", },
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "MergeCursorFadeLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "ClipAGrow.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 7865, 120 } },
+				},
+				CameraSizeLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 1, RH = { 0.011667, 1 } },
+                    [0.035] = { 1.00002, LH = { 0.023333, 1.00002 }, RH = { 0.046667, 1.00002 } },
+                    [0.07] = { 1.00016, LH = { 0.058333, 1.00016 }, RH = { 0.081667, 1.00016 } },
+                    [0.105] = { 1.00062, LH = { 0.093333, 1.00062 }, RH = { 0.116667, 1.00062 } },
+                    [0.14] = { 1.00246, LH = { 0.128333, 1.00246 }, RH = { 0.151667, 1.00246 } },
+                    [0.175] = { 1.0092, LH = { 0.163333, 1.0092 }, RH = { 0.186667, 1.0092 } },
+                    [0.21] = { 1.01879, LH = { 0.198333, 1.01879 }, RH = { 0.221667, 1.01879 } },
+                    [0.245] = { 1.01863, LH = { 0.233333, 1.01863 }, RH = { 0.256667, 1.01863 } },
+                    [0.28] = { 1.01392, LH = { 0.268333, 1.01392 }, RH = { 0.291667, 1.01392 } },
+                    [0.315] = { 1.01517, LH = { 0.303333, 1.01517 }, RH = { 0.326667, 1.01517 } },
+                    [0.35] = { 1.02027, LH = { 0.338333, 1.02027 }, RH = { 0.361667, 1.02027 } },
+                    [0.385] = { 1.02696, LH = { 0.373333, 1.02696 }, RH = { 0.396667, 1.02696 } },
+                    [0.42] = { 1.035, LH = { 0.408333, 1.035 }, RH = { 0.431667, 1.035 } },
+                    [0.455] = { 1.04304, LH = { 0.443333, 1.04304 }, RH = { 0.466667, 1.04304 } },
+                    [0.49] = { 1.04975, LH = { 0.478333, 1.04975 }, RH = { 0.501667, 1.04975 } },
+                    [0.525] = { 1.05523, LH = { 0.513333, 1.05523 }, RH = { 0.536667, 1.05523 } },
+                    [0.56] = { 1.05963, LH = { 0.548333, 1.05963 }, RH = { 0.571667, 1.05963 } },
+                    [0.595] = { 1.06305, LH = { 0.583333, 1.06305 }, RH = { 0.606667, 1.06305 } },
+                    [0.63] = { 1.06563, LH = { 0.618333, 1.06563 }, RH = { 0.641667, 1.06563 } },
+                    [0.665] = { 1.06747, LH = { 0.653333, 1.06747 }, RH = { 0.676667, 1.06747 } },
+                    [0.7] = { 1.0687, LH = { 0.688333, 1.0687 }, RH = { 0.711667, 1.0687 } },
+                    [0.735] = { 1.06945, LH = { 0.723333, 1.06945 }, RH = { 0.746667, 1.06945 } },
+                    [0.77] = { 1.06984, LH = { 0.758333, 1.06984 }, RH = { 0.781667, 1.06984 } },
+                    [0.805] = { 1.06998, LH = { 0.793333, 1.06998 }, RH = { 0.816667, 1.06998 } },
+                    [0.84] = { 1.07, LH = { 0.828333, 1.07 }, RH = { 0.893333, 1.07 } },
+                    [1] = { 1.07, LH = { 0.946667, 1.07 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				CameraSize = LUTLookup {
+					Inputs = {
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "CameraSizeLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "ClipAGrow.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 7986, 120 } },
+				},
+				CameraXLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 0.49, RH = { 0.0175, 0.49 } },
+                    [0.0525] = { 0.49003, LH = { 0.035, 0.49003 }, RH = { 0.07, 0.49003 } },
+                    [0.105] = { 0.49023, LH = { 0.0875, 0.49023 }, RH = { 0.1225, 0.49023 } },
+                    [0.1575] = { 0.49079, LH = { 0.14, 0.49079 }, RH = { 0.175, 0.49079 } },
+                    [0.21] = { 0.49188, LH = { 0.1925, 0.49188 }, RH = { 0.2275, 0.49188 } },
+                    [0.2625] = { 0.49366, LH = { 0.245, 0.49366 }, RH = { 0.28, 0.49366 } },
+                    [0.315] = { 0.49633, LH = { 0.2975, 0.49633 }, RH = { 0.3325, 0.49633 } },
+                    [0.3675] = { 0.50005, LH = { 0.35, 0.50005 }, RH = { 0.385, 0.50005 } },
+                    [0.42] = { 0.505, LH = { 0.4025, 0.505 }, RH = { 0.4375, 0.505 } },
+                    [0.4725] = { 0.50995, LH = { 0.455, 0.50995 }, RH = { 0.49, 0.50995 } },
+                    [0.525] = { 0.51367, LH = { 0.5075, 0.51367 }, RH = { 0.5425, 0.51367 } },
+                    [0.5775] = { 0.51634, LH = { 0.56, 0.51634 }, RH = { 0.595, 0.51634 } },
+                    [0.63] = { 0.51813, LH = { 0.6125, 0.51813 }, RH = { 0.6475, 0.51813 } },
+                    [0.6825] = { 0.51921, LH = { 0.665, 0.51921 }, RH = { 0.7, 0.51921 } },
+                    [0.735] = { 0.51977, LH = { 0.7175, 0.51977 }, RH = { 0.7525, 0.51977 } },
+                    [0.7875] = { 0.51997, LH = { 0.77, 0.51997 }, RH = { 0.805, 0.51997 } },
+                    [0.84] = { 0.52, LH = { 0.8225, 0.52 }, RH = { 0.893333, 0.52 } },
+                    [1] = { 0.52, LH = { 0.946667, 0.52 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				CameraX = LUTLookup {
+					Inputs = {
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "CameraXLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "ClipAGrow.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 8107, 120 } },
+				},
+				CameraPt = XYPath {
+					Inputs = {
+					X = Input {
+						SourceOp = "CameraX",
+						Source = "Value",
+					},
+					Y = Input { Value = 0.5, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 8228, 216 } },
+				},
+				Camera = Transform {
+					Inputs = {
+						MotionBlur = Input { Expression = "ChipDrop.MotionBlurSwitch", },
+						Quality = Input { Value = 8, },
+						ShutterAngle = Input { Value = 180, },
+					Size = Input {
+						SourceOp = "CameraSize",
+						Source = "Value",
+					},
+					Center = Input {
+						SourceOp = "CameraPt",
+						Source = "Value",
+					},
+					Input = Input {
+						SourceOp = "MergeCursor",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 8349, 96 } },
+				},
+			},
+		}
+	},
+	ActiveTool = "Glyph_Launch_TimelineDrop"
+}

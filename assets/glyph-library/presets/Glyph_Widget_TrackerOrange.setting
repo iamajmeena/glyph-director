@@ -1,0 +1,1902 @@
+{
+	Tools = ordered() {
+		Glyph_Widget_TrackerOrange = GroupOperator {
+			CtrlWZoom = false,
+			UserControls = ordered() { GlyphBanner = { LINKS_Name = "<center><img src='data:image/png;base64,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'/></center>", IC_NoReset = true, IC_NoLabel = true, INPID_InputControl = "LabelControl", INP_Passive = true, IC_ControlPage = -1, LBLC_MultiLine = true, LINKID_DataType = "Number" } },
+			Inputs = ordered() {
+				Input1 = InstanceInput {
+					SourceOp = "TitleFollow",
+					Source = "Text",
+					Name = "Title",
+					Page = "Controls",
+				},
+				Input2 = InstanceInput {
+					SourceOp = "HeadingFollow",
+					Source = "Text",
+					Name = "Heading",
+					Page = "Controls",
+				},
+				Input3 = InstanceInput {
+					SourceOp = "SubLineFollow",
+					Source = "Text",
+					Name = "Sub Line",
+					Page = "Controls",
+				},
+				Input4 = InstanceInput {
+					SourceOp = "Title",
+					Source = "Font",
+					Name = "Font",
+					Page = "Controls",
+					ControlGroup = 219,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "Title",
+					Source = "Style",
+					Name = "Style",
+					Page = "Controls",
+					ControlGroup = 219,
+				},
+				Input6 = InstanceInput {
+					SourceOp = "DialTurn",
+					Source = "TimeScale",
+					Name = "Speed",
+					Default = 1,
+					MinScale = 0.25,
+					MaxScale = 4,
+					Page = "Controls",
+				},
+				Input7 = InstanceInput {
+					SourceOp = "Heading",
+					Source = "ShadingGradient1",
+					Name = "Heading Gradient",
+					Page = "Controls",
+				},
+				Input8 = InstanceInput {
+					SourceOp = "Title",
+					Source = "Red1",
+					Name = "Title Colour",
+					ControlGroup = 213,
+					Page = "Controls",
+					Default = 0.88,
+				},
+				Input9 = InstanceInput {
+					SourceOp = "Title",
+					Source = "Green1",
+					ControlGroup = 213,
+					Page = "Controls",
+					Default = 0.88,
+				},
+				Input10 = InstanceInput {
+					SourceOp = "Title",
+					Source = "Blue1",
+					ControlGroup = 213,
+					Page = "Controls",
+					Default = 0.9,
+				},
+				Input11 = InstanceInput {
+					SourceOp = "SubLine",
+					Source = "Red1",
+					Name = "Sub Line Colour",
+					ControlGroup = 214,
+					Page = "Controls",
+					Default = 0.88,
+				},
+				Input12 = InstanceInput {
+					SourceOp = "SubLine",
+					Source = "Green1",
+					ControlGroup = 214,
+					Page = "Controls",
+					Default = 0.88,
+				},
+				Input13 = InstanceInput {
+					SourceOp = "SubLine",
+					Source = "Blue1",
+					ControlGroup = 214,
+					Page = "Controls",
+					Default = 0.9,
+				},
+				Input14 = InstanceInput {
+					SourceOp = "OrangeColour",
+					Source = "BottomRightRed",
+					Name = "Right Glow Colour",
+					ControlGroup = 215,
+					Page = "Controls",
+					Default = 1,
+				},
+				Input15 = InstanceInput {
+					SourceOp = "OrangeColour",
+					Source = "BottomRightGreen",
+					ControlGroup = 215,
+					Page = "Controls",
+					Default = 0.45,
+				},
+				Input16 = InstanceInput {
+					SourceOp = "OrangeColour",
+					Source = "BottomRightBlue",
+					ControlGroup = 215,
+					Page = "Controls",
+					Default = 0,
+				},
+				Input17 = InstanceInput {
+					SourceOp = "PurpleColour",
+					Source = "BottomLeftRed",
+					Name = "Left Glow Colour",
+					ControlGroup = 216,
+					Page = "Controls",
+					Default = 0.580392,
+				},
+				Input18 = InstanceInput {
+					SourceOp = "PurpleColour",
+					Source = "BottomLeftGreen",
+					ControlGroup = 216,
+					Page = "Controls",
+					Default = 0.215686,
+				},
+				Input19 = InstanceInput {
+					SourceOp = "PurpleColour",
+					Source = "BottomLeftBlue",
+					ControlGroup = 216,
+					Page = "Controls",
+					Default = 1,
+				},
+				Input20 = InstanceInput {
+					SourceOp = "Base",
+					Source = "TopLeftRed",
+					Name = "Background Top Colour",
+					ControlGroup = 217,
+					Page = "Controls",
+					Default = 0.18,
+				},
+				Input21 = InstanceInput {
+					SourceOp = "Base",
+					Source = "TopLeftGreen",
+					ControlGroup = 217,
+					Page = "Controls",
+					Default = 0,
+				},
+				Input22 = InstanceInput {
+					SourceOp = "Base",
+					Source = "TopLeftBlue",
+					ControlGroup = 217,
+					Page = "Controls",
+					Default = 0.17,
+				},
+				Input23 = InstanceInput {
+					SourceOp = "Base",
+					Source = "BottomRightRed",
+					Name = "Background Bottom Colour",
+					ControlGroup = 218,
+					Page = "Controls",
+					Default = 0.14,
+				},
+				Input24 = InstanceInput {
+					SourceOp = "Base",
+					Source = "BottomRightGreen",
+					ControlGroup = 218,
+					Page = "Controls",
+					Default = 0.1,
+				},
+				Input25 = InstanceInput {
+					SourceOp = "Base",
+					Source = "BottomRightBlue",
+					ControlGroup = 218,
+					Page = "Controls",
+					Default = 0.004,
+				},
+				Input26 = InstanceInput {
+					SourceOp = "MergeDial",
+					Source = "Blend",
+					Name = "Dial Opacity",
+					Default = 0.62,
+					MinScale = 0,
+					MaxScale = 1,
+					Page = "Controls",
+				},
+				Input27 = InstanceInput {
+					SourceOp = "DialTurn",
+					Source = "Scale",
+					Name = "Dial Turn",
+					Default = 1,
+					MinScale = -4,
+					MaxScale = 4,
+					Page = "Controls",
+				},
+				Input28 = InstanceInput {
+					SourceOp = "GlassBlur",
+					Source = "XBlurSize",
+					Name = "Glass Blur",
+					Default = 8.25,
+					MinScale = 0,
+					MaxScale = 30,
+					Page = "Controls",
+				},
+				Input29 = InstanceInput {
+					SourceOp = "CardRefract",
+					Source = "RefractionStrength",
+					Name = "Glass Refraction",
+					Default = -3.25,
+					MinScale = -10,
+					MaxScale = 0,
+					Page = "Controls",
+				},
+							PubAnimateOut = InstanceInput {
+					SourceOp = "DialTurn",
+					Source = "AnimateOut",
+					Name = "Animate Out",
+					Default = 0,
+					Page = "Controls",
+				},
+							PubMotionBlurSwitch = InstanceInput {
+					SourceOp = "DialSpin",
+					Source = "MotionBlurSwitch",
+					Name = "Motion Blur",
+					Default = 0,
+					Page = "Controls",
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "PushOut",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo {
+				Pos = { 0, 0 },
+				Flags = { AllowPan = false, ConnectedToSelf = true, AutoSnap = true },
+				Size = { 350, 300, 175, 24.2424 },
+				Direction = "Horizontal",
+				PipeStyle = "Direct",
+				Scale = 1,
+				Offset = { 0, 0 }
+			},
+			Tools = ordered() {
+				CanvasFitW = PublishNumber {
+					CtrlWZoom = false,
+					Inputs = {
+						Value = Input { Expression = "floor(1920*min(comp:GetPrefs('Comp.FrameFormat.Width')/1920, comp:GetPrefs('Comp.FrameFormat.Height')/1080) + 0.5)", },
+					},
+				},
+				CanvasFitH = PublishNumber {
+					CtrlWZoom = false,
+					Inputs = {
+						Value = Input { Expression = "floor(1080*min(comp:GetPrefs('Comp.FrameFormat.Width')/1920, comp:GetPrefs('Comp.FrameFormat.Height')/1080) + 0.5)", },
+					},
+				},
+				Base = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Type = Input { Value = FuID { "Corner" }, },
+					TopLeftRed = Input { Value = 0.18, },
+					TopLeftGreen = Input { Value = 0, },
+					TopLeftBlue = Input { Value = 0.17, },
+					TopLeftAlpha = Input { Value = 1, },
+					TopRightRed = Input { Value = 0.012, },
+					TopRightGreen = Input { Value = 0, },
+					TopRightBlue = Input { Value = 0.004, },
+					TopRightAlpha = Input { Value = 1, },
+					BottomLeftRed = Input { Value = 0.012, },
+					BottomLeftGreen = Input { Value = 0, },
+					BottomLeftBlue = Input { Value = 0.004, },
+					BottomLeftAlpha = Input { Value = 1, },
+					BottomRightRed = Input { Value = 0.14, },
+					BottomRightGreen = Input { Value = 0.1, },
+					BottomRightBlue = Input { Value = 0.004, },
+					BottomRightAlpha = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 121, 48 } },
+				},
+				CardInner = RectangleMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						MaskWidth = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						MaskHeight = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Center = Input { Value = { 0.5, 0.5 }, },
+					Width = Input { Value = 0.5, },
+					Height = Input { Value = 0.5, },
+					CornerRadius = Input { Value = 0.465, },
+					BorderWidth = Input { Value = 0, },
+					Solid = Input { Value = 1, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 242, 96 } },
+				},
+				OrangeShape = RectangleMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						MaskWidth = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						MaskHeight = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Center = Input { Value = { 0.456, 0.505 }, },
+					Width = Input { Value = 0.567, },
+					Height = Input { Value = 0.701, },
+					CornerRadius = Input { Value = 1, },
+					BorderWidth = Input { Value = 0.076, },
+					Solid = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 363, 144 } },
+				},
+				OrangeColour = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Type = Input { Value = FuID { "Corner" }, },
+					TopLeftRed = Input { Value = 0, },
+					TopLeftGreen = Input { Value = 0, },
+					TopLeftBlue = Input { Value = 0, },
+					TopLeftAlpha = Input { Value = 1, },
+					TopRightRed = Input { Value = 0, },
+					TopRightGreen = Input { Value = 0, },
+					TopRightBlue = Input { Value = 0, },
+					TopRightAlpha = Input { Value = 1, },
+					BottomLeftRed = Input { Value = 0, },
+					BottomLeftGreen = Input { Value = 0, },
+					BottomLeftBlue = Input { Value = 0, },
+					BottomLeftAlpha = Input { Value = 1, },
+					BottomRightRed = Input { Value = 1, },
+					BottomRightGreen = Input { Value = 0.45, },
+					BottomRightBlue = Input { Value = 0, },
+					BottomRightAlpha = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					EffectMask = Input {
+						SourceOp = "OrangeShape",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 484, 192 } },
+				},
+				OrangeGlow = Glow {
+					Inputs = {
+					XGlowSize = Input { Value = 13.4, },
+					Glow = Input { Value = 0.827, },
+					Blend = Input { Value = 0.2, },
+					ClippingMode = Input { Value = FuID { "Frame" }, },
+					Input = Input {
+						SourceOp = "OrangeColour",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 605, 0 } },
+				},
+				OrangeWave = ofx.com.blackmagicdesign.resolvefx.Waviness {
+					Inputs = {
+					wavinessType = Input { Value = FuID { "WAVINESS_TYPE_HORIZONTAL" }, },
+					scale = Input { Value = 13, },
+					strength = Input { Value = 3.55, },
+					phase = Input { Value = 0, },
+					animate = Input { Value = 1, },
+					speed = Input { Expression = "0.079*DialTurn.TimeScale", },
+					Source = Input {
+						SourceOp = "OrangeGlow",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 726, 48 } },
+				},
+				PurpleShape = RectangleMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						MaskWidth = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						MaskHeight = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Center = Input { Value = { 0.107, 0.505 }, },
+					Width = Input { Value = 0.567, },
+					Height = Input { Value = 0.701, },
+					CornerRadius = Input { Value = 1, },
+					BorderWidth = Input { Value = 0.149, },
+					Solid = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 847, 96 } },
+				},
+				PurpleColour = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Type = Input { Value = FuID { "Corner" }, },
+					TopLeftRed = Input { Value = 0, },
+					TopLeftGreen = Input { Value = 0, },
+					TopLeftBlue = Input { Value = 0, },
+					TopLeftAlpha = Input { Value = 1, },
+					TopRightRed = Input { Value = 0, },
+					TopRightGreen = Input { Value = 0, },
+					TopRightBlue = Input { Value = 0, },
+					TopRightAlpha = Input { Value = 1, },
+					BottomLeftRed = Input { Value = 0.580392, },
+					BottomLeftGreen = Input { Value = 0.215686, },
+					BottomLeftBlue = Input { Value = 1, },
+					BottomLeftAlpha = Input { Value = 1, },
+					BottomRightRed = Input { Value = 0, },
+					BottomRightGreen = Input { Value = 0, },
+					BottomRightBlue = Input { Value = 0, },
+					BottomRightAlpha = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					EffectMask = Input {
+						SourceOp = "PurpleShape",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 968, 144 } },
+				},
+				PurpleGlow = Glow {
+					Inputs = {
+					XGlowSize = Input { Value = 13.4, },
+					Glow = Input { Value = 0.827, },
+					Blend = Input { Value = 0.2, },
+					ClippingMode = Input { Value = FuID { "Frame" }, },
+					Input = Input {
+						SourceOp = "PurpleColour",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1089, 192 } },
+				},
+				PurpleWave = ofx.com.blackmagicdesign.resolvefx.Waviness {
+					Inputs = {
+					wavinessType = Input { Value = FuID { "WAVINESS_TYPE_VERTICAL" }, },
+					scale = Input { Value = 13, },
+					strength = Input { Value = 17, },
+					phase = Input { Value = 0, },
+					animate = Input { Value = 1, },
+					speed = Input { Expression = "0.079*DialTurn.TimeScale", },
+					Source = Input {
+						SourceOp = "PurpleGlow",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1210, 0 } },
+				},
+				MergeOrange = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "Base",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "OrangeWave",
+						Source = "Output",
+					},
+					EffectMask = Input {
+						SourceOp = "CardInner",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1331, 48 } },
+				},
+				MergePurple = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeOrange",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "PurpleWave",
+						Source = "Output",
+					},
+					EffectMask = Input {
+						SourceOp = "CardInner",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1452, 96 } },
+				},
+				GlassBlur = Blur {
+					Inputs = {
+					XBlurSize = Input { Value = 8.25, },
+					ClippingMode = Input { Value = FuID { "Frame" }, },
+					Input = Input {
+						SourceOp = "MergePurple",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1573, 144 } },
+				},
+				CardShape = RectangleMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						MaskWidth = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						MaskHeight = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Center = Input { Value = { 0.5, 0.5 }, },
+					Width = Input { Value = 0.5, },
+					Height = Input { Value = 0.5, },
+					CornerRadius = Input { Value = 0.441, },
+					BorderWidth = Input { Value = 0, },
+					Solid = Input { Value = 1, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1694, 192 } },
+				},
+				CardRefract = Displace {
+					Inputs = {
+					Type = Input { Value = 0, },
+					Center = Input { Value = { 0.5, 0.5 }, },
+					Channel = Input { Value = 4, },
+					Offset = Input { Value = -1, },
+					RefractionStrength = Input { Value = -3.25, },
+					LightPower = Input { Value = 3, },
+					LightAngle = Input { Value = 135, },
+					Spread = Input { Value = 1.417, },
+					LightChannel = Input { Value = 0, },
+					Input = Input {
+						SourceOp = "GlassBlur",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "CardShape",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1815, 0 } },
+				},
+				MergeGlass = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergePurple",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "CardRefract",
+						Source = "Output",
+					},
+					EffectMask = Input {
+						SourceOp = "CardShape",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1936, 48 } },
+				},
+				DialTickLong = sRectangle {
+					Inputs = {
+					Width = Input { Value = 0.03646, },
+					Height = Input { Value = 0.00182, },
+					["Translate.X"] = Input { Value = 0.05968, },
+					["Translate.Y"] = Input { Value = 0.16396, },
+					Angle = Input { Value = 70, },
+					Solid = Input { Value = 1, },
+					Red = Input { Value = 1, },
+					Green = Input { Value = 1, },
+					Blue = Input { Value = 1, },
+					Alpha = Input { Value = 1, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 2057, 96 } },
+				},
+				DialTicksLong = sDuplicate {
+					Inputs = {
+					Copies = Input { Value = 24, },
+					ZRotation = Input { Value = 10, },
+					XPivot = Input { Value = 0, },
+					YPivot = Input { Value = 0, },
+					Input = Input {
+						SourceOp = "DialTickLong",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 2178, 144 } },
+				},
+				DialTickShort = sRectangle {
+					Inputs = {
+					Width = Input { Value = 0.01562, },
+					Height = Input { Value = 0.00104, },
+					["Translate.X"] = Input { Value = 0.06235, },
+					["Translate.Y"] = Input { Value = 0.1713, },
+					Angle = Input { Value = 70, },
+					Solid = Input { Value = 1, },
+					Red = Input { Value = 1, },
+					Green = Input { Value = 1, },
+					Blue = Input { Value = 1, },
+					Alpha = Input { Value = 1, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 2299, 192 } },
+				},
+				DialTicksShort = sDuplicate {
+					Inputs = {
+					Copies = Input { Value = 120, },
+					ZRotation = Input { Value = 2, },
+					XPivot = Input { Value = 0, },
+					YPivot = Input { Value = 0, },
+					Input = Input {
+						SourceOp = "DialTickShort",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 2420, 0 } },
+				},
+				DialNeedle = sRectangle {
+					Inputs = {
+					Width = Input { Value = 0.15885, },
+					Height = Input { Value = 0.00104, },
+					["Translate.X"] = Input { Value = -0.17057, },
+					["Translate.Y"] = Input { Value = 0, },
+					Solid = Input { Value = 1, },
+					Red = Input { Value = 1, },
+					Green = Input { Value = 1, },
+					Blue = Input { Value = 1, },
+					Alpha = Input { Value = 1, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 2541, 48 } },
+				},
+				DialShapes = sMerge {
+					Inputs = {
+					Input1 = Input {
+						SourceOp = "DialTicksLong",
+						Source = "Output",
+					},
+					Input2 = Input {
+						SourceOp = "DialTicksShort",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 2662, 96 } },
+				},
+				DialShapes2 = sMerge {
+					Inputs = {
+					Input1 = Input {
+						SourceOp = "DialShapes",
+						Source = "Output",
+					},
+					Input2 = Input {
+						SourceOp = "DialNeedle",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 2783, 144 } },
+				},
+				DialRender = sRender {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Input = Input {
+						SourceOp = "DialShapes2",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 2904, 192 } },
+				},
+				DialNum220 = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					StyledText = Input { Value = StyledText {
+              Value = "220"
+            }, },
+					Font = Input { Value = "Inter", },
+					Style = Input { Value = "Regular", },
+					Size = Input { Value = 0.01983, },
+					LineSpacing = Input { Value = 0.9, },
+					Center = Input { Value = { 0.36876, 0.22195 }, },
+					AngleZ = Input { Value = 140, },
+					Red1 = Input { Value = 1, },
+					Green1 = Input { Value = 1, },
+					Blue1 = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 3025, 0 } },
+				},
+				MergeDialNum220 = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "DialRender",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "DialNum220",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 3146, 48 } },
+				},
+				DialNum230 = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					StyledText = Input { Value = StyledText {
+              Value = "230"
+            }, },
+					Font = Input { Value = "Inter", },
+					Style = Input { Value = "Regular", },
+					Size = Input { Value = 0.01983, },
+					LineSpacing = Input { Value = 0.9, },
+					Center = Input { Value = { 0.3436, 0.26669 }, },
+					AngleZ = Input { Value = 130, },
+					Red1 = Input { Value = 1, },
+					Green1 = Input { Value = 1, },
+					Blue1 = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 3267, 96 } },
+				},
+				MergeDialNum230 = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeDialNum220",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "DialNum230",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 3388, 144 } },
+				},
+				DialNum240 = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					StyledText = Input { Value = StyledText {
+              Value = "240"
+            }, },
+					Font = Input { Value = "Inter", },
+					Style = Input { Value = "Regular", },
+					Size = Input { Value = 0.01983, },
+					LineSpacing = Input { Value = 0.9, },
+					Center = Input { Value = { 0.32319, 0.31852 }, },
+					AngleZ = Input { Value = 120, },
+					Red1 = Input { Value = 1, },
+					Green1 = Input { Value = 1, },
+					Blue1 = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 3509, 192 } },
+				},
+				MergeDialNum240 = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeDialNum230",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "DialNum240",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 3630, 0 } },
+				},
+				DialNum250 = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					StyledText = Input { Value = StyledText {
+              Value = "250"
+            }, },
+					Font = Input { Value = "Inter", },
+					Style = Input { Value = "Regular", },
+					Size = Input { Value = 0.01983, },
+					LineSpacing = Input { Value = 0.9, },
+					Center = Input { Value = { 0.30815, 0.37586 }, },
+					AngleZ = Input { Value = 110, },
+					Red1 = Input { Value = 1, },
+					Green1 = Input { Value = 1, },
+					Blue1 = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 3751, 48 } },
+				},
+				MergeDialNum250 = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeDialNum240",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "DialNum250",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 3872, 96 } },
+				},
+				DialNum260 = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					StyledText = Input { Value = StyledText {
+              Value = "260"
+            }, },
+					Font = Input { Value = "Inter", },
+					Style = Input { Value = "Regular", },
+					Size = Input { Value = 0.01983, },
+					LineSpacing = Input { Value = 0.9, },
+					Center = Input { Value = { 0.29894, 0.43697 }, },
+					AngleZ = Input { Value = 100, },
+					Red1 = Input { Value = 1, },
+					Green1 = Input { Value = 1, },
+					Blue1 = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 3993, 144 } },
+				},
+				MergeDialNum260 = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeDialNum250",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "DialNum260",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 4114, 192 } },
+				},
+				DialNum270 = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					StyledText = Input { Value = StyledText {
+              Value = "270"
+            }, },
+					Font = Input { Value = "Inter", },
+					Style = Input { Value = "Regular", },
+					Size = Input { Value = 0.01983, },
+					LineSpacing = Input { Value = 0.9, },
+					Center = Input { Value = { 0.29583, 0.5 }, },
+					AngleZ = Input { Value = 90, },
+					Red1 = Input { Value = 1, },
+					Green1 = Input { Value = 1, },
+					Blue1 = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 4235, 0 } },
+				},
+				MergeDialNum270 = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeDialNum260",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "DialNum270",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 4356, 48 } },
+				},
+				DialNum280 = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					StyledText = Input { Value = StyledText {
+              Value = "280"
+            }, },
+					Font = Input { Value = "Inter", },
+					Style = Input { Value = "Regular", },
+					Size = Input { Value = 0.01983, },
+					LineSpacing = Input { Value = 0.9, },
+					Center = Input { Value = { 0.29894, 0.56303 }, },
+					AngleZ = Input { Value = 80, },
+					Red1 = Input { Value = 1, },
+					Green1 = Input { Value = 1, },
+					Blue1 = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 4477, 96 } },
+				},
+				MergeDialNum280 = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeDialNum270",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "DialNum280",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 4598, 144 } },
+				},
+				DialNum290 = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					StyledText = Input { Value = StyledText {
+              Value = "290"
+            }, },
+					Font = Input { Value = "Inter", },
+					Style = Input { Value = "Regular", },
+					Size = Input { Value = 0.01983, },
+					LineSpacing = Input { Value = 0.9, },
+					Center = Input { Value = { 0.30815, 0.62414 }, },
+					AngleZ = Input { Value = 70, },
+					Red1 = Input { Value = 1, },
+					Green1 = Input { Value = 1, },
+					Blue1 = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 4719, 192 } },
+				},
+				MergeDialNum290 = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeDialNum280",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "DialNum290",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 4840, 0 } },
+				},
+				DialNum300 = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					StyledText = Input { Value = StyledText {
+              Value = "300"
+            }, },
+					Font = Input { Value = "Inter", },
+					Style = Input { Value = "Regular", },
+					Size = Input { Value = 0.01983, },
+					LineSpacing = Input { Value = 0.9, },
+					Center = Input { Value = { 0.32319, 0.68148 }, },
+					AngleZ = Input { Value = 60, },
+					Red1 = Input { Value = 1, },
+					Green1 = Input { Value = 1, },
+					Blue1 = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 4961, 48 } },
+				},
+				MergeDialNum300 = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeDialNum290",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "DialNum300",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 5082, 96 } },
+				},
+				DialNum310 = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					StyledText = Input { Value = StyledText {
+              Value = "310"
+            }, },
+					Font = Input { Value = "Inter", },
+					Style = Input { Value = "Regular", },
+					Size = Input { Value = 0.01983, },
+					LineSpacing = Input { Value = 0.9, },
+					Center = Input { Value = { 0.3436, 0.73331 }, },
+					AngleZ = Input { Value = 50, },
+					Red1 = Input { Value = 1, },
+					Green1 = Input { Value = 1, },
+					Blue1 = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 5203, 144 } },
+				},
+				MergeDialNum310 = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeDialNum300",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "DialNum310",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 5324, 192 } },
+				},
+				DialNum320 = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					StyledText = Input { Value = StyledText {
+              Value = "320"
+            }, },
+					Font = Input { Value = "Inter", },
+					Style = Input { Value = "Regular", },
+					Size = Input { Value = 0.01983, },
+					LineSpacing = Input { Value = 0.9, },
+					Center = Input { Value = { 0.36876, 0.77805 }, },
+					AngleZ = Input { Value = 40, },
+					Red1 = Input { Value = 1, },
+					Green1 = Input { Value = 1, },
+					Blue1 = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 5445, 0 } },
+				},
+				MergeDialNum320 = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeDialNum310",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "DialNum320",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 5566, 48 } },
+				},
+				DialW = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					StyledText = Input { Value = StyledText {
+              Value = "W\n270°"
+            }, },
+					Font = Input { Value = "Inter", },
+					Style = Input { Value = "Regular", },
+					Size = Input { Value = 0.01803, },
+					LineSpacing = Input { Value = 0.9, },
+					Center = Input { Value = { 0.22396, 0.5 }, },
+					AngleZ = Input { Value = 90, },
+					Red1 = Input { Value = 1, },
+					Green1 = Input { Value = 1, },
+					Blue1 = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 5687, 96 } },
+				},
+				MergeDialW = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeDialNum320",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "DialW",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 5808, 144 } },
+				},
+				DialWNW = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					StyledText = Input { Value = StyledText {
+              Value = "WNW\n292.5°"
+            }, },
+					Font = Input { Value = "Inter", },
+					Style = Input { Value = "Regular", },
+					Size = Input { Value = 0.01262, },
+					LineSpacing = Input { Value = 0.9, },
+					Center = Input { Value = { 0.25941, 0.67717 }, },
+					AngleZ = Input { Value = 67.5, },
+					Red1 = Input { Value = 1, },
+					Green1 = Input { Value = 1, },
+					Blue1 = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 5929, 192 } },
+				},
+				MergeDialWNW = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeDialW",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "DialWNW",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 6050, 0 } },
+				},
+				DialWSW = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					StyledText = Input { Value = StyledText {
+              Value = "WSW\n247.5°"
+            }, },
+					Font = Input { Value = "Inter", },
+					Style = Input { Value = "Regular", },
+					Size = Input { Value = 0.01262, },
+					LineSpacing = Input { Value = 0.9, },
+					Center = Input { Value = { 0.26903, 0.32992 }, },
+					AngleZ = Input { Value = 112.5, },
+					Red1 = Input { Value = 1, },
+					Green1 = Input { Value = 1, },
+					Blue1 = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 6171, 48 } },
+				},
+				MergeDialWSW = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeDialWNW",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "DialWSW",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 6292, 96 } },
+				},
+				DialTurnLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 45, RH = { 0.010477, 45 } },
+                    [0.03143] = { 36.02952, LH = { 0.020953, 36.02952 }, RH = { 0.041907, 36.02952 } },
+                    [0.06286] = { 28.33819, LH = { 0.052383, 28.33819 }, RH = { 0.073337, 28.33819 } },
+                    [0.09429] = { 21.82762, LH = { 0.083813, 21.82762 }, RH = { 0.104763, 21.82762 } },
+                    [0.12571] = { 16.39942, LH = { 0.115237, 16.39942 }, RH = { 0.136187, 16.39942 } },
+                    [0.15714] = { 11.95517, LH = { 0.146663, 11.95517 }, RH = { 0.167617, 11.95517 } },
+                    [0.18857] = { 8.3965, LH = { 0.178093, 8.3965 }, RH = { 0.199047, 8.3965 } },
+                    [0.22] = { 5.625, LH = { 0.209523, 5.625 }, RH = { 0.230477, 5.625 } },
+                    [0.25143] = { 3.54227, LH = { 0.240953, 3.54227 }, RH = { 0.261907, 3.54227 } },
+                    [0.28286] = { 2.04993, LH = { 0.272383, 2.04993 }, RH = { 0.293337, 2.04993 } },
+                    [0.31429] = { 1.04956, LH = { 0.303813, 1.04956 }, RH = { 0.324763, 1.04956 } },
+                    [0.34571] = { 0.44278, LH = { 0.335237, 0.44278 }, RH = { 0.356187, 0.44278 } },
+                    [0.37714] = { 0.1312, LH = { 0.366663, 0.1312 }, RH = { 0.387617, 0.1312 } },
+                    [0.40857] = { 0.0164, LH = { 0.398093, 0.0164 }, RH = { 0.419047, 0.0164 } },
+                    [0.44] = { 0, LH = { 0.429523, 0 }, RH = { 0.626667, 0 } },
+                    [1] = { 0, LH = { 0.813333, 0 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				DialTurn = LUTLookup {
+					UserControls = ordered() { AnimateOut = { INP_Integer = true, INPID_InputControl = "CheckboxControl", INP_Default = 0, INP_MinAllowed = 0, INP_MaxAllowed = 1, LINKID_DataType = "Number", ICS_ControlPage = "Controls", LINKS_Name = "Animate Out" } },
+					Inputs = {
+						AnimateOut = Input { Value = 0, },
+						TimeOffset = Input { Expression = ":local L=comp.GlobalEnd-comp.GlobalStart+1; local f=time-comp.GlobalStart; local S=TimeScale; if S<=0 then S=1 end; local D=5*comp:GetPrefs(\"Comp.FrameFormat.Rate\")/S; local A=DialTurn.AnimateOut; local g; if L<=D then if f<=L/2 or A<0.5 then return 0 end; g=math.min(S*(L-f)/L,0.5) else if f<=L/2 then g=math.min(f/D,0.5) elseif A>=0.5 then g=math.min((L-f)/D,0.5) else g=math.max(1-(L-f)/D,0.5) end end; return f/L-g/S", },
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "DialTurnLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Value = 1, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 6413, 120 } },
+				},
+				DialSpin = Transform {
+					UserControls = ordered() { MotionBlurSwitch = { INP_Integer = true, INPID_InputControl = "CheckboxControl", INP_Default = 0, INP_MinAllowed = 0, INP_MaxAllowed = 1, LINKID_DataType = "Number", ICS_ControlPage = "Controls", LINKS_Name = "Motion Blur" } },
+					Inputs = {
+						MotionBlurSwitch = Input { Value = 0, },
+						MotionBlur = Input { Expression = "DialSpin.MotionBlurSwitch", },
+						Quality = Input { Value = 8, },
+						ShutterAngle = Input { Value = 180, },
+					Center = Input { Value = { 0.57552, 0.48148 }, },
+					Angle = Input {
+						SourceOp = "DialTurn",
+						Source = "Value",
+					},
+					Input = Input {
+						SourceOp = "MergeDialWSW",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 6534, 0 } },
+				},
+				DialFade = RectangleMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						MaskWidth = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						MaskHeight = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					Center = Input { Value = { -0.139, 0.5 }, },
+					Width = Input { Value = 1, },
+					Height = Input { Value = 0.307, },
+					SoftEdge = Input { Value = 0.1717, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 6655, 48 } },
+				},
+				MergeDial = Merge {
+					Inputs = {
+					Blend = Input { Value = 0.62, },
+					Background = Input {
+						SourceOp = "MergeGlass",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "DialSpin",
+						Source = "Output",
+					},
+					EffectMask = Input {
+						SourceOp = "DialFade",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 6776, 96 } },
+				},
+				TitleOpLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 0, RH = { 0.003, 0 } },
+                    [0.009] = { 0.5, LH = { 0.006, 0.5 }, RH = { 0.012, 0.5 } },
+                    [0.018] = { 1, LH = { 0.015, 1 }, RH = { 0.345333, 1 } },
+                    [1] = { 1, LH = { 0.672667, 1 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				TitleOp = LUTLookup {
+					Inputs = {
+						TimeOffset = Input { Expression = ":local L=comp.GlobalEnd-comp.GlobalStart+1; local f=time-comp.GlobalStart; local S=TimeScale; if S<=0 then S=1 end; local D=5*comp:GetPrefs(\"Comp.FrameFormat.Rate\")/S; local A=DialTurn.AnimateOut; local g; if L<=D then if f<=L/2 or A<0.5 then return 0 end; g=math.min(S*(L-f)/L,0.5) else if f<=L/2 then g=math.min(f/D,0.5) elseif A>=0.5 then g=math.min((L-f)/D,0.5) else g=math.max(1-(L-f)/D,0.5) end end; return f/L-g/S", },
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "TitleOpLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "DialTurn.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 6897, 120 } },
+				},
+				TitleSprLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { -0.012, RH = { 0.001903, -0.012 } },
+                    [0.00571] = { -0.0101, LH = { 0.003807, -0.0101 }, RH = { 0.007617, -0.0101 } },
+                    [0.01143] = { -0.00705, LH = { 0.009523, -0.00705 }, RH = { 0.013333, -0.00705 } },
+                    [0.01714] = { -0.00348, LH = { 0.015237, -0.00348 }, RH = { 0.019047, -0.00348 } },
+                    [0.02286] = { -0, LH = { 0.020953, -0 }, RH = { 0.024763, -0 } },
+                    [0.02857] = { 0.00289, LH = { 0.026667, 0.00289 }, RH = { 0.030477, 0.00289 } },
+                    [0.03429] = { 0.00486, LH = { 0.032383, 0.00486 }, RH = { 0.036193, 0.00486 } },
+                    [0.04] = { 0.00579, LH = { 0.038097, 0.00579 }, RH = { 0.041903, 0.00579 } },
+                    [0.04571] = { 0.00571, LH = { 0.043807, 0.00571 }, RH = { 0.047617, 0.00571 } },
+                    [0.05143] = { 0.00481, LH = { 0.049523, 0.00481 }, RH = { 0.053333, 0.00481 } },
+                    [0.05714] = { 0.00335, LH = { 0.055237, 0.00335 }, RH = { 0.059047, 0.00335 } },
+                    [0.06286] = { 0.00165, LH = { 0.060953, 0.00165 }, RH = { 0.064763, 0.00165 } },
+                    [0.06857] = { 0, LH = { 0.066667, 0 }, RH = { 0.070477, 0 } },
+                    [0.07429] = { -0.00137, LH = { 0.072383, -0.00137 }, RH = { 0.076193, -0.00137 } },
+                    [0.08] = { -0.00231, LH = { 0.078097, -0.00231 }, RH = { 0.081903, -0.00231 } },
+                    [0.08571] = { -0.00275, LH = { 0.083807, -0.00275 }, RH = { 0.087617, -0.00275 } },
+                    [0.09143] = { -0.00272, LH = { 0.089523, -0.00272 }, RH = { 0.093333, -0.00272 } },
+                    [0.09714] = { -0.00229, LH = { 0.095237, -0.00229 }, RH = { 0.099047, -0.00229 } },
+                    [0.10286] = { -0.0016, LH = { 0.100953, -0.0016 }, RH = { 0.104763, -0.0016 } },
+                    [0.10857] = { -0.00079, LH = { 0.106667, -0.00079 }, RH = { 0.110477, -0.00079 } },
+                    [0.11429] = { -0, LH = { 0.112383, -0 }, RH = { 0.116193, -0 } },
+                    [0.12] = { 0.00065, LH = { 0.118097, 0.00065 }, RH = { 0.121903, 0.00065 } },
+                    [0.12571] = { 0.0011, LH = { 0.123807, 0.0011 }, RH = { 0.127617, 0.0011 } },
+                    [0.13143] = { 0.00131, LH = { 0.129523, 0.00131 }, RH = { 0.133333, 0.00131 } },
+                    [0.13714] = { 0.00129, LH = { 0.135237, 0.00129 }, RH = { 0.139047, 0.00129 } },
+                    [0.14286] = { 0.00109, LH = { 0.140953, 0.00109 }, RH = { 0.144763, 0.00109 } },
+                    [0.14857] = { 0.00076, LH = { 0.146667, 0.00076 }, RH = { 0.150477, 0.00076 } },
+                    [0.15429] = { 0.00037, LH = { 0.152383, 0.00037 }, RH = { 0.156193, 0.00037 } },
+                    [0.16] = { 0, LH = { 0.158097, 0 }, RH = { 0.44, 0 } },
+                    [1] = { 0, LH = { 0.72, 0 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				TitleSpr = LUTLookup {
+					Inputs = {
+						TimeOffset = Input { Expression = ":local L=comp.GlobalEnd-comp.GlobalStart+1; local f=time-comp.GlobalStart; local S=TimeScale; if S<=0 then S=1 end; local D=5*comp:GetPrefs(\"Comp.FrameFormat.Rate\")/S; local A=DialTurn.AnimateOut; local g; if L<=D then if f<=L/2 or A<0.5 then return 0 end; g=math.min(S*(L-f)/L,0.5) else if f<=L/2 then g=math.min(f/D,0.5) elseif A>=0.5 then g=math.min((L-f)/D,0.5) else g=math.max(1-(L-f)/D,0.5) end end; return f/L-g/S", },
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "TitleSprLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "DialTurn.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 7018, 120 } },
+				},
+				TitlePopLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 0.35, RH = { 0.001523, 0.35 } },
+                    [0.00457] = { 0.54363, LH = { 0.003047, 0.54363 }, RH = { 0.006093, 0.54363 } },
+                    [0.00914] = { 0.69983, LH = { 0.007617, 0.69983 }, RH = { 0.010663, 0.69983 } },
+                    [0.01371] = { 0.82229, LH = { 0.012187, 0.82229 }, RH = { 0.015237, 0.82229 } },
+                    [0.01829] = { 0.91472, LH = { 0.016763, 0.91472 }, RH = { 0.019813, 0.91472 } },
+                    [0.02286] = { 0.98081, LH = { 0.021337, 0.98081 }, RH = { 0.024383, 0.98081 } },
+                    [0.02743] = { 1.02426, LH = { 0.025907, 1.02426 }, RH = { 0.028953, 1.02426 } },
+                    [0.032] = { 1.04875, LH = { 0.030477, 1.04875 }, RH = { 0.033523, 1.04875 } },
+                    [0.03657] = { 1.05799, LH = { 0.035047, 1.05799 }, RH = { 0.038093, 1.05799 } },
+                    [0.04114] = { 1.05567, LH = { 0.039617, 1.05567 }, RH = { 0.042663, 1.05567 } },
+                    [0.04571] = { 1.04548, LH = { 0.044187, 1.04548 }, RH = { 0.047237, 1.04548 } },
+                    [0.05029] = { 1.03113, LH = { 0.048763, 1.03113 }, RH = { 0.051813, 1.03113 } },
+                    [0.05486] = { 1.0163, LH = { 0.053337, 1.0163 }, RH = { 0.056383, 1.0163 } },
+                    [0.05943] = { 1.00469, LH = { 0.057907, 1.00469 }, RH = { 0.060953, 1.00469 } },
+                    [0.064] = { 1, LH = { 0.062477, 1 }, RH = { 0.376, 1 } },
+                    [1] = { 1, LH = { 0.688, 1 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				TitlePop = LUTLookup {
+					Inputs = {
+						TimeOffset = Input { Expression = ":local L=comp.GlobalEnd-comp.GlobalStart+1; local f=time-comp.GlobalStart; local S=TimeScale; if S<=0 then S=1 end; local D=5*comp:GetPrefs(\"Comp.FrameFormat.Rate\")/S; local A=DialTurn.AnimateOut; local g; if L<=D then if f<=L/2 or A<0.5 then return 0 end; g=math.min(S*(L-f)/L,0.5) else if f<=L/2 then g=math.min(f/D,0.5) elseif A>=0.5 then g=math.min((L-f)/D,0.5) else g=math.max(1-(L-f)/D,0.5) end end; return f/L-g/S", },
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "TitlePopLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "DialTurn.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 7139, 120 } },
+				},
+				TitlePt = XYPath {
+					Inputs = {
+					X = Input {
+						SourceOp = "TitleSpr",
+						Source = "Value",
+					},
+					Y = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 7260, 216 } },
+				},
+				TitleFollow = StyledTextFollower {
+					Inputs = {
+					Text = Input { Value = "Tracker 06", },
+					Order = Input { Value = 7, },
+					Delay = Input { Expression = "1.5/DialTurn.TimeScale", },
+					SelectTransform = Input { Value = 0, },
+					Opacity1 = Input {
+						SourceOp = "TitleOp",
+						Source = "Value",
+					},
+					CharacterOffset = Input {
+						SourceOp = "TitlePt",
+						Source = "Value",
+					},
+					CharacterSizeX = Input {
+						SourceOp = "TitlePop",
+						Source = "Value",
+					},
+					CharacterSizeY = Input {
+						SourceOp = "TitlePop",
+						Source = "Value",
+					},
+					Softness1 = Input { Value = 1, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 7381, 0 } },
+				},
+				Title = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					StyledText = Input {
+						SourceOp = "TitleFollow",
+						Source = "StyledText",
+					},
+					Font = Input { Value = "Inter", },
+					Style = Input { Value = "Medium", },
+					Size = Input { Value = 0.04696, },
+					CharacterSpacing = Input { Value = 1, },
+					VerticalJustificationNew = Input { Value = 3, },
+					Center = Input { Value = { 0.49688, 0.60369 }, },
+					HorizontalLeftCenterRight = Input { Value = -1, },
+					HorizontalJustificationNew = Input { Value = 0, },
+					Red1 = Input { Value = 0.88, },
+					Green1 = Input { Value = 0.88, },
+					Blue1 = Input { Value = 0.9, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 7502, 48 } },
+				},
+				MergeTitle = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeDial",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "Title",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 7623, 96 } },
+				},
+				HeadingOpLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 0, RH = { 0.003, 0 } },
+                    [0.009] = { 0.5, LH = { 0.006, 0.5 }, RH = { 0.012, 0.5 } },
+                    [0.018] = { 1, LH = { 0.015, 1 }, RH = { 0.345333, 1 } },
+                    [1] = { 1, LH = { 0.672667, 1 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				HeadingOp = LUTLookup {
+					Inputs = {
+						TimeOffset = Input { Expression = ":local L=comp.GlobalEnd-comp.GlobalStart+1; local f=time-comp.GlobalStart; local S=TimeScale; if S<=0 then S=1 end; local D=5*comp:GetPrefs(\"Comp.FrameFormat.Rate\")/S; local A=DialTurn.AnimateOut; local g; if L<=D then if f<=L/2 or A<0.5 then return 0 end; g=math.min(S*(L-f)/L,0.5) else if f<=L/2 then g=math.min(f/D,0.5) elseif A>=0.5 then g=math.min((L-f)/D,0.5) else g=math.max(1-(L-f)/D,0.5) end end; return f/L-g/S", },
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "HeadingOpLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "DialTurn.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 7744, 120 } },
+				},
+				HeadingSprLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { -0.035, RH = { 0.001903, -0.035 } },
+                    [0.00571] = { -0.02947, LH = { 0.003807, -0.02947 }, RH = { 0.007617, -0.02947 } },
+                    [0.01143] = { -0.02055, LH = { 0.009523, -0.02055 }, RH = { 0.013333, -0.02055 } },
+                    [0.01714] = { -0.01014, LH = { 0.015237, -0.01014 }, RH = { 0.019047, -0.01014 } },
+                    [0.02286] = { -0, LH = { 0.020953, -0 }, RH = { 0.024763, -0 } },
+                    [0.02857] = { 0.00842, LH = { 0.026667, 0.00842 }, RH = { 0.030477, 0.00842 } },
+                    [0.03429] = { 0.01418, LH = { 0.032383, 0.01418 }, RH = { 0.036193, 0.01418 } },
+                    [0.04] = { 0.01688, LH = { 0.038097, 0.01688 }, RH = { 0.041903, 0.01688 } },
+                    [0.04571] = { 0.01665, LH = { 0.043807, 0.01665 }, RH = { 0.047617, 0.01665 } },
+                    [0.05143] = { 0.01402, LH = { 0.049523, 0.01402 }, RH = { 0.053333, 0.01402 } },
+                    [0.05714] = { 0.00978, LH = { 0.055237, 0.00978 }, RH = { 0.059047, 0.00978 } },
+                    [0.06286] = { 0.00482, LH = { 0.060953, 0.00482 }, RH = { 0.064763, 0.00482 } },
+                    [0.06857] = { 0, LH = { 0.066667, 0 }, RH = { 0.070477, 0 } },
+                    [0.07429] = { -0.00401, LH = { 0.072383, -0.00401 }, RH = { 0.076193, -0.00401 } },
+                    [0.08] = { -0.00674, LH = { 0.078097, -0.00674 }, RH = { 0.081903, -0.00674 } },
+                    [0.08571] = { -0.00803, LH = { 0.083807, -0.00803 }, RH = { 0.087617, -0.00803 } },
+                    [0.09143] = { -0.00792, LH = { 0.089523, -0.00792 }, RH = { 0.093333, -0.00792 } },
+                    [0.09714] = { -0.00667, LH = { 0.095237, -0.00667 }, RH = { 0.099047, -0.00667 } },
+                    [0.10286] = { -0.00465, LH = { 0.100953, -0.00465 }, RH = { 0.104763, -0.00465 } },
+                    [0.10857] = { -0.00229, LH = { 0.106667, -0.00229 }, RH = { 0.110477, -0.00229 } },
+                    [0.11429] = { -0, LH = { 0.112383, -0 }, RH = { 0.116193, -0 } },
+                    [0.12] = { 0.00191, LH = { 0.118097, 0.00191 }, RH = { 0.121903, 0.00191 } },
+                    [0.12571] = { 0.00321, LH = { 0.123807, 0.00321 }, RH = { 0.127617, 0.00321 } },
+                    [0.13143] = { 0.00382, LH = { 0.129523, 0.00382 }, RH = { 0.133333, 0.00382 } },
+                    [0.13714] = { 0.00377, LH = { 0.135237, 0.00377 }, RH = { 0.139047, 0.00377 } },
+                    [0.14286] = { 0.00317, LH = { 0.140953, 0.00317 }, RH = { 0.144763, 0.00317 } },
+                    [0.14857] = { 0.00221, LH = { 0.146667, 0.00221 }, RH = { 0.150477, 0.00221 } },
+                    [0.15429] = { 0.00109, LH = { 0.152383, 0.00109 }, RH = { 0.156193, 0.00109 } },
+                    [0.16] = { 0, LH = { 0.158097, 0 }, RH = { 0.44, 0 } },
+                    [1] = { 0, LH = { 0.72, 0 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				HeadingSpr = LUTLookup {
+					Inputs = {
+						TimeOffset = Input { Expression = ":local L=comp.GlobalEnd-comp.GlobalStart+1; local f=time-comp.GlobalStart; local S=TimeScale; if S<=0 then S=1 end; local D=5*comp:GetPrefs(\"Comp.FrameFormat.Rate\")/S; local A=DialTurn.AnimateOut; local g; if L<=D then if f<=L/2 or A<0.5 then return 0 end; g=math.min(S*(L-f)/L,0.5) else if f<=L/2 then g=math.min(f/D,0.5) elseif A>=0.5 then g=math.min((L-f)/D,0.5) else g=math.max(1-(L-f)/D,0.5) end end; return f/L-g/S", },
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "HeadingSprLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "DialTurn.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 7865, 120 } },
+				},
+				HeadingPopLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 0.35, RH = { 0.001523, 0.35 } },
+                    [0.00457] = { 0.54363, LH = { 0.003047, 0.54363 }, RH = { 0.006093, 0.54363 } },
+                    [0.00914] = { 0.69983, LH = { 0.007617, 0.69983 }, RH = { 0.010663, 0.69983 } },
+                    [0.01371] = { 0.82229, LH = { 0.012187, 0.82229 }, RH = { 0.015237, 0.82229 } },
+                    [0.01829] = { 0.91472, LH = { 0.016763, 0.91472 }, RH = { 0.019813, 0.91472 } },
+                    [0.02286] = { 0.98081, LH = { 0.021337, 0.98081 }, RH = { 0.024383, 0.98081 } },
+                    [0.02743] = { 1.02426, LH = { 0.025907, 1.02426 }, RH = { 0.028953, 1.02426 } },
+                    [0.032] = { 1.04875, LH = { 0.030477, 1.04875 }, RH = { 0.033523, 1.04875 } },
+                    [0.03657] = { 1.05799, LH = { 0.035047, 1.05799 }, RH = { 0.038093, 1.05799 } },
+                    [0.04114] = { 1.05567, LH = { 0.039617, 1.05567 }, RH = { 0.042663, 1.05567 } },
+                    [0.04571] = { 1.04548, LH = { 0.044187, 1.04548 }, RH = { 0.047237, 1.04548 } },
+                    [0.05029] = { 1.03113, LH = { 0.048763, 1.03113 }, RH = { 0.051813, 1.03113 } },
+                    [0.05486] = { 1.0163, LH = { 0.053337, 1.0163 }, RH = { 0.056383, 1.0163 } },
+                    [0.05943] = { 1.00469, LH = { 0.057907, 1.00469 }, RH = { 0.060953, 1.00469 } },
+                    [0.064] = { 1, LH = { 0.062477, 1 }, RH = { 0.376, 1 } },
+                    [1] = { 1, LH = { 0.688, 1 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				HeadingPop = LUTLookup {
+					Inputs = {
+						TimeOffset = Input { Expression = ":local L=comp.GlobalEnd-comp.GlobalStart+1; local f=time-comp.GlobalStart; local S=TimeScale; if S<=0 then S=1 end; local D=5*comp:GetPrefs(\"Comp.FrameFormat.Rate\")/S; local A=DialTurn.AnimateOut; local g; if L<=D then if f<=L/2 or A<0.5 then return 0 end; g=math.min(S*(L-f)/L,0.5) else if f<=L/2 then g=math.min(f/D,0.5) elseif A>=0.5 then g=math.min((L-f)/D,0.5) else g=math.max(1-(L-f)/D,0.5) end end; return f/L-g/S", },
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "HeadingPopLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "DialTurn.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 7986, 120 } },
+				},
+				HeadingPt = XYPath {
+					Inputs = {
+					X = Input {
+						SourceOp = "HeadingSpr",
+						Source = "Value",
+					},
+					Y = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 8107, 216 } },
+				},
+				HeadingFollow = StyledTextFollower {
+					Inputs = {
+					Text = Input { Value = "220°", },
+					Order = Input { Value = 7, },
+					Delay = Input { Expression = "2/DialTurn.TimeScale", },
+					SelectTransform = Input { Value = 0, },
+					Opacity1 = Input {
+						SourceOp = "HeadingOp",
+						Source = "Value",
+					},
+					CharacterOffset = Input {
+						SourceOp = "HeadingPt",
+						Source = "Value",
+					},
+					CharacterSizeX = Input {
+						SourceOp = "HeadingPop",
+						Source = "Value",
+					},
+					CharacterSizeY = Input {
+						SourceOp = "HeadingPop",
+						Source = "Value",
+					},
+					Softness1 = Input { Value = 1, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 8228, 0 } },
+				},
+				Heading = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					StyledText = Input {
+						SourceOp = "HeadingFollow",
+						Source = "StyledText",
+					},
+					Font = Input { Expression = "Title.Font", },
+					Style = Input { Value = "Bold", },
+					Size = Input { Value = 0.13171, },
+					CharacterSpacing = Input { Value = 1, },
+					VerticalJustificationNew = Input { Value = 3, },
+					Center = Input { Value = { 0.49167, 0.51322 }, },
+					HorizontalLeftCenterRight = Input { Value = -1, },
+					HorizontalJustificationNew = Input { Value = 0, },
+					Type1 = Input { Value = 2, },
+					ShadingGradient1 = Input { Value = Gradient {
+            Colors = {
+              [0] = { 1, 0.33, 0, 1 },
+              [1] = { 1, 0.6, 0.08, 1 }
+            }
+          }, },
+					ShadingMappingAngle1 = Input { Value = 90, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 8349, 48 } },
+				},
+				HeadingBevel = Displace {
+					Inputs = {
+					Type = Input { Value = 0, },
+					Channel = Input { Value = 3, },
+					Offset = Input { Value = 0, },
+					RefractionStrength = Input { Value = 0, },
+					LightPower = Input { Value = 8.31, },
+					LightAngle = Input { Value = 135, },
+					Spread = Input { Value = 0, },
+					LightChannel = Input { Value = 4, },
+					Blend = Input { Value = 0.2, },
+					Input = Input {
+						SourceOp = "Heading",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "Heading",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 8470, 96 } },
+				},
+				MergeHeading = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeTitle",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "HeadingBevel",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 8591, 144 } },
+				},
+				SubLineOpLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 0, RH = { 0.003, 0 } },
+                    [0.009] = { 0.5, LH = { 0.006, 0.5 }, RH = { 0.012, 0.5 } },
+                    [0.018] = { 1, LH = { 0.015, 1 }, RH = { 0.345333, 1 } },
+                    [1] = { 1, LH = { 0.672667, 1 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				SubLineOp = LUTLookup {
+					Inputs = {
+						TimeOffset = Input { Expression = ":local L=comp.GlobalEnd-comp.GlobalStart+1; local f=time-comp.GlobalStart; local S=TimeScale; if S<=0 then S=1 end; local D=5*comp:GetPrefs(\"Comp.FrameFormat.Rate\")/S; local A=DialTurn.AnimateOut; local g; if L<=D then if f<=L/2 or A<0.5 then return 0 end; g=math.min(S*(L-f)/L,0.5) else if f<=L/2 then g=math.min(f/D,0.5) elseif A>=0.5 then g=math.min((L-f)/D,0.5) else g=math.max(1-(L-f)/D,0.5) end end; return f/L-g/S", },
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "SubLineOpLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "DialTurn.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 8712, 120 } },
+				},
+				SubLineSprLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { -0.012, RH = { 0.001903, -0.012 } },
+                    [0.00571] = { -0.0101, LH = { 0.003807, -0.0101 }, RH = { 0.007617, -0.0101 } },
+                    [0.01143] = { -0.00705, LH = { 0.009523, -0.00705 }, RH = { 0.013333, -0.00705 } },
+                    [0.01714] = { -0.00348, LH = { 0.015237, -0.00348 }, RH = { 0.019047, -0.00348 } },
+                    [0.02286] = { -0, LH = { 0.020953, -0 }, RH = { 0.024763, -0 } },
+                    [0.02857] = { 0.00289, LH = { 0.026667, 0.00289 }, RH = { 0.030477, 0.00289 } },
+                    [0.03429] = { 0.00486, LH = { 0.032383, 0.00486 }, RH = { 0.036193, 0.00486 } },
+                    [0.04] = { 0.00579, LH = { 0.038097, 0.00579 }, RH = { 0.041903, 0.00579 } },
+                    [0.04571] = { 0.00571, LH = { 0.043807, 0.00571 }, RH = { 0.047617, 0.00571 } },
+                    [0.05143] = { 0.00481, LH = { 0.049523, 0.00481 }, RH = { 0.053333, 0.00481 } },
+                    [0.05714] = { 0.00335, LH = { 0.055237, 0.00335 }, RH = { 0.059047, 0.00335 } },
+                    [0.06286] = { 0.00165, LH = { 0.060953, 0.00165 }, RH = { 0.064763, 0.00165 } },
+                    [0.06857] = { 0, LH = { 0.066667, 0 }, RH = { 0.070477, 0 } },
+                    [0.07429] = { -0.00137, LH = { 0.072383, -0.00137 }, RH = { 0.076193, -0.00137 } },
+                    [0.08] = { -0.00231, LH = { 0.078097, -0.00231 }, RH = { 0.081903, -0.00231 } },
+                    [0.08571] = { -0.00275, LH = { 0.083807, -0.00275 }, RH = { 0.087617, -0.00275 } },
+                    [0.09143] = { -0.00272, LH = { 0.089523, -0.00272 }, RH = { 0.093333, -0.00272 } },
+                    [0.09714] = { -0.00229, LH = { 0.095237, -0.00229 }, RH = { 0.099047, -0.00229 } },
+                    [0.10286] = { -0.0016, LH = { 0.100953, -0.0016 }, RH = { 0.104763, -0.0016 } },
+                    [0.10857] = { -0.00079, LH = { 0.106667, -0.00079 }, RH = { 0.110477, -0.00079 } },
+                    [0.11429] = { -0, LH = { 0.112383, -0 }, RH = { 0.116193, -0 } },
+                    [0.12] = { 0.00065, LH = { 0.118097, 0.00065 }, RH = { 0.121903, 0.00065 } },
+                    [0.12571] = { 0.0011, LH = { 0.123807, 0.0011 }, RH = { 0.127617, 0.0011 } },
+                    [0.13143] = { 0.00131, LH = { 0.129523, 0.00131 }, RH = { 0.133333, 0.00131 } },
+                    [0.13714] = { 0.00129, LH = { 0.135237, 0.00129 }, RH = { 0.139047, 0.00129 } },
+                    [0.14286] = { 0.00109, LH = { 0.140953, 0.00109 }, RH = { 0.144763, 0.00109 } },
+                    [0.14857] = { 0.00076, LH = { 0.146667, 0.00076 }, RH = { 0.150477, 0.00076 } },
+                    [0.15429] = { 0.00037, LH = { 0.152383, 0.00037 }, RH = { 0.156193, 0.00037 } },
+                    [0.16] = { 0, LH = { 0.158097, 0 }, RH = { 0.44, 0 } },
+                    [1] = { 0, LH = { 0.72, 0 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				SubLineSpr = LUTLookup {
+					Inputs = {
+						TimeOffset = Input { Expression = ":local L=comp.GlobalEnd-comp.GlobalStart+1; local f=time-comp.GlobalStart; local S=TimeScale; if S<=0 then S=1 end; local D=5*comp:GetPrefs(\"Comp.FrameFormat.Rate\")/S; local A=DialTurn.AnimateOut; local g; if L<=D then if f<=L/2 or A<0.5 then return 0 end; g=math.min(S*(L-f)/L,0.5) else if f<=L/2 then g=math.min(f/D,0.5) elseif A>=0.5 then g=math.min((L-f)/D,0.5) else g=math.max(1-(L-f)/D,0.5) end end; return f/L-g/S", },
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "SubLineSprLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "DialTurn.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 8833, 120 } },
+				},
+				SubLinePopLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 0.35, RH = { 0.001523, 0.35 } },
+                    [0.00457] = { 0.54363, LH = { 0.003047, 0.54363 }, RH = { 0.006093, 0.54363 } },
+                    [0.00914] = { 0.69983, LH = { 0.007617, 0.69983 }, RH = { 0.010663, 0.69983 } },
+                    [0.01371] = { 0.82229, LH = { 0.012187, 0.82229 }, RH = { 0.015237, 0.82229 } },
+                    [0.01829] = { 0.91472, LH = { 0.016763, 0.91472 }, RH = { 0.019813, 0.91472 } },
+                    [0.02286] = { 0.98081, LH = { 0.021337, 0.98081 }, RH = { 0.024383, 0.98081 } },
+                    [0.02743] = { 1.02426, LH = { 0.025907, 1.02426 }, RH = { 0.028953, 1.02426 } },
+                    [0.032] = { 1.04875, LH = { 0.030477, 1.04875 }, RH = { 0.033523, 1.04875 } },
+                    [0.03657] = { 1.05799, LH = { 0.035047, 1.05799 }, RH = { 0.038093, 1.05799 } },
+                    [0.04114] = { 1.05567, LH = { 0.039617, 1.05567 }, RH = { 0.042663, 1.05567 } },
+                    [0.04571] = { 1.04548, LH = { 0.044187, 1.04548 }, RH = { 0.047237, 1.04548 } },
+                    [0.05029] = { 1.03113, LH = { 0.048763, 1.03113 }, RH = { 0.051813, 1.03113 } },
+                    [0.05486] = { 1.0163, LH = { 0.053337, 1.0163 }, RH = { 0.056383, 1.0163 } },
+                    [0.05943] = { 1.00469, LH = { 0.057907, 1.00469 }, RH = { 0.060953, 1.00469 } },
+                    [0.064] = { 1, LH = { 0.062477, 1 }, RH = { 0.376, 1 } },
+                    [1] = { 1, LH = { 0.688, 1 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				SubLinePop = LUTLookup {
+					Inputs = {
+						TimeOffset = Input { Expression = ":local L=comp.GlobalEnd-comp.GlobalStart+1; local f=time-comp.GlobalStart; local S=TimeScale; if S<=0 then S=1 end; local D=5*comp:GetPrefs(\"Comp.FrameFormat.Rate\")/S; local A=DialTurn.AnimateOut; local g; if L<=D then if f<=L/2 or A<0.5 then return 0 end; g=math.min(S*(L-f)/L,0.5) else if f<=L/2 then g=math.min(f/D,0.5) elseif A>=0.5 then g=math.min((L-f)/D,0.5) else g=math.max(1-(L-f)/D,0.5) end end; return f/L-g/S", },
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "SubLinePopLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "DialTurn.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 8954, 120 } },
+				},
+				SubLinePt = XYPath {
+					Inputs = {
+					X = Input {
+						SourceOp = "SubLineSpr",
+						Source = "Value",
+					},
+					Y = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 9075, 216 } },
+				},
+				SubLineFollow = StyledTextFollower {
+					Inputs = {
+					Text = Input { Value = "23min pi", },
+					Order = Input { Value = 7, },
+					Delay = Input { Expression = "1.6/DialTurn.TimeScale", },
+					SelectTransform = Input { Value = 0, },
+					Opacity1 = Input {
+						SourceOp = "SubLineOp",
+						Source = "Value",
+					},
+					CharacterOffset = Input {
+						SourceOp = "SubLinePt",
+						Source = "Value",
+					},
+					CharacterSizeX = Input {
+						SourceOp = "SubLinePop",
+						Source = "Value",
+					},
+					CharacterSizeY = Input {
+						SourceOp = "SubLinePop",
+						Source = "Value",
+					},
+					Softness1 = Input { Value = 1, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 9196, 48 } },
+				},
+				SubLine = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 0, },
+						Width = Input { SourceOp = "CanvasFitW", Source = "Value", },
+						Height = Input { SourceOp = "CanvasFitH", Source = "Value", },
+					StyledText = Input {
+						SourceOp = "SubLineFollow",
+						Source = "StyledText",
+					},
+					Font = Input { Expression = "Title.Font", },
+					Style = Input { Expression = "Title.Style", },
+					Size = Input { Value = 0.04581, },
+					CharacterSpacing = Input { Value = 1, },
+					VerticalJustificationNew = Input { Value = 3, },
+					Center = Input { Value = { 0.49896, 0.4087 }, },
+					HorizontalLeftCenterRight = Input { Value = -1, },
+					HorizontalJustificationNew = Input { Value = 0, },
+					Red1 = Input { Value = 0.88, },
+					Green1 = Input { Value = 0.88, },
+					Blue1 = Input { Value = 0.9, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 119, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 9317, 96 } },
+				},
+				MergeSubLine = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "MergeHeading",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "SubLine",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 9438, 144 } },
+				},
+				PushSizeLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 1.15, RH = { 0.016667, 1.15 } },
+                    [0.05] = { 1.12934, LH = { 0.033333, 1.12934 }, RH = { 0.066667, 1.12934 } },
+                    [0.1] = { 1.1102, LH = { 0.083333, 1.1102 }, RH = { 0.116667, 1.1102 } },
+                    [0.15] = { 1.0926, LH = { 0.133333, 1.0926 }, RH = { 0.166667, 1.0926 } },
+                    [0.2] = { 1.07653, LH = { 0.183333, 1.07653 }, RH = { 0.216667, 1.07653 } },
+                    [0.25] = { 1.06199, LH = { 0.233333, 1.06199 }, RH = { 0.266667, 1.06199 } },
+                    [0.3] = { 1.04898, LH = { 0.283333, 1.04898 }, RH = { 0.316667, 1.04898 } },
+                    [0.35] = { 1.0375, LH = { 0.333333, 1.0375 }, RH = { 0.366667, 1.0375 } },
+                    [0.4] = { 1.02755, LH = { 0.383333, 1.02755 }, RH = { 0.416667, 1.02755 } },
+                    [0.45] = { 1.01913, LH = { 0.433333, 1.01913 }, RH = { 0.466667, 1.01913 } },
+                    [0.5] = { 1.01224, LH = { 0.483333, 1.01224 }, RH = { 0.516667, 1.01224 } },
+                    [0.55] = { 1.00689, LH = { 0.533333, 1.00689 }, RH = { 0.566667, 1.00689 } },
+                    [0.6] = { 1.00306, LH = { 0.583333, 1.00306 }, RH = { 0.616667, 1.00306 } },
+                    [0.65] = { 1.00077, LH = { 0.633333, 1.00077 }, RH = { 0.666667, 1.00077 } },
+                    [0.7] = { 1, LH = { 0.683333, 1 }, RH = { 0.8, 1 } },
+                    [1] = { 1, LH = { 0.9, 1 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				PushSize = LUTLookup {
+					Inputs = {
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "PushSizeLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					TimeScale = Input { Expression = "DialTurn.TimeScale", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 9559, 120 } },
+				},
+				PushOut = Transform {
+					Inputs = {
+						MotionBlur = Input { Expression = "DialSpin.MotionBlurSwitch", },
+						Quality = Input { Value = 8, },
+						ShutterAngle = Input { Value = 180, },
+					Size = Input {
+						SourceOp = "PushSize",
+						Source = "Value",
+					},
+					Input = Input {
+						SourceOp = "MergeSubLine",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 9680, 48 } },
+				},
+			},
+		}
+	},
+	ActiveTool = "Glyph_Widget_TrackerOrange"
+}

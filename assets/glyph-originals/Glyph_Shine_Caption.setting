@@ -1,0 +1,565 @@
+{
+	Tools = ordered() {
+		Glyph_Shine_Caption = GroupOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				Input1 = InstanceInput {
+					SourceOp = "Shine",
+					Source = "StyledText",
+					Name = "Text",
+				},
+				Input2 = InstanceInput {
+					SourceOp = "Shine",
+					Source = "Font",
+					Name = "Font",
+					ControlGroup = 201,
+				},
+				Input3 = InstanceInput {
+					SourceOp = "Shine",
+					Source = "Style",
+					Name = "Style",
+					ControlGroup = 201,
+				},
+				Input4 = InstanceInput {
+					SourceOp = "Shine",
+					Source = "Size",
+					Name = "Size",
+					Default = 0.378,
+				},
+				Input5 = InstanceInput {
+					SourceOp = "Shine",
+					Source = "CharacterSpacing",
+					Name = "Tracking",
+					Default = 0.958,
+				},
+				Input6 = InstanceInput {
+					SourceOp = "Shine",
+					Source = "Type1",
+					Name = "Shading Type",
+					Default = 2,
+				},
+				Input7 = InstanceInput {
+					SourceOp = "Shine",
+					Source = "Red1",
+					Name = "Colour",
+					ControlGroup = 90,
+				},
+				Input8 = InstanceInput {
+					SourceOp = "Shine",
+					Source = "Green1",
+					ControlGroup = 90,
+				},
+				Input9 = InstanceInput {
+					SourceOp = "Shine",
+					Source = "Blue1",
+					ControlGroup = 90,
+				},
+				Input10 = InstanceInput {
+					SourceOp = "Shine",
+					Source = "Alpha1",
+					ControlGroup = 90,
+				},
+				Input11 = InstanceInput {
+					SourceOp = "Shine",
+					Source = "ShadingGradient1",
+					Name = "Shading Gradient",
+				},
+				Input12 = InstanceInput {
+					SourceOp = "Grade",
+					Source = "WheelHue1",
+					Name = "Hue",
+				},
+				Input13 = InstanceInput {
+					SourceOp = "Grade",
+					Source = "WheelSaturation1",
+					Name = "Saturation",
+				},
+				Input14 = InstanceInput {
+					SourceOp = "Grade",
+					Source = "WheelTintAngle1",
+					Name = "Tint Angle",
+				},
+				Input15 = InstanceInput {
+					SourceOp = "Grade",
+					Source = "WheelTintLength1",
+					Name = "Tint Length",
+				},
+				Input16 = InstanceInput {
+					SourceOp = "Grade",
+					Source = "TintMode",
+					Name = "Tint Mode",
+				},
+				Input17 = InstanceInput {
+					SourceOp = "Grade",
+					Source = "Hue1",
+					Name = "Hue Shift",
+				},
+				Input18 = InstanceInput {
+					SourceOp = "Grade",
+					Source = "Saturation1",
+					Name = "Sat Shift",
+				},
+				Input19 = InstanceInput {
+					SourceOp = "Shadow",
+					Source = "shadowStrength",
+					Name = "Shadow Strength",
+					Default = 0.55,
+				},
+				Input20 = InstanceInput {
+					SourceOp = "Shadow",
+					Source = "shadowAngle",
+					Name = "Drop Angle",
+					Default = 315,
+				},
+				Input21 = InstanceInput {
+					SourceOp = "Shadow",
+					Source = "ShadowDistance",
+					Name = "Drop Distance",
+					Default = 0.012,
+				},
+				Input22 = InstanceInput {
+					SourceOp = "Shadow",
+					Source = "shadowBlur",
+					Name = "Shadow Blur",
+					Default = 0.18,
+				},
+				Input23 = InstanceInput {
+					SourceOp = "Edges",
+					Source = "edgeWidth",
+					Name = "Edge Width",
+					Default = 0.614,
+				},
+				Input24 = InstanceInput {
+					SourceOp = "Edges",
+					Source = "Brightness",
+					Name = "Edge Brightness",
+					Default = 5,
+				},
+				Input25 = InstanceInput {
+					SourceOp = "Edges",
+					Source = "edgeGamma",
+					Name = "Edge Gamma",
+					Default = 1.929,
+				},
+				Input26 = InstanceInput {
+					SourceOp = "Edges",
+					Source = "EdgeBlur",
+					Name = "Edge Blur",
+					Default = 0.142,
+				},
+							PubAnimateOut = InstanceInput {
+					SourceOp = "ShineOp",
+					Source = "AnimateOut",
+					Name = "Animate Out",
+					Default = 0,
+					Page = "Controls",
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "Bloom",
+					Source = "Output",
+				}
+			},
+			ViewInfo = GroupInfo {
+				Pos = { 0, 0 },
+				Flags = { AllowPan = false, ConnectedToSelf = true, AutoSnap = true },
+				Size = { 350, 300, 175, 24.2424 },
+				Direction = "Horizontal",
+				PipeStyle = "Direct",
+				Scale = 1,
+				Offset = { 0, 0 }
+			},
+			Tools = ordered() {
+				ShineOpLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 0, RH = { 0.003333, 0 } },
+                    [0.01] = { 0.5, LH = { 0.006667, 0.5 }, RH = { 0.013333, 0.5 } },
+                    [0.02] = { 1, LH = { 0.016667, 1 }, RH = { 0.346667, 1 } },
+                    [1] = { 1, LH = { 0.673333, 1 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				ShineOp = LUTLookup {
+					UserControls = ordered() { AnimateOut = { INP_Integer = true, INPID_InputControl = "CheckboxControl", INP_Default = 0, INP_MinAllowed = 0, INP_MaxAllowed = 1, LINKID_DataType = "Number", ICS_ControlPage = "Controls", LINKS_Name = "Animate Out" } },
+					Inputs = {
+						AnimateOut = Input { Value = 0, },
+						TimeOffset = Input { Expression = ":local L=comp.GlobalEnd-comp.GlobalStart+1; local f=time-comp.GlobalStart; local S=TimeScale; if S<=0 then S=1 end; local D=5*comp:GetPrefs(\"Comp.FrameFormat.Rate\")/S; local A=ShineOp.AnimateOut; local g; if L<=D then if f<=L/2 or A<0.5 then return 0 end; g=math.min(S*(L-f)/L,0.5) else if f<=L/2 then g=math.min(f/D,0.5) elseif A>=0.5 then g=math.min((L-f)/D,0.5) else g=math.max(1-(L-f)/D,0.5) end end; return f/L-g/S", },
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "ShineOpLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 121, 120 } },
+				},
+				ShinePt = XYPath {
+					Inputs = {
+					X = Input { Value = 0, },
+					Y = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 242, 216 } },
+				},
+				ShineFollow = StyledTextFollower {
+					Inputs = {
+					Text = Input { Value = "shine", },
+					Order = Input { Value = 7, },
+					Delay = Input { Value = 2, },
+					SelectTransform = Input { Value = 0, },
+					Opacity1 = Input {
+						SourceOp = "ShineOp",
+						Source = "Value",
+					},
+					CharacterOffset = Input {
+						SourceOp = "ShinePt",
+						Source = "Value",
+					},
+					Softness1 = Input { Value = 1, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 363, 192 } },
+				},
+				Shine = TextPlus {
+					Inputs = {
+					StyledText = Input {
+						SourceOp = "ShineFollow",
+						Source = "StyledText",
+					},
+					Font = Input { Value = "Inter", },
+					Style = Input { Value = "Black", },
+					Size = Input { Value = 0.378, },
+					CharacterSpacing = Input { Value = 0.958, },
+					Type1 = Input { Value = 2, },
+					ShadingGradient1 = Input { Value = Gradient {
+            Colors = {
+              [0] = { 0.035294, 0.117647, 0, 1 },
+              [0.35] = { 0.278431, 0.921568, 0.109803, 1 },
+              [0.72] = { 0.164705, 0.717647, 0.062745, 1 },
+              [1] = { 0.035294, 0.117647, 0, 1 }
+            }
+          }, },
+					ShadingMappingAngle1 = Input { Value = 31.3, },
+					ShadingMappingSize1 = Input { Value = 0.709, },
+					ShadingMappingAspect1 = Input { Value = 1.181, },
+					SoftnessX1 = Input { Value = 8.9, },
+					SoftnessY1 = Input { Value = 8.9, },
+					SoftnessOnFillColorToo1 = Input { Value = 0, },
+					SoftnessGlow1 = Input { Value = 0.693, },
+					SoftnessBlend1 = Input { Value = 0.142, },
+					Width = Input { Value = 1920, },
+					Height = Input { Value = 1080, },
+					UseFrameFormatSettings = Input { Value = 1, },
+					GlobalIn = Input { Value = -1000, },
+					GlobalOut = Input { Value = 149, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 484, 0 } },
+				},
+				ShineBandXLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { -0.3, RH = { 0.076667, -0.3 } },
+                    [0.23] = { -0.3, LH = { 0.153333, -0.3 }, RH = { 0.235, -0.3 } },
+                    [0.245] = { -0.28203, LH = { 0.24, -0.28203 }, RH = { 0.25, -0.28203 } },
+                    [0.26] = { -0.23125, LH = { 0.255, -0.23125 }, RH = { 0.265, -0.23125 } },
+                    [0.275] = { -0.15234, LH = { 0.27, -0.15234 }, RH = { 0.28, -0.15234 } },
+                    [0.29] = { -0.05, LH = { 0.285, -0.05 }, RH = { 0.295, -0.05 } },
+                    [0.305] = { 0.07109, LH = { 0.3, 0.07109 }, RH = { 0.31, 0.07109 } },
+                    [0.32] = { 0.20625, LH = { 0.315, 0.20625 }, RH = { 0.325, 0.20625 } },
+                    [0.335] = { 0.35078, LH = { 0.33, 0.35078 }, RH = { 0.34, 0.35078 } },
+                    [0.35] = { 0.5, LH = { 0.345, 0.5 }, RH = { 0.355, 0.5 } },
+                    [0.365] = { 0.64922, LH = { 0.36, 0.64922 }, RH = { 0.37, 0.64922 } },
+                    [0.38] = { 0.79375, LH = { 0.375, 0.79375 }, RH = { 0.385, 0.79375 } },
+                    [0.395] = { 0.92891, LH = { 0.39, 0.92891 }, RH = { 0.4, 0.92891 } },
+                    [0.41] = { 1.05, LH = { 0.405, 1.05 }, RH = { 0.415, 1.05 } },
+                    [0.425] = { 1.15234, LH = { 0.42, 1.15234 }, RH = { 0.43, 1.15234 } },
+                    [0.44] = { 1.23125, LH = { 0.435, 1.23125 }, RH = { 0.445, 1.23125 } },
+                    [0.455] = { 1.28203, LH = { 0.45, 1.28203 }, RH = { 0.46, 1.28203 } },
+                    [0.47] = { 1.3, LH = { 0.465, 1.3 }, RH = { 0.646667, 1.3 } },
+                    [1] = { 1.3, LH = { 0.823333, 1.3 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				ShineBandX = LUTLookup {
+					Inputs = {
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "ShineBandXLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 605, 120 } },
+				},
+				ShineBandWLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 0.01, RH = { 0.076667, 0.01 } },
+                    [0.23] = { 0.01, LH = { 0.153333, 0.01 }, RH = { 0.236667, 0.01 } },
+                    [0.25] = { 0.02375, LH = { 0.243333, 0.02375 }, RH = { 0.256667, 0.02375 } },
+                    [0.27] = { 0.035, LH = { 0.263333, 0.035 }, RH = { 0.276667, 0.035 } },
+                    [0.29] = { 0.04375, LH = { 0.283333, 0.04375 }, RH = { 0.296667, 0.04375 } },
+                    [0.31] = { 0.05, LH = { 0.303333, 0.05 }, RH = { 0.316667, 0.05 } },
+                    [0.33] = { 0.05375, LH = { 0.323333, 0.05375 }, RH = { 0.336667, 0.05375 } },
+                    [0.35] = { 0.055, LH = { 0.343333, 0.055 }, RH = { 0.356667, 0.055 } },
+                    [0.37] = { 0.05375, LH = { 0.363333, 0.05375 }, RH = { 0.376667, 0.05375 } },
+                    [0.39] = { 0.05, LH = { 0.383333, 0.05 }, RH = { 0.396667, 0.05 } },
+                    [0.41] = { 0.04375, LH = { 0.403333, 0.04375 }, RH = { 0.416667, 0.04375 } },
+                    [0.43] = { 0.035, LH = { 0.423333, 0.035 }, RH = { 0.436667, 0.035 } },
+                    [0.45] = { 0.02375, LH = { 0.443333, 0.02375 }, RH = { 0.456667, 0.02375 } },
+                    [0.47] = { 0.01, LH = { 0.463333, 0.01 }, RH = { 0.646667, 0.01 } },
+                    [1] = { 0.01, LH = { 0.823333, 0.01 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				ShineBandW = LUTLookup {
+					Inputs = {
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "ShineBandWLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 726, 120 } },
+				},
+				ShineBandPt = XYPath {
+					Inputs = {
+					X = Input {
+						SourceOp = "ShineBandX",
+						Source = "Value",
+					},
+					Y = Input { Value = 0.5, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 847, 216 } },
+				},
+				ShineBand = RectangleMask {
+					Inputs = {
+					Center = Input {
+						SourceOp = "ShineBandPt",
+						Source = "Value",
+					},
+					Width = Input {
+						SourceOp = "ShineBandW",
+						Source = "Value",
+					},
+					Height = Input { Value = 2.2, },
+					Angle = Input { Value = 22, },
+					SoftEdge = Input { Value = 0.012, },
+					Solid = Input { Value = 1, },
+					MaskWidth = Input { Value = 1920, },
+					MaskHeight = Input { Value = 1080, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 968, 48 } },
+				},
+				Edges = ofx.com.blackmagicdesign.resolvefx.EdgeDetect {
+					Inputs = {
+					EdgeDetectMode = Input { Value = FuID { "EDGE_DETECT_MODE_GRAYSCALE" }, },
+					RGBColorRed = Input { Value = 1, },
+					RGBColorGreen = Input { Value = 1, },
+					RGBColorBlue = Input { Value = 1, },
+					edgeWidth = Input { Value = 0.614, },
+					Brightness = Input { Value = 5, },
+					edgeGamma = Input { Value = 1.929, },
+					EdgeBlur = Input { Value = 0.142, },
+					EdgeOverlay = Input { Value = 0, },
+					Source = Input {
+						SourceOp = "Shine",
+						Source = "Output",
+					},
+					EffectMask = Input {
+						SourceOp = "ShineBand",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1089, 96 } },
+				},
+				Clip = Merge {
+					Inputs = {
+					Operator = Input { Value = FuID { "In" }, },
+					Background = Input {
+						SourceOp = "Shine",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "Edges",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1210, 144 } },
+				},
+				Comp = Merge {
+					Inputs = {
+					Background = Input {
+						SourceOp = "Shine",
+						Source = "Output",
+					},
+					Foreground = Input {
+						SourceOp = "Clip",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1331, 192 } },
+				},
+				Grade = ColorCorrector {
+					Inputs = {
+					Input = Input {
+						SourceOp = "Comp",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1452, 0 } },
+				},
+				Shadow = ofx.com.blackmagicdesign.resolvefx.DropShadow {
+					Inputs = {
+					shadowStrength = Input { Value = 0.55, },
+					shadowAngle = Input { Value = 315, },
+					ShadowDistance = Input { Value = 0.012, },
+					shadowBlur = Input { Value = 0.18, },
+					shadowColorRed = Input { Value = 0, },
+					shadowColorGreen = Input { Value = 0, },
+					shadowColorBlue = Input { Value = 0, },
+					Source = Input {
+						SourceOp = "Grade",
+						Source = "Output",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 1573, 48 } },
+				},
+				GlowBandXLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { -0.3, RH = { 0.076667, -0.3 } },
+                    [0.23] = { -0.3, LH = { 0.153333, -0.3 }, RH = { 0.235, -0.3 } },
+                    [0.245] = { -0.28203, LH = { 0.24, -0.28203 }, RH = { 0.25, -0.28203 } },
+                    [0.26] = { -0.23125, LH = { 0.255, -0.23125 }, RH = { 0.265, -0.23125 } },
+                    [0.275] = { -0.15234, LH = { 0.27, -0.15234 }, RH = { 0.28, -0.15234 } },
+                    [0.29] = { -0.05, LH = { 0.285, -0.05 }, RH = { 0.295, -0.05 } },
+                    [0.305] = { 0.07109, LH = { 0.3, 0.07109 }, RH = { 0.31, 0.07109 } },
+                    [0.32] = { 0.20625, LH = { 0.315, 0.20625 }, RH = { 0.325, 0.20625 } },
+                    [0.335] = { 0.35078, LH = { 0.33, 0.35078 }, RH = { 0.34, 0.35078 } },
+                    [0.35] = { 0.5, LH = { 0.345, 0.5 }, RH = { 0.355, 0.5 } },
+                    [0.365] = { 0.64922, LH = { 0.36, 0.64922 }, RH = { 0.37, 0.64922 } },
+                    [0.38] = { 0.79375, LH = { 0.375, 0.79375 }, RH = { 0.385, 0.79375 } },
+                    [0.395] = { 0.92891, LH = { 0.39, 0.92891 }, RH = { 0.4, 0.92891 } },
+                    [0.41] = { 1.05, LH = { 0.405, 1.05 }, RH = { 0.415, 1.05 } },
+                    [0.425] = { 1.15234, LH = { 0.42, 1.15234 }, RH = { 0.43, 1.15234 } },
+                    [0.44] = { 1.23125, LH = { 0.435, 1.23125 }, RH = { 0.445, 1.23125 } },
+                    [0.455] = { 1.28203, LH = { 0.45, 1.28203 }, RH = { 0.46, 1.28203 } },
+                    [0.47] = { 1.3, LH = { 0.465, 1.3 }, RH = { 0.646667, 1.3 } },
+                    [1] = { 1.3, LH = { 0.823333, 1.3 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				GlowBandX = LUTLookup {
+					Inputs = {
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "GlowBandXLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1694, 120 } },
+				},
+				GlowBandWLookup = LUTBezier {
+					KeyColorSplines = {
+						[0] = {
+                    [0] = { 0.035, RH = { 0.076667, 0.035 } },
+                    [0.23] = { 0.035, LH = { 0.153333, 0.035 }, RH = { 0.236667, 0.035 } },
+                    [0.25] = { 0.07014, LH = { 0.243333, 0.07014 }, RH = { 0.256667, 0.07014 } },
+                    [0.27] = { 0.09889, LH = { 0.263333, 0.09889 }, RH = { 0.276667, 0.09889 } },
+                    [0.29] = { 0.12125, LH = { 0.283333, 0.12125 }, RH = { 0.296667, 0.12125 } },
+                    [0.31] = { 0.13722, LH = { 0.303333, 0.13722 }, RH = { 0.316667, 0.13722 } },
+                    [0.33] = { 0.14681, LH = { 0.323333, 0.14681 }, RH = { 0.336667, 0.14681 } },
+                    [0.35] = { 0.15, LH = { 0.343333, 0.15 }, RH = { 0.356667, 0.15 } },
+                    [0.37] = { 0.14681, LH = { 0.363333, 0.14681 }, RH = { 0.376667, 0.14681 } },
+                    [0.39] = { 0.13722, LH = { 0.383333, 0.13722 }, RH = { 0.396667, 0.13722 } },
+                    [0.41] = { 0.12125, LH = { 0.403333, 0.12125 }, RH = { 0.416667, 0.12125 } },
+                    [0.43] = { 0.09889, LH = { 0.423333, 0.09889 }, RH = { 0.436667, 0.09889 } },
+                    [0.45] = { 0.07014, LH = { 0.443333, 0.07014 }, RH = { 0.456667, 0.07014 } },
+                    [0.47] = { 0.035, LH = { 0.463333, 0.035 }, RH = { 0.646667, 0.035 } },
+                    [1] = { 0.035, LH = { 0.823333, 0.035 } }
+						}
+					},
+					SplineColor = { Red = 255, Green = 255, Blue = 255 },
+					NameSet = true,
+				},
+				GlowBandW = LUTLookup {
+					Inputs = {
+					Source = Input { Value = FuID { "Duration" }, },
+					Curve = Input { Value = FuID { "Custom" }, },
+					Lookup = Input {
+						SourceOp = "GlowBandWLookup",
+						Source = "Value",
+					},
+					Scale = Input { Value = 1, },
+					Offset = Input { Value = 0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1815, 120 } },
+				},
+				GlowBandPt = XYPath {
+					Inputs = {
+					X = Input {
+						SourceOp = "GlowBandX",
+						Source = "Value",
+					},
+					Y = Input { Value = 0.5, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 1936, 216 } },
+				},
+				GlowBand = RectangleMask {
+					Inputs = {
+					Center = Input {
+						SourceOp = "GlowBandPt",
+						Source = "Value",
+					},
+					Width = Input {
+						SourceOp = "GlowBandW",
+						Source = "Value",
+					},
+					Height = Input { Value = 2.2, },
+					Angle = Input { Value = 22, },
+					SoftEdge = Input { Value = 0.06, },
+					Solid = Input { Value = 1, },
+					MaskWidth = Input { Value = 1920, },
+					MaskHeight = Input { Value = 1080, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 2057, 96 } },
+				},
+				Bloom = SoftGlow {
+					Inputs = {
+					Threshold = Input { Value = 0.016, },
+					Gain = Input { Value = 1.929, },
+					Input = Input {
+						SourceOp = "Shadow",
+						Source = "Output",
+					},
+					EffectMask = Input {
+						SourceOp = "GlowBand",
+						Source = "Mask",
+					},
+					},
+					ViewInfo = OperatorInfo { Pos = { 2178, 144 } },
+				},
+			},
+		}
+	},
+	ActiveTool = "Glyph_Shine_Caption"
+}

@@ -1,0 +1,11 @@
+av==17.1.0
+ctranslate2==4.8.3
+faster-whisper==1.2.1
+fonttools==4.65.0
+lupa==2.8
+onnxruntime==1.23.2
+pillow==12.3.0
+skia-python==144.1
+uharfbuzz==0.56.4
+numpy==2.2.6
+rapidfuzz==3.14.5

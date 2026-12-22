@@ -1,0 +1,2126 @@
+{
+ "GMA_CaptionStyle_LimeHero": {
+  "label": "Lime Hero",
+  "values": {
+   "Size": 0.05
+  },
+  "hero": true,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_LimeHeroRise": {
+  "label": "Lime Hero Rise",
+  "values": {
+   "Size": 0.05
+  },
+  "hero": true,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_SerifWhisper": {
+  "label": "Serif Whisper",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": true,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_MintScript": {
+  "label": "Mint Script",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": true,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_Handnote": {
+  "label": "Handnote",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": true,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_ScriptAccent": {
+  "label": "Script Accent",
+  "values": {
+   "Size": 0.03125
+  },
+  "hero": true,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_WhiteCard": {
+  "label": "White Card",
+  "values": {
+   "Size": 0.05625
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_GreenPop": {
+  "label": "Green Pop",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_ChromeFade": {
+  "label": "Chrome Fade",
+  "values": {
+   "Size": 0.075
+  },
+  "hero": true,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_NeonHeadline": {
+  "label": "Neon Headline",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": true,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_GoldenWord": {
+  "label": "Golden Word",
+  "values": {
+   "Size": 0.034375
+  },
+  "hero": true,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_CleanRise": {
+  "label": "Clean Rise",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_LightBold": {
+  "label": "Light Bold",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 2
+ },
+ "GMA_CaptionStyle_GreenBubble": {
+  "label": "Green Bubble",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_GoldenEngrave": {
+  "label": "Golden Engrave",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_BrightSpread": {
+  "label": "Bright Spread",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": true,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_GreenAnton": {
+  "label": "Green Anton",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_OrangeTag": {
+  "label": "Orange Tag",
+  "values": {
+   "Size": 0.05
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_ComicBold": {
+  "label": "Comic Bold",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_GoldPunch": {
+  "label": "Gold Punch",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_TechYellow": {
+  "label": "Tech Yellow",
+  "values": {
+   "Size": 0.05
+  },
+  "hero": true,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_ScriptGold": {
+  "label": "Script Gold",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 2
+ },
+ "GMA_CaptionStyle_LowerGlow": {
+  "label": "Lower Glow",
+  "values": {
+   "Size": 0.07875
+  },
+  "hero": true,
+  "lines": 2
+ },
+ "GMA_CaptionStyle_YellowScript": {
+  "label": "Yellow Script",
+  "values": {
+   "Size": 0.020313
+  },
+  "hero": true,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_BlurFocus": {
+  "label": "Blur Focus",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_PurpleCaps": {
+  "label": "Purple Caps",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_WideRed": {
+  "label": "Wide Red",
+  "values": {
+   "Size": 0.026562
+  },
+  "hero": true,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_OrangeActive": {
+  "label": "Orange Active",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_SoftGlow": {
+  "label": "Soft Glow",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_Clean": {
+  "label": "Clean",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_BlackPunch": {
+  "label": "Black Punch",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_WordFadeSoft": {
+  "label": "Word Fade Soft",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_Pixel": {
+  "label": "Pixel",
+  "values": {
+   "Size": 0.021875
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_PixelJiggle": {
+  "label": "Pixel Jiggle",
+  "values": {
+   "Size": 0.03125
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_BlackLines": {
+  "label": "Black Lines",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 2
+ },
+ "GMA_CaptionStyle_GlassPill": {
+  "label": "Glass Pill",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_FloatStroke": {
+  "label": "Float Stroke",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": true,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_ThickGreen": {
+  "label": "Thick Green",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": true,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_ComicPunch": {
+  "label": "Comic Punch",
+  "values": {
+   "Size": 0.03125
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_MagentaGlow": {
+  "label": "Magenta Glow",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_HeavyOutline": {
+  "label": "Heavy Outline",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_CinemaSpaced": {
+  "label": "Cinema Spaced",
+  "values": {
+   "Size": 0.03125
+  },
+  "hero": false,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_IceFlicker": {
+  "label": "Ice Flicker",
+  "values": {
+   "Size": 0.05
+  },
+  "hero": true,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_RedAnton": {
+  "label": "Red Anton",
+  "values": {
+   "Size": 0.023438
+  },
+  "hero": true,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_Headliner": {
+  "label": "Headliner",
+  "values": {
+   "Size": 0.054688
+  },
+  "hero": true,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_PinkFloat": {
+  "label": "Pink Float",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 2
+ },
+ "GMA_CaptionStyle_PinkBar": {
+  "label": "Pink Bar",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 2
+ },
+ "GMA_CaptionStyle_CreamHero": {
+  "label": "Cream Hero",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": true,
+  "lines": 1
+ },
+ "GMA_CaptionStyle_RedSerif": {
+  "label": "Red Serif",
+  "values": {
+   "Size": 0.028125
+  },
+  "hero": false,
+  "lines": 2
+ },
+ "GMA_CaptionLook_BlockReveal": {
+  "label": "Block Reveal",
+  "values": {
+   "Size": 0.085938
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_BlockReveal1": {
+  "label": "Block Reveal Vertical",
+  "values": {
+   "Size": 0.078125
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_BlurRise": {
+  "label": "Blur Rise",
+  "values": {
+   "Size": 0.032292
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_Bounce": {
+  "label": "Bounce",
+  "values": {
+   "Size": 0.03125
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_Boxed": {
+  "label": "With Background",
+  "values": {
+   "Size": 0.03125
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_ChalkLines": {
+  "label": "Chalk Lines",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_CreatorCaps": {
+  "label": "Creator Caps",
+  "values": {
+   "Size": 0.03125
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_DropIn": {
+  "label": "Drop In",
+  "values": {
+   "Size": 0.060729
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_Emphasis": {
+  "label": "Emphasis",
+  "values": {
+   "Size": 0.029167
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_FadeWords": {
+  "label": "Fade Words",
+  "values": {
+   "Size": 0.035937
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_FontPair": {
+  "label": "Font Pair",
+  "values": {
+   "Size": 0.030208
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_Gaming": {
+  "label": "Gaming",
+  "values": {
+   "Size": 0.03125
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_Karaoke": {
+  "label": "Karaoke",
+  "values": {
+   "Size": 0.033333
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_Minimal": {
+  "label": "Minimal",
+  "values": {
+   "Size": 0.03125
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_OneWord": {
+  "label": "One Word",
+  "values": {
+   "Size": 0.05
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_PositionDown": {
+  "label": "Position Down",
+  "values": {
+   "Size": 0.036719
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_RandomScale": {
+  "label": "Random Scale",
+  "values": {
+   "Size": 0.078125
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_SideReveal": {
+  "label": "Side Reveal",
+  "values": {
+   "Size": 0.078281
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_SkewSlide": {
+  "label": "Skew Slide",
+  "values": {
+   "Size": 0.036719
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_SlideColors": {
+  "label": "Slide Colors",
+  "values": {
+   "Size": 0.036719
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_SlideUp": {
+  "label": "Slide Up",
+  "values": {
+   "Size": 0.03125
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_Static": {
+  "label": "Static",
+  "values": {
+   "Size": 0.027083
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_Typewriter": {
+  "label": "Typewriter",
+  "values": {
+   "Size": 0.03125
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_WiggleWrite": {
+  "label": "Wiggle Write",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_WordAppear": {
+  "label": "Word Appear",
+  "values": {
+   "Size": 0.036458
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_WordFade": {
+  "label": "Word Fade",
+  "values": {
+   "Size": 0.03125
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_WordRise": {
+  "label": "Word Rise",
+  "values": {
+   "Size": 0.151562
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CaptionLook_WordStack": {
+  "label": "Word Stack",
+  "values": {
+   "Size": 0.034375
+  },
+  "hero": false,
+  "lines": 1,
+  "engine": "captions",
+  "node": "GlyphCaption1"
+ },
+ "GMA_CurveText_3DWord": {
+  "label": "Curve Text - 3D Word",
+  "hero": false,
+  "lines": 1,
+  "engine": "curve",
+  "node": "Word1",
+  "values": {
+   "Size": 0.075
+  },
+  "max_words": 3
+ },
+ "GMA_CurveText_Bounce": {
+  "label": "Curve Text - Bounce",
+  "hero": false,
+  "lines": 1,
+  "engine": "curve",
+  "node": "Word1",
+  "values": {
+   "Size": 0.075
+  },
+  "max_words": 3
+ },
+ "GMA_CurveText_Slide": {
+  "label": "Curve Text - Slide",
+  "hero": false,
+  "lines": 1,
+  "engine": "curve",
+  "node": "Word1",
+  "values": {
+   "Size": 0.075
+  },
+  "max_words": 3
+ },
+ "GMA_CurveText_3DStack": {
+  "label": "Curve Text - 3D Stack (5 words stacked)",
+  "hero": false,
+  "lines": 1,
+  "engine": "curve",
+  "node": "Word1",
+  "values": {
+   "Size": 0.08
+  },
+  "max_words": 5,
+  "nodes": [
+   "Word1",
+   "Word2",
+   "Word3",
+   "Word4",
+   "Word5"
+  ],
+  "node_sizes": [
+   0.08,
+   0.1,
+   0.105,
+   0.11,
+   0.09
+  ]
+ },
+ "GMA_CurveText_SpatialScene": {
+  "label": "Curve Text - Spatial Scene (5 words stacked)",
+  "hero": false,
+  "lines": 1,
+  "engine": "curve",
+  "node": "Word1",
+  "values": {
+   "Size": 0.18
+  },
+  "max_words": 5,
+  "nodes": [
+   "Word1",
+   "Word2",
+   "Word3",
+   "Word4",
+   "Word5"
+  ],
+  "node_sizes": [
+   0.18,
+   0.14,
+   0.21,
+   0.21,
+   0.2
+  ]
+ },
+ "GMA_CaptionStyle_DimReadalong": {
+  "label": "Dim Readalong",
+  "values": {
+   "Size": 0.039062
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 7
+ },
+ "GMA_CaptionStyle_SerifReadalong": {
+  "label": "Serif Readalong",
+  "values": {
+   "Size": 0.046875
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 6
+ },
+ "GMA_CaptionStyle_QuietLowercase": {
+  "label": "Quiet Lowercase",
+  "values": {
+   "Size": 0.0375,
+   "Speed": 1.9
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 6
+ },
+ "GMA_CaptionStyle_AntonHype": {
+  "label": "Anton Hype",
+  "values": {
+   "Size": 0.065625,
+   "Speed": 3
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 3,
+  "accent": [
+   "Act"
+  ]
+ },
+ "GMA_CaptionStyle_OneWordPunch": {
+  "label": "One Word Punch",
+  "values": {
+   "Size": 0.109375,
+   "Speed": 3.2
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 1
+ },
+ "GMA_CaptionStyle_MixedCase": {
+  "label": "Mixed Case",
+  "values": {
+   "Size": 0.039062,
+   "Speed": 2.5
+  },
+  "hero": true,
+  "lines": 1,
+  "max_words": 4
+ },
+ "GMA_CaptionStyle_MagazinePair": {
+  "label": "Magazine Pair",
+  "values": {
+   "Size": 0.039062,
+   "Speed": 3
+  },
+  "hero": true,
+  "lines": 1,
+  "max_words": 5
+ },
+ "GMA_CaptionStyle_GapWord": {
+  "label": "Gap Word",
+  "values": {
+   "Size": 0.071875,
+   "Speed": 1.9
+  },
+  "hero": true,
+  "lines": 1,
+  "max_words": 4
+ },
+ "GMA_CaptionStyle_AccentSentence": {
+  "label": "Accent Sentence",
+  "values": {
+   "Size": 0.039062,
+   "Speed": 3.5
+  },
+  "hero": true,
+  "lines": 2,
+  "max_words": 6
+ },
+ "GMA_CaptionStyle_LimeSweep": {
+  "label": "Lime Sweep",
+  "values": {
+   "Size": 0.04375
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 5,
+  "accent": [
+   "Act"
+  ]
+ },
+ "GMA_CaptionStyle_UnderlineGlide": {
+  "label": "Underline Glide",
+  "values": {
+   "Size": 0.034375
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 5,
+  "accent": [
+   "Dk"
+  ]
+ },
+ "GMA_CaptionStyle_TravelBox": {
+  "label": "Travel Box",
+  "values": {
+   "Size": 0.035937
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 4,
+  "accent": [
+   "Bx"
+  ],
+  "on_accent": "Act"
+ },
+ "GMA_CaptionStyle_HinglishPill": {
+  "label": "Hinglish Pill",
+  "values": {
+   "Size": 0.035937
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 4,
+  "accent": [
+   "Bx"
+  ],
+  "on_accent": "Act"
+ },
+ "GMA_CaptionStyle_DevanagariKaraoke": {
+  "label": "Devanagari Karaoke",
+  "values": {
+   "Size": 0.05
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 5,
+  "accent": [
+   "Act"
+  ]
+ },
+ "GMA_CaptionStyle_GiantCentre": {
+  "label": "Giant Centre",
+  "values": {
+   "Size": 0.08125
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 1
+ },
+ "GMA_CaptionStyle_KeywordSlam": {
+  "label": "Keyword Slam",
+  "values": {
+   "Size": 0.039062,
+   "Speed": 4
+  },
+  "hero": true,
+  "lines": 2,
+  "max_words": 4
+ },
+ "GMA_CaptionStyle_CleanEducator": {
+  "label": "Clean Educator",
+  "values": {
+   "Size": 0.039062,
+   "Speed": 3
+  },
+  "hero": true,
+  "lines": 2,
+  "max_words": 6
+ },
+ "GMA_CaptionStyle_CleanCut": {
+  "label": "Clean Cut",
+  "values": {
+   "Size": 0.040625
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 3
+ },
+ "GMA_CaptionStyle_MarkerSweep": {
+  "label": "Marker Sweep",
+  "values": {
+   "Size": 0.042188,
+   "Speed": 3
+  },
+  "hero": true,
+  "lines": 2,
+  "max_words": 5,
+  "accent": [
+   "Mk"
+  ],
+  "on_accent": "Mt",
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_MarkerRun": {
+  "label": "Marker Run",
+  "values": {
+   "Size": 0.042188
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 6,
+  "accent": [
+   "Mk"
+  ],
+  "on_accent": "Mt",
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_HalfMarker": {
+  "label": "Half Marker",
+  "values": {
+   "Size": 0.051562
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 5,
+  "accent": [
+   "Mk"
+  ],
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_WordFrame": {
+  "label": "Word Frame",
+  "values": {
+   "Size": 0.039062
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 4,
+  "accent": [
+   "Mk",
+   "Act"
+  ]
+ },
+ "GMA_CaptionStyle_TargetWord": {
+  "label": "Target Word",
+  "values": {
+   "Size": 0.028125
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 4,
+  "accent": [
+   "Mk"
+  ]
+ },
+ "GMA_CaptionStyle_BlockTrail": {
+  "label": "Block Trail",
+  "values": {
+   "Size": 0.042188
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 4,
+  "accent": [
+   "Mk"
+  ],
+  "on_accent": "Mt",
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_ScribbleCircle": {
+  "label": "Scribble Circle",
+  "values": {
+   "Size": 0.05,
+   "Speed": 2
+  },
+  "hero": true,
+  "lines": 2,
+  "max_words": 5,
+  "accent": [
+   "Mk"
+  ],
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_CreamStrip": {
+  "label": "Cream Strip",
+  "values": {
+   "Size": 0.040625
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 4,
+  "accent": [
+   "Mk"
+  ],
+  "on_accent": "Mt",
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_GradientFlow": {
+  "label": "Gradient Flow",
+  "values": {
+   "Size": 0.048438
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 4,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_FocusPull": {
+  "label": "Focus Pull",
+  "values": {
+   "Size": 0.045312
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 4,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_HeavyOutlineHype": {
+  "label": "Outline Hype",
+  "values": {
+   "Size": 0.05,
+   "Speed": 3
+  },
+  "hero": true,
+  "lines": 2,
+  "max_words": 3,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_StackBuild": {
+  "label": "Stack Build",
+  "values": {
+   "Size": 0.08125,
+   "Speed": 2.5
+  },
+  "hero": false,
+  "lines": 3,
+  "max_words": 3,
+  "accent": [
+   "Al"
+  ],
+  "stack": true
+ },
+ "GMA_CaptionStyle_HookSlam": {
+  "label": "Hook Slam",
+  "values": {
+   "Size": 0.051562,
+   "Speed": 2.6
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 4,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_ItalicSpeed": {
+  "label": "Italic Speed",
+  "values": {
+   "Size": 0.048438,
+   "Speed": 2.5
+  },
+  "hero": true,
+  "lines": 2,
+  "max_words": 4,
+  "accent": [
+   "Ex"
+  ],
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_TiltPop": {
+  "label": "Tilt Pop",
+  "values": {
+   "Size": 0.065625,
+   "Speed": 1.7
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 3
+ },
+ "GMA_CaptionStyle_DualAlternating": {
+  "label": "Two Colour Pop",
+  "values": {
+   "Size": 0.046875,
+   "Speed": 5
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 4,
+  "accent": [
+   "Al"
+  ],
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_PosterStack": {
+  "label": "Poster Stack",
+  "values": {
+   "Size": 0.059375
+  },
+  "hero": false,
+  "lines": 3,
+  "max_words": 6,
+  "accent": [
+   "Al"
+  ],
+  "stack": true
+ },
+ "GMA_CaptionStyle_RubberBounce": {
+  "label": "Rubber Bounce",
+  "values": {
+   "Size": 0.048438,
+   "Speed": 1.9
+  },
+  "hero": true,
+  "lines": 2,
+  "max_words": 4,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_SquashLand": {
+  "label": "Squash Land",
+  "values": {
+   "Size": 0.096875
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 1
+ },
+ "GMA_CaptionStyle_SpringCascade": {
+  "label": "Spring Cascade",
+  "values": {
+   "Size": 0.04375,
+   "Speed": 2
+  },
+  "hero": true,
+  "lines": 2,
+  "max_words": 5,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_GiantMotivational": {
+  "label": "Giant Motivation",
+  "values": {
+   "Size": 0.032813,
+   "Speed": 2
+  },
+  "hero": true,
+  "lines": 2,
+  "max_words": 6,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_LetterRise": {
+  "label": "Letter Rise",
+  "values": {
+   "Size": 0.045312
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 4,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_LetterGather": {
+  "label": "Letter Gather",
+  "values": {
+   "Size": 0.051562
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 3
+ },
+ "GMA_CaptionStyle_Scramble": {
+  "label": "Scramble",
+  "values": {
+   "Size": 0.042188
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 3
+ },
+ "GMA_CaptionStyle_ShineSweep": {
+  "label": "Shine Sweep",
+  "values": {
+   "Size": 0.046875,
+   "Speed": 2.5
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 3
+ },
+ "GMA_CaptionStyle_DeepBlock": {
+  "label": "Deep Block",
+  "values": {
+   "Size": 0.065625,
+   "Speed": 2.5
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 2,
+  "stack": true
+ },
+ "GMA_CaptionStyle_RgbSplit": {
+  "label": "RGB Split",
+  "values": {
+   "Size": 0.05
+  },
+  "hero": true,
+  "lines": 2,
+  "max_words": 4,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_NeonTube": {
+  "label": "Neon Tube",
+  "values": {
+   "Size": 0.05,
+   "Speed": 2
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 4,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_AuroraGlow": {
+  "label": "Aurora Glow",
+  "values": {
+   "Size": 0.045312,
+   "Speed": 1.5
+  },
+  "hero": true,
+  "lines": 2,
+  "max_words": 5,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_EmberWord": {
+  "label": "Ember Word",
+  "values": {
+   "Size": 0.046875,
+   "Speed": 2.5
+  },
+  "hero": true,
+  "lines": 2,
+  "max_words": 4,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_LimeGlow": {
+  "label": "Lime Glow",
+  "values": {
+   "Size": 0.05,
+   "Speed": 2
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 3
+ },
+ "GMA_CaptionStyle_NativeLook": {
+  "label": "Native Look",
+  "values": {
+   "Size": 0.039062
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 6,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_GlassEdge": {
+  "label": "Glass Edge",
+  "values": {
+   "Size": 0.039062,
+   "Speed": 2
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 5
+ },
+ "GMA_CaptionStyle_SpeechBubble": {
+  "label": "Speech Bubble",
+  "values": {
+   "Size": 0.05
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 4,
+  "accent": [
+   "Act"
+  ],
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_NewsBar": {
+  "label": "News Bar",
+  "values": {
+   "Size": 0.039062
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 7,
+  "accent": [
+   "Ex"
+  ],
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_ChatTyping": {
+  "label": "Chat Typing",
+  "values": {
+   "Size": 0.040625
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 7,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_TerminalType": {
+  "label": "Terminal Type",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 6,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_GamingHud": {
+  "label": "Gaming HUD",
+  "values": {
+   "Size": 0.029687,
+   "Speed": 6
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 4,
+  "accent": [
+   "Ex"
+  ]
+ },
+ "GMA_CaptionStyle_StatCallout": {
+  "label": "Stat Callout",
+  "values": {
+   "Size": 0.039062,
+   "Speed": 3
+  },
+  "hero": true,
+  "lines": 1,
+  "max_words": 5
+ },
+ "GMA_CaptionStyle_FinanceTicker": {
+  "label": "Finance Count",
+  "values": {
+   "Size": 0.042188,
+   "Speed": 3
+  },
+  "hero": true,
+  "lines": 2,
+  "max_words": 6,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_CinematicLine": {
+  "label": "Cinematic Line",
+  "values": {
+   "Size": 0.029687
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 7,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_DocumentaryType": {
+  "label": "Documentary Type",
+  "values": {
+   "Size": 0.045312
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 7,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_JournalNote": {
+  "label": "Journal Note",
+  "values": {
+   "Size": 0.05625,
+   "Speed": 1.4
+  },
+  "hero": true,
+  "lines": 2,
+  "max_words": 5,
+  "accent": [
+   "Mk"
+  ],
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_FlickerShift": {
+  "label": "Flicker Shift",
+  "values": {
+   "Size": 0.05,
+   "Speed": 1.6
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 3
+ },
+ "GMA_CaptionStyle_BounceBall": {
+  "label": "Bounce Ball",
+  "values": {
+   "Size": 0.042188
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 5,
+  "accent": [
+   "Act",
+   "Ex"
+  ]
+ },
+ "GMA_CaptionStyle_PodcastAmber": {
+  "label": "Podcast Host",
+  "values": {
+   "Size": 0.042188
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 6,
+  "accent": [
+   "Act",
+   "Ex"
+  ],
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_PodcastCyan": {
+  "label": "Podcast Guest",
+  "values": {
+   "Size": 0.042188
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 6,
+  "accent": [
+   "Act",
+   "Ex"
+  ],
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_HinglishClean": {
+  "label": "Hinglish Clean",
+  "values": {
+   "Size": 0.042188,
+   "Speed": 3.2
+  },
+  "hero": true,
+  "lines": 2,
+  "max_words": 6,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_MixedScript": {
+  "label": "Mixed Script",
+  "values": {
+   "Size": 0.05,
+   "Speed": 2.5
+  },
+  "hero": true,
+  "lines": 2,
+  "max_words": 5,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_SerifKatha": {
+  "label": "Serif Katha",
+  "values": {
+   "Size": 0.053125
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 6,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_HindiMarker": {
+  "label": "Hindi Marker",
+  "values": {
+   "Size": 0.051562
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 5,
+  "accent": [
+   "Mk"
+  ],
+  "on_accent": "Mt",
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_HindiPop": {
+  "label": "Hindi Pop",
+  "values": {
+   "Size": 0.054688,
+   "Speed": 2
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 4,
+  "accent": [
+   "Al"
+  ],
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_PixelReveal": {
+  "label": "Pixel Reveal",
+  "values": {
+   "Size": 0.05
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 4,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_PixelNeon": {
+  "label": "Pixel Neon",
+  "values": {
+   "Size": 0.045312
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 3
+ },
+ "GMA_CaptionStyle_LightReveal": {
+  "label": "Light Reveal",
+  "values": {
+   "Size": 0.048438
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 5
+ },
+ "GMA_CaptionStyle_LightRays": {
+  "label": "Light Rays",
+  "values": {
+   "Size": 0.05,
+   "Speed": 2
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 3,
+  "accent": [
+   "Lt"
+  ]
+ },
+ "GMA_CaptionStyle_BlueRays": {
+  "label": "Blue Rays",
+  "values": {
+   "Size": 0.071875,
+   "Speed": 2
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 3,
+  "accent": [
+   "Lt"
+  ]
+ },
+ "GMA_CaptionStyle_SoftHalo": {
+  "label": "Soft Halo",
+  "values": {
+   "Size": 0.042188,
+   "Speed": 1.8
+  },
+  "hero": true,
+  "lines": 2,
+  "max_words": 5,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_PodcastItalic": {
+  "label": "Podcast Italic",
+  "values": {
+   "Size": 0.035937,
+   "Speed": 2.6
+  },
+  "hero": true,
+  "lines": 1,
+  "max_words": 5
+ },
+ "GMA_CaptionStyle_PodcastWarm": {
+  "label": "Podcast Warm",
+  "values": {
+   "Size": 0.040625,
+   "Speed": 2.4
+  },
+  "hero": true,
+  "lines": 2,
+  "max_words": 6,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_PodcastHeavy": {
+  "label": "Podcast Heavy",
+  "values": {
+   "Size": 0.0375,
+   "Speed": 2.6
+  },
+  "hero": true,
+  "lines": 1,
+  "max_words": 4
+ },
+ "GMA_CaptionStyle_HindiGlow": {
+  "label": "Hindi Glow",
+  "values": {
+   "Size": 0.053125,
+   "Speed": 2
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 5,
+  "one_line_under": 15
+ },
+ "GMA_CaptionStyle_StickerStack": {
+  "label": "Sticker Stack",
+  "values": {
+   "Size": 0.096875,
+   "Speed": 3
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 4,
+  "accent": [
+   "Al",
+   "L2"
+  ],
+  "stack": true,
+  "sticker": true
+ },
+ "GMA_CaptionStyle_StickerBlue": {
+  "label": "Sticker Blue",
+  "values": {
+   "Size": 0.096875,
+   "Speed": 3
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 4,
+  "accent": [
+   "Al",
+   "L2"
+  ],
+  "stack": true,
+  "sticker": true
+ },
+ "GMA_CaptionStyle_HindiSticker": {
+  "label": "Hindi Sticker",
+  "values": {
+   "Size": 0.096875,
+   "Speed": 3
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 4,
+  "accent": [
+   "Al",
+   "L2"
+  ],
+  "stack": true,
+  "sticker": true
+ },
+ "GMA_CaptionStyle_PosterFill": {
+  "label": "Poster Fill",
+  "values": {
+   "Size": 0.084375,
+   "Speed": 2.6
+  },
+  "hero": false,
+  "lines": 3,
+  "max_words": 5,
+  "accent": [
+   "Al"
+  ],
+  "stack": true
+ },
+ "GMA_CaptionStyle_ArcOver": {
+  "label": "Arc Over",
+  "values": {
+   "Size": 0.0375,
+   "Speed": 2.4
+  },
+  "hero": true,
+  "lines": 1,
+  "max_words": 5
+ },
+ "GMA_CaptionStyle_ArcUnder": {
+  "label": "Arc Under",
+  "values": {
+   "Size": 0.05,
+   "Speed": 2.2
+  },
+  "hero": true,
+  "lines": 1,
+  "max_words": 6
+ },
+ "GMA_CaptionStyle_GrowStack": {
+  "label": "Grow Stack",
+  "values": {
+   "Size": 0.048438,
+   "Speed": 2.2
+  },
+  "hero": false,
+  "lines": 4,
+  "max_words": 4,
+  "stack": true
+ },
+ "GMA_CaptionStyle_TinySteps": {
+  "label": "Tiny Steps",
+  "values": {
+   "Size": 0.03125,
+   "Speed": 2.6
+  },
+  "hero": false,
+  "lines": 4,
+  "max_words": 4,
+  "stack": true
+ },
+ "GMA_CaptionStyle_SpreadHero": {
+  "label": "Spread Hero",
+  "values": {
+   "Size": 0.026562,
+   "Speed": 2.4
+  },
+  "hero": true,
+  "lines": 1,
+  "max_words": 5
+ },
+ "GMA_CaptionStyle_GoldBlock": {
+  "label": "Gold Block",
+  "values": {
+   "Size": 0.103125,
+   "Speed": 2.2
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 2
+ },
+ "GMA_CaptionStyle_RedCurtain": {
+  "label": "Red Curtain",
+  "values": {
+   "Size": 0.03125,
+   "Speed": 2.2
+  },
+  "hero": true,
+  "lines": 1,
+  "max_words": 5
+ },
+ "GMA_CaptionStyle_CurtainWord": {
+  "label": "Curtain Word",
+  "values": {
+   "Size": 0.115625,
+   "Speed": 2
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 2
+ },
+ "GMA_CaptionStyle_NeonWall": {
+  "label": "Neon Wall",
+  "values": {
+   "Size": 0.128125,
+   "Speed": 2
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 2
+ },
+ "GMA_CaptionStyle_BoldPair": {
+  "label": "Bold Pair",
+  "values": {
+   "Size": 0.053125,
+   "Speed": 2.2
+  },
+  "hero": true,
+  "lines": 1,
+  "max_words": 5
+ },
+ "GMA_CaptionStyle_BlueStep": {
+  "label": "Blue Step",
+  "values": {
+   "Size": 0.05,
+   "Speed": 2.2
+  },
+  "hero": true,
+  "lines": 1,
+  "max_words": 5
+ },
+ "GMA_CaptionStyle_BlueOrbit": {
+  "label": "Blue Orbit",
+  "values": {
+   "Size": 0.046875,
+   "Speed": 2.2
+  },
+  "hero": true,
+  "lines": 1,
+  "max_words": 6
+ },
+ "GMA_CaptionStyle_NightEcho": {
+  "label": "Night Signal - Tall",
+  "values": {
+   "Size": 0.1,
+   "Speed": 2.6
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 2,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_NightStop": {
+  "label": "Night Signal - Stop",
+  "values": {
+   "Size": 0.084375
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 3,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_NightDuo": {
+  "label": "Night Signal - Duo",
+  "values": {
+   "Size": 0.05
+  },
+  "hero": true,
+  "lines": 1,
+  "max_words": 4,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_NightLabel": {
+  "label": "Night Signal - Label",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 4,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_InkPoster": {
+  "label": "Ink Story - Poster",
+  "values": {
+   "Size": 0.103125
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 2,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_InkBox": {
+  "label": "Ink Story - Word Box",
+  "values": {
+   "Size": 0.046875
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 1,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_InkBent": {
+  "label": "Ink Story - Italic",
+  "values": {
+   "Size": 0.05
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 4,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_InkTypewriter": {
+  "label": "Ink Story - Typewriter",
+  "values": {
+   "Size": 0.040625
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 5,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_LessonStairs": {
+  "label": "Tutorial Edit - Handwriting",
+  "values": {
+   "Size": 0.046875
+  },
+  "hero": true,
+  "lines": 1,
+  "max_words": 5,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_LessonWord": {
+  "label": "Tutorial Edit - Word",
+  "values": {
+   "Size": 0.05625
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 1,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_LessonList": {
+  "label": "Tutorial Edit - List Line",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 6,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_SimplePair": {
+  "label": "Simple Edit - Orange Row",
+  "values": {
+   "Size": 0.0375
+  },
+  "hero": true,
+  "lines": 1,
+  "max_words": 4,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_FlashGather": {
+  "label": "Pink Flash - Gather",
+  "values": {
+   "Size": 0.0625
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 2,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_FlashLemon": {
+  "label": "Pink Flash - Lemon",
+  "values": {
+   "Size": 0.0625
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 2,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_HeadlineMarigold": {
+  "label": "Bold Headline - Gold",
+  "values": {
+   "Size": 0.075
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 4,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_HeadlineRuby": {
+  "label": "Bold Headline - Red",
+  "values": {
+   "Size": 0.075
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 4,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_HeadlineAzure": {
+  "label": "Bold Headline - Blue",
+  "values": {
+   "Size": 0.075
+  },
+  "hero": false,
+  "lines": 2,
+  "max_words": 4,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_CrimsonTall": {
+  "label": "Crimson Room - Tall",
+  "values": {
+   "Size": 0.140625
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 2,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_BrushPunch": {
+  "label": "Brush Punch - Red Brush",
+  "values": {
+   "Size": 0.08125
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 2,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_NoirRed": {
+  "label": "Spotlight Noir - Red Word",
+  "values": {
+   "Size": 0.046875
+  },
+  "hero": true,
+  "lines": 1,
+  "max_words": 4,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_SilkRose": {
+  "label": "Silk Light - Rose",
+  "values": {
+   "Size": 0.04375
+  },
+  "hero": true,
+  "lines": 1,
+  "max_words": 4,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_SilkJade": {
+  "label": "Silk Light - Jade",
+  "values": {
+   "Size": 0.04375
+  },
+  "hero": true,
+  "lines": 1,
+  "max_words": 4,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_AmberGold": {
+  "label": "Amber Studio - Gold",
+  "values": {
+   "Size": 0.06875
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 3,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_MinimalPair": {
+  "label": "Minimal Text - Pair",
+  "values": {
+   "Size": 0.034375
+  },
+  "hero": true,
+  "lines": 1,
+  "max_words": 4,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_MinimalHand": {
+  "label": "Minimal Text - Handwriting",
+  "values": {
+   "Size": 0.08125
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 2,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_CurtainScript": {
+  "label": "Red Curtain - Script",
+  "values": {
+   "Size": 0.05,
+   "Speed": 2.5
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 4,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_CurtainTitle": {
+  "label": "Red Curtain - Title",
+  "values": {
+   "Size": 0.1125
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 2,
+  "preview_pending": true
+ },
+ "GMA_CaptionStyle_CurtainPays": {
+  "label": "Red Curtain - Punch",
+  "values": {
+   "Size": 0.06875
+  },
+  "hero": false,
+  "lines": 1,
+  "max_words": 2,
+  "preview_pending": true
+ }
+}

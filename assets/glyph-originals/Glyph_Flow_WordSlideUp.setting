@@ -1,0 +1,234 @@
+{
+	Tools = ordered() {
+		Glyph_Flow_WordSlideUp = GroupOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				Text = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "Text",
+					Default = "Make Your Words Dance",
+				},
+				Casing = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "Casing",
+				},
+				Font = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "Font",
+					ControlGroup = 1,
+				},
+				Style = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "Style",
+					ControlGroup = 1,
+				},
+				Size = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "Size",
+				},
+				Position = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "Position",
+				},
+				Justify = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "Justify",
+				},
+				Tracking = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "Tracking",
+				},
+				LineSpacing = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "LineSpacing",
+				},
+				AutoFont = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "AutoFont",
+				},
+				ColorNest = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "ColorNest",
+				},
+				Red = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "Red",
+					ControlGroup = 2,
+				},
+				Green = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "Green",
+					ControlGroup = 2,
+				},
+				Blue = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "Blue",
+					ControlGroup = 2,
+				},
+				Alpha = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "Alpha",
+				},
+				OutlineNest = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "OutlineNest",
+				},
+				EnableOutline = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "EnableOutline",
+				},
+				OutlineThickness = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "OutlineThickness",
+				},
+				OutlineRed = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "OutlineRed",
+					ControlGroup = 3,
+				},
+				OutlineGreen = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "OutlineGreen",
+					ControlGroup = 3,
+				},
+				OutlineBlue = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "OutlineBlue",
+					ControlGroup = 3,
+				},
+				SetStartHere = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "SetStartHere",
+					Width = 0.5,
+				},
+				SetEndHere = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "SetEndHere",
+					Width = 0.5,
+				},
+				AnimateNest = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "AnimateNest",
+				},
+				EnableIn = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "EnableIn",
+					Width = 0.5,
+				},
+				EnableOut = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "EnableOut",
+					Width = 0.5,
+				},
+				AnimationStartFrame = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "AnimationStartFrame",
+				},
+				AnimationEndFrame = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "AnimationEndFrame",
+				},
+				OutTimingMode = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "OutTimingMode",
+				},
+				OutAnchorSemantics = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "OutAnchorSemantics",
+				},
+				InDuration = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "InDuration",
+				},
+				InDelay = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "InDelay",
+				},
+				Stagger = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "Stagger",
+				},
+				Scope = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "Scope",
+				},
+				EffectsNest = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "EffectsNest",
+				},
+				AnimateOpacity = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "AnimateOpacity",
+				},
+				SlideEnabled = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "SlideEnabled",
+				},
+				InDirection = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "InDirection",
+				},
+				InCustomAngle = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "InCustomAngle",
+				},
+				InStrength = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "InStrength",
+				},
+				CharRotate = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "CharRotate",
+				},
+				CharRotateAmount = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "CharRotateAmount",
+				},
+				CharRotatePivotX = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "CharRotatePivotX",
+				},
+				CharRotatePivotY = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "CharRotatePivotY",
+				},
+				FastPlayback = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "FastPlayback",
+					Page = "Render",
+				},
+				UserMB = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "UserMB",
+					Page = "Render",
+				},
+				UserShutter = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "UserShutter",
+					Page = "Render",
+				},
+				UserSamples = InstanceInput {
+					SourceOp = "GlyphFlow1",
+					Source = "UserSamples",
+					Page = "Render",
+				},
+			},
+			Outputs = {
+				MainOutput1 = InstanceOutput {
+					SourceOp = "GlyphFlow1",
+					Source = "Output",
+				},
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				GlyphFlow1 = Fuse.GlyphFlow {
+					Inputs = {
+						Text = Input { Value = "Make Your Words Dance" },
+					},
+					ViewInfo = OperatorInfo { Pos = { 0, 0 } },
+				},
+			},
+		},
+	},
+	ActiveTool = "Glyph_Flow_WordSlideUp",
+}

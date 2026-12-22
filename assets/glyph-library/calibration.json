@@ -1,0 +1,7098 @@
+{
+ "Glyph 02 - Character Drop": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 18,
+   "k_width": 0.5931895111609127,
+   "k_height": 0.5528911144567846,
+   "offset": [
+    0.01433987805367703,
+    -0.05018957318786961
+   ],
+   "settled_px": [
+    232,
+    852,
+    920,
+    1014
+   ],
+   "envelope_px": [
+    232,
+    852,
+    816,
+    1014
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    1.1063829787234043,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12914
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 7,
+   "k_width": 0.5644981789976989,
+   "k_height": 0.5358314106752691,
+   "offset": [
+    0.0038733567284079725,
+    0.04648028074089567
+   ],
+   "settled_px": [
+    246,
+    836,
+    856,
+    1040
+   ],
+   "envelope_px": [
+    246,
+    836,
+    754,
+    1042
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.358695652173913,
+    0.010869565217391304
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Shine_Caption": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 28,
+   "k_width": 0.5912746537402441,
+   "k_height": 0.5474256240836793,
+   "offset": [
+    0.006901139792248087,
+    -0.0552091183379847
+   ],
+   "settled_px": [
+    232,
+    850,
+    920,
+    1016
+   ],
+   "envelope_px": [
+    224,
+    856,
+    912,
+    1024
+   ],
+   "margin": [
+    0.012944983818770227,
+    0.009708737864077669,
+    0.08333333333333333,
+    0.08333333333333333
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13417
+  },
+  "ok": true,
+  "hindi_ok": false
+ },
+ "Glyph_Whoop_BoldIdeas": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 19,
+   "k_width": 0.5931895111609127,
+   "k_height": 0.5528911144567846,
+   "offset": [
+    0.01433987805367703,
+    -0.05018957318786961
+   ],
+   "settled_px": [
+    232,
+    852,
+    920,
+    1014
+   ],
+   "envelope_px": [
+    174,
+    852,
+    920,
+    1016
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12914
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 19,
+   "k_width": 0.5634628326911749,
+   "k_height": 0.5347861305695033,
+   "offset": [
+    0.00408797318289592,
+    0.044967705011855125
+   ],
+   "settled_px": [
+    262,
+    820,
+    862,
+    1036
+   ],
+   "envelope_px": [
+    204,
+    820,
+    860,
+    1038
+   ],
+   "margin": [
+    0.0035842293906810036,
+    0.0,
+    0.011494252873563218,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.2265
+  }
+ },
+ "Glyph_Flow_WordByWord": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 14,
+   "k_width": 0.662121417226521,
+   "k_height": 0.5318856976124793,
+   "offset": [
+    0.0,
+    -0.026820940717674737
+   ],
+   "settled_px": [
+    194,
+    886,
+    916,
+    1012
+   ],
+   "envelope_px": [
+    190,
+    890,
+    916,
+    1032
+   ],
+   "margin": [
+    0.002890173410404624,
+    0.005780346820809248,
+    0.0,
+    0.08333333333333333
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 15,
+   "k_width": 0.5698331651775145,
+   "k_height": 0.5250914854439084,
+   "offset": [
+    0.0,
+    0.05291005291005291
+   ],
+   "settled_px": [
+    322,
+    758,
+    884,
+    1016
+   ],
+   "envelope_px": [
+    318,
+    760,
+    884,
+    1024
+   ],
+   "margin": [
+    0.0045871559633027525,
+    0.0045871559633027525,
+    0.0,
+    0.045454545454545456
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.175
+  }
+ },
+ "Glyph_Flow_TypeOut": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 22,
+   "k_width": 0.662121417226521,
+   "k_height": 0.5318856976124793,
+   "offset": [
+    0.0,
+    -0.026820940717674737
+   ],
+   "settled_px": [
+    194,
+    886,
+    916,
+    1012
+   ],
+   "envelope_px": [
+    188,
+    892,
+    916,
+    1028
+   ],
+   "margin": [
+    0.0,
+    0.008670520231213872,
+    0.0,
+    0.08333333333333333
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 4,
+   "k_width": 0.5702388384451331,
+   "k_height": 0.5241829017475458,
+   "offset": [
+    0.0,
+    0.05422699419771161
+   ],
+   "settled_px": [
+    242,
+    838,
+    856,
+    1036
+   ],
+   "envelope_px": [
+    236,
+    842,
+    856,
+    1044
+   ],
+   "margin": [
+    0.010067114093959731,
+    0.006711409395973154,
+    0.0,
+    0.044444444444444446
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Flow_WordSlideUp": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 12,
+   "k_width": 0.5874609205286585,
+   "k_height": 0.4406236492722909,
+   "offset": [
+    0.006383494835752677,
+    -0.05745145352177409
+   ],
+   "settled_px": [
+    234,
+    848,
+    922,
+    1016
+   ],
+   "envelope_px": [
+    234,
+    848,
+    922,
+    1052
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.19148936170212766
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.14505
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 14,
+   "k_width": 0.5717936003788132,
+   "k_height": 0.5221080110947952,
+   "offset": [
+    0.0,
+    0.06018518518518518
+   ],
+   "settled_px": [
+    290,
+    790,
+    872,
+    1022
+   ],
+   "envelope_px": [
+    290,
+    790,
+    872,
+    1060
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.2
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.2
+  }
+ },
+ "GlyphGlow_6BounceTextAnimation_SvCharBounce": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 20,
+   "k_width": 0.5913165257890028,
+   "k_height": 0.5429666496460726,
+   "offset": [
+    0.006705235179418684,
+    -0.06034711661476815
+   ],
+   "settled_px": [
+    232,
+    850,
+    920,
+    1018
+   ],
+   "envelope_px": [
+    232,
+    850,
+    784,
+    1046
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    1.2857142857142858,
+    0.2857142857142857
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 13,
+   "k_width": 0.5625846258485542,
+   "k_height": 0.5300071562114075,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    246,
+    834,
+    858,
+    1040
+   ],
+   "envelope_px": [
+    246,
+    834,
+    726,
+    1070
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.4945054945054945,
+    0.16483516483516483
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "GlyphGlow_CharbyChar_Svcharbychardown": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 18,
+   "k_width": 0.5913165257890028,
+   "k_height": 0.5429666496460726,
+   "offset": [
+    0.006705235179418684,
+    -0.06034711661476815
+   ],
+   "settled_px": [
+    232,
+    850,
+    920,
+    1018
+   ],
+   "envelope_px": [
+    232,
+    850,
+    830,
+    1018
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.9183673469387755,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 7,
+   "k_width": 0.5625846258485542,
+   "k_height": 0.5300071562114075,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    246,
+    834,
+    858,
+    1040
+   ],
+   "envelope_px": [
+    246,
+    834,
+    774,
+    1040
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.3626373626373626,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "GlyphGlow_CharbyChar_Svcharbycharup": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 18,
+   "k_width": 0.5913165257890028,
+   "k_height": 0.5429666496460726,
+   "offset": [
+    0.006705235179418684,
+    -0.06034711661476815
+   ],
+   "settled_px": [
+    232,
+    850,
+    920,
+    1018
+   ],
+   "envelope_px": [
+    232,
+    850,
+    920,
+    1120
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.8367346938775511
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 9,
+   "k_width": 0.5625846258485542,
+   "k_height": 0.5300071562114075,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    246,
+    834,
+    858,
+    1040
+   ],
+   "envelope_px": [
+    246,
+    834,
+    858,
+    1144
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.43956043956043955
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "GlyphGlow_DevinJatho_SvDevinJatho2": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 7,
+   "k_width": 0.656345766121484,
+   "k_height": 0.517523527784001,
+   "offset": [
+    0.006857186743138013,
+    -0.06857186743138013
+   ],
+   "settled_px": [
+    198,
+    884,
+    924,
+    1016
+   ],
+   "envelope_px": [
+    198,
+    884,
+    906,
+    1048
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.1956521739130435,
+    0.34782608695652173
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13503
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 7,
+   "k_width": 0.5740659447434227,
+   "k_height": 0.5183586472836842,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    240,
+    840,
+    860,
+    1038
+   ],
+   "envelope_px": [
+    240,
+    840,
+    840,
+    1088
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.11235955056179775,
+    0.1348314606741573
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "GlyphGlow_DevinJatho_Svdevinjatho": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 9,
+   "k_width": 0.656345766121484,
+   "k_height": 0.517523527784001,
+   "offset": [
+    0.006857186743138013,
+    -0.06857186743138013
+   ],
+   "settled_px": [
+    198,
+    884,
+    924,
+    1016
+   ],
+   "envelope_px": [
+    198,
+    884,
+    878,
+    1034
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.32608695652173914,
+    0.1956521739130435
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13503
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 7,
+   "k_width": 0.5740659447434227,
+   "k_height": 0.5183586472836842,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    240,
+    840,
+    860,
+    1038
+   ],
+   "envelope_px": [
+    240,
+    840,
+    812,
+    1056
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.06741573033707865,
+    0.10112359550561797
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "GlyphGlow_SvGlowingTextAnimation_Righttoleftbouncetextani": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 17,
+   "k_width": 0.5989503646017657,
+   "k_height": 0.5241051518717516,
+   "offset": [
+    0.006607149464292322,
+    -0.06607149464292322
+   ],
+   "settled_px": [
+    228,
+    854,
+    922,
+    1018
+   ],
+   "envelope_px": [
+    194,
+    990,
+    922,
+    1018
+   ],
+   "margin": [
+    0.051118210862619806,
+    0.21725239616613418,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.14014
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 14,
+   "k_width": 0.5664117321468437,
+   "k_height": 0.5300071562114075,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    244,
+    836,
+    858,
+    1040
+   ],
+   "envelope_px": [
+    204,
+    972,
+    858,
+    1040
+   ],
+   "margin": [
+    0.06756756756756757,
+    0.17905405405405406,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "GlyphGlow_SvGlowingTextAnimation_Svwordbywordfade": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 5,
+   "k_width": 0.6161757314767875,
+   "k_height": 0.540695641808799,
+   "offset": [
+    0.013087292239235703,
+    -0.06543646119617852
+   ],
+   "settled_px": [
+    220,
+    864,
+    920,
+    1020
+   ],
+   "envelope_px": [
+    220,
+    864,
+    920,
+    1020
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.1415
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 3,
+   "k_width": 0.5472762006553963,
+   "k_height": 0.5183586472836842,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    254,
+    826,
+    860,
+    1038
+   ],
+   "envelope_px": [
+    254,
+    826,
+    860,
+    1038
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "GlyphGlow_WordbyWord&Flicker_SvFlicker": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 0,
+   "k_width": 0.5913165257890028,
+   "k_height": 0.5540476016796659,
+   "offset": [
+    0.006705235179418684,
+    -0.06705235179418684
+   ],
+   "settled_px": [
+    232,
+    850,
+    920,
+    1020
+   ],
+   "envelope_px": [
+    232,
+    850,
+    920,
+    1020
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 17,
+   "k_width": 0.5625846258485542,
+   "k_height": 0.5358314106752691,
+   "offset": [
+    0.0,
+    0.04648028074089567
+   ],
+   "settled_px": [
+    246,
+    834,
+    856,
+    1040
+   ],
+   "envelope_px": [
+    246,
+    834,
+    856,
+    1040
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "GlyphGlow_WordbyWord&Flicker_Svwordbyword": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 6,
+   "k_width": 0.5913165257890028,
+   "k_height": 0.5540476016796659,
+   "offset": [
+    0.006705235179418684,
+    -0.06705235179418684
+   ],
+   "settled_px": [
+    232,
+    850,
+    920,
+    1020
+   ],
+   "envelope_px": [
+    232,
+    850,
+    920,
+    1098
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.78
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 5,
+   "k_width": 0.5625846258485542,
+   "k_height": 0.5300071562114075,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    246,
+    834,
+    858,
+    1040
+   ],
+   "envelope_px": [
+    246,
+    834,
+    858,
+    1134
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.42857142857142855
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "GlyphGlow_WordbywordLtRRtL_SvwordbywordLtR": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 6,
+   "k_width": 0.5913165257890028,
+   "k_height": 0.5540476016796659,
+   "offset": [
+    0.006705235179418684,
+    -0.06705235179418684
+   ],
+   "settled_px": [
+    232,
+    850,
+    920,
+    1020
+   ],
+   "envelope_px": [
+    32,
+    850,
+    920,
+    1020
+   ],
+   "margin": [
+    0.16181229773462782,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 5,
+   "k_width": 0.5625846258485542,
+   "k_height": 0.5300071562114075,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    246,
+    834,
+    858,
+    1040
+   ],
+   "envelope_px": [
+    8,
+    834,
+    856,
+    1040
+   ],
+   "margin": [
+    0.2891156462585034,
+    0.0,
+    0.01098901098901099,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "GlyphGlow_WordbywordLtRRtL_SvwordbywordRtL": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 7,
+   "k_width": 0.5913165257890028,
+   "k_height": 0.5540476016796659,
+   "offset": [
+    0.006705235179418684,
+    -0.06705235179418684
+   ],
+   "settled_px": [
+    232,
+    850,
+    920,
+    1020
+   ],
+   "envelope_px": [
+    232,
+    912,
+    920,
+    1020
+   ],
+   "margin": [
+    0.0,
+    0.10032362459546926,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 6,
+   "k_width": 0.5625846258485542,
+   "k_height": 0.5358314106752691,
+   "offset": [
+    0.0,
+    0.04648028074089567
+   ],
+   "settled_px": [
+    246,
+    834,
+    856,
+    1040
+   ],
+   "envelope_px": [
+    246,
+    1048,
+    852,
+    1046
+   ],
+   "margin": [
+    0.0,
+    0.30272108843537415,
+    0.021739130434782608,
+    0.03260869565217391
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "GlyphRealestate_SvRealEstateTextAnim_Charbychar": {
+  "portrait": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  }
+ },
+ "GlyphRealestate_SvRealEstateTextAnim_FLICKER": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 13,
+   "k_width": 0.6295448578658263,
+   "k_height": 0.5474256240836793,
+   "offset": [
+    0.006901139792248087,
+    -0.0552091183379847
+   ],
+   "settled_px": [
+    212,
+    870,
+    920,
+    1016
+   ],
+   "envelope_px": [
+    212,
+    870,
+    920,
+    1016
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13417
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 7,
+   "k_width": 0.5817201573400016,
+   "k_height": 0.5300071562114075,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    236,
+    844,
+    858,
+    1040
+   ],
+   "envelope_px": [
+    236,
+    844,
+    858,
+    1040
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "GlyphRealestate_SvRealEstateTextAnim_charbychar1": {
+  "portrait": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  }
+ },
+ "GlyphSaas_SaaSTextPresets_SaaSTextPreset_02": {
+  "portrait": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  }
+ },
+ "GlyphSaas_SaaSTextPresets_SaaSTextPreset_08": {
+  "portrait": {
+   "frames": 75,
+   "ok": false,
+   "reason": "no visible settled text"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": false,
+   "reason": "no visible settled text"
+  }
+ },
+ "GlyphSaas_SaaSTextPresets_SaaSTextPreset_09": {
+  "portrait": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  }
+ },
+ "GlyphSaas_SaaSTextPresets_SaaSTextPreset_12": {
+  "portrait": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  }
+ },
+ "Glyph_Circle_ArcWordBounce": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 15,
+   "k_width": 0.22197040368797488,
+   "k_height": 0.6575381089361797,
+   "offset": [
+    -0.014843313977651906,
+    -0.07421656988825953
+   ],
+   "settled_px": [
+    422,
+    654,
+    916,
+    1024
+   ],
+   "envelope_px": [
+    418,
+    654,
+    912,
+    1158
+   ],
+   "margin": [
+    0.017241379310344827,
+    0.0,
+    0.037037037037037035,
+    1.037037037037037
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 16,
+   "k_width": 0.2602432282836849,
+   "k_height": 0.3727522856871437,
+   "offset": [
+    -0.023240140370447835,
+    -0.007746713456815945
+   ],
+   "settled_px": [
+    398,
+    670,
+    898,
+    1026
+   ],
+   "envelope_px": [
+    390,
+    672,
+    894,
+    1186
+   ],
+   "margin": [
+    0.029411764705882353,
+    0.007352941176470588,
+    0.03125,
+    0.859375
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Circle_ArcWordBounce_Yellow": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 15,
+   "k_width": 0.22005686572514752,
+   "k_height": 0.6575381089361797,
+   "offset": [
+    -0.007421656988825953,
+    -0.07421656988825953
+   ],
+   "settled_px": [
+    424,
+    654,
+    916,
+    1024
+   ],
+   "envelope_px": [
+    418,
+    654,
+    912,
+    1158
+   ],
+   "margin": [
+    0.02608695652173913,
+    0.0,
+    0.037037037037037035,
+    1.037037037037037
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 16,
+   "k_width": 0.26215678143282967,
+   "k_height": 0.3727522856871437,
+   "offset": [
+    -0.01936678364203986,
+    -0.007746713456815945
+   ],
+   "settled_px": [
+    398,
+    672,
+    898,
+    1026
+   ],
+   "envelope_px": [
+    390,
+    672,
+    894,
+    1186
+   ],
+   "margin": [
+    0.029197080291970802,
+    0.0,
+    0.03125,
+    0.859375
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Circle_OneByOneSlide": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 17,
+   "k_width": 0.22197040368797488,
+   "k_height": 0.6575381089361797,
+   "offset": [
+    -0.014843313977651906,
+    -0.07421656988825953
+   ],
+   "settled_px": [
+    422,
+    654,
+    916,
+    1024
+   ],
+   "envelope_px": [
+    420,
+    654,
+    916,
+    1048
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.018518518518518517
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 19,
+   "k_width": 0.2602432282836849,
+   "k_height": 0.3727522856871437,
+   "offset": [
+    -0.023240140370447835,
+    -0.007746713456815945
+   ],
+   "settled_px": [
+    398,
+    670,
+    898,
+    1026
+   ],
+   "envelope_px": [
+    392,
+    670,
+    898,
+    1046
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Circle_OneByOneSlide_Yellow": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 17,
+   "k_width": 0.22005686572514752,
+   "k_height": 0.6575381089361797,
+   "offset": [
+    -0.007421656988825953,
+    -0.07421656988825953
+   ],
+   "settled_px": [
+    424,
+    654,
+    916,
+    1024
+   ],
+   "envelope_px": [
+    420,
+    654,
+    916,
+    1048
+   ],
+   "margin": [
+    0.008695652173913044,
+    0.0,
+    0.0,
+    0.018518518518518517
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 19,
+   "k_width": 0.26215678143282967,
+   "k_height": 0.3727522856871437,
+   "offset": [
+    -0.01936678364203986,
+    -0.007746713456815945
+   ],
+   "settled_px": [
+    398,
+    672,
+    898,
+    1026
+   ],
+   "envelope_px": [
+    392,
+    672,
+    898,
+    1046
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Line_WordsLeftToRight": {
+  "portrait": {
+   "frames": 75,
+   "ok": false,
+   "settle_frame": 75,
+   "k_width": 0.8457837795696973,
+   "k_height": 0.5601250557604494,
+   "offset": [
+    -0.7273223849049434,
+    -0.044529941932955716
+   ],
+   "settled_px": [
+    0,
+    884,
+    920,
+    1012
+   ],
+   "envelope_px": [
+    0,
+    884,
+    920,
+    1012
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476,
+   "reason": "settled text touches the frame edge"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": false,
+   "settle_frame": 74,
+   "k_width": 0.8190007478339496,
+   "k_height": 0.5358314106752691,
+   "offset": [
+    -0.4338159535816929,
+    0.04648028074089567
+   ],
+   "settled_px": [
+    0,
+    856,
+    856,
+    1040
+   ],
+   "envelope_px": [
+    0,
+    858,
+    856,
+    1042
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905,
+   "reason": "settled text touches the frame edge"
+  }
+ },
+ "Glyph_Line_WordsTopToBottom": {
+  "portrait": {
+   "frames": 75,
+   "ok": false,
+   "settle_frame": 75,
+   "k_width": 0.6582570592126151,
+   "k_height": 0.5601250557604494,
+   "offset": [
+    0.0,
+    -0.044529941932955716
+   ],
+   "settled_px": [
+    196,
+    884,
+    920,
+    1012
+   ],
+   "envelope_px": [
+    196,
+    884,
+    542,
+    1016
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.2608695652173913,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476,
+   "reason": "animation does not settle inside the test clip"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": false,
+   "settle_frame": 75,
+   "k_width": 0.6046827951297385,
+   "k_height": 0.5358314106752691,
+   "offset": [
+    0.0,
+    0.04648028074089567
+   ],
+   "settled_px": [
+    224,
+    856,
+    856,
+    1040
+   ],
+   "envelope_px": [
+    220,
+    858,
+    478,
+    1044
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    1.7934782608695652,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905,
+   "reason": "animation does not settle inside the test clip"
+  }
+ },
+ "Glyph_Whoop_MoveWithPurpose": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 19,
+   "k_width": 0.5912759966087807,
+   "k_height": 0.5528911144567846,
+   "offset": [
+    0.007169939026838515,
+    -0.05018957318786961
+   ],
+   "settled_px": [
+    232,
+    850,
+    920,
+    1014
+   ],
+   "envelope_px": [
+    174,
+    850,
+    920,
+    1014
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12914
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 19,
+   "k_width": 0.5641344713206213,
+   "k_height": 0.5401948936962316,
+   "offset": [
+    0.004276794115131297,
+    0.04276794115131298
+   ],
+   "settled_px": [
+    274,
+    808,
+    866,
+    1034
+   ],
+   "envelope_px": [
+    216,
+    808,
+    864,
+    1036
+   ],
+   "margin": [
+    0.003745318352059925,
+    0.0,
+    0.011904761904761904,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.2165
+  }
+ },
+ "Glyph_Whoop_Scribble": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 21,
+   "k_width": 0.507103489608208,
+   "k_height": 0.35940108971129203,
+   "offset": [
+    -0.0537080003437312,
+    -0.023870222374991645
+   ],
+   "settled_px": [
+    266,
+    796,
+    916,
+    1012
+   ],
+   "envelope_px": [
+    262,
+    798,
+    914,
+    1014
+   ],
+   "margin": [
+    0.007547169811320755,
+    0.0037735849056603774,
+    0.020833333333333332,
+    0.020833333333333332
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.15516
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 21,
+   "k_width": 0.6257342395705697,
+   "k_height": 0.44808404911175514,
+   "offset": [
+    -0.033832704045038096,
+    0.0112775680150127
+   ],
+   "settled_px": [
+    204,
+    858,
+    862,
+    1052
+   ],
+   "envelope_px": [
+    200,
+    858,
+    860,
+    1058
+   ],
+   "margin": [
+    0.0030581039755351682,
+    0.0,
+    0.010526315789473684,
+    0.031578947368421054
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.24631
+  }
+ },
+ "Glyph_Whoop_WordsThatLand": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 19,
+   "k_width": 0.6946166060313441,
+   "k_height": 0.5870141790606705,
+   "offset": [
+    0.004447077114095989,
+    -0.017788308456383958
+   ],
+   "settled_px": [
+    178,
+    904,
+    898,
+    1030
+   ],
+   "envelope_px": [
+    120,
+    904,
+    896,
+    1038
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.015151515151515152,
+    0.06060606060606061
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.20821
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 19,
+   "k_width": 0.5625846258485542,
+   "k_height": 0.5358314106752691,
+   "offset": [
+    0.0,
+    0.04648028074089567
+   ],
+   "settled_px": [
+    246,
+    834,
+    856,
+    1040
+   ],
+   "envelope_px": [
+    188,
+    836,
+    856,
+    1042
+   ],
+   "margin": [
+    0.0,
+    0.003401360544217687,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "GlyphGlow_LeftRightPair_SvLefttoRight": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 5,
+   "k_width": 0.5913165257890028,
+   "k_height": 0.5429666496460726,
+   "offset": [
+    0.006705235179418684,
+    -0.06034711661476815
+   ],
+   "settled_px": [
+    232,
+    850,
+    920,
+    1018
+   ],
+   "envelope_px": [
+    64,
+    850,
+    920,
+    1018
+   ],
+   "margin": [
+    0.16828478964401294,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 6,
+   "k_width": 0.5625846258485542,
+   "k_height": 0.5300071562114075,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    246,
+    834,
+    858,
+    1040
+   ],
+   "envelope_px": [
+    78,
+    834,
+    858,
+    1040
+   ],
+   "margin": [
+    0.11224489795918367,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "GlyphGlow_LeftRightPair_SvRighttoLeft": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 5,
+   "k_width": 0.5913165257890028,
+   "k_height": 0.5540476016796659,
+   "offset": [
+    0.006705235179418684,
+    -0.06705235179418684
+   ],
+   "settled_px": [
+    232,
+    850,
+    920,
+    1020
+   ],
+   "envelope_px": [
+    232,
+    1018,
+    920,
+    1020
+   ],
+   "margin": [
+    0.0,
+    0.16828478964401294,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 6,
+   "k_width": 0.5625846258485542,
+   "k_height": 0.5300071562114075,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    246,
+    834,
+    858,
+    1040
+   ],
+   "envelope_px": [
+    246,
+    1002,
+    858,
+    1040
+   ],
+   "margin": [
+    0.0,
+    0.11224489795918367,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "GlyphGlow_TopBottomPair_SvBottomtoTop": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 8,
+   "k_width": 0.5913165257890028,
+   "k_height": 0.5429666496460726,
+   "offset": [
+    0.006705235179418684,
+    -0.06034711661476815
+   ],
+   "settled_px": [
+    232,
+    850,
+    920,
+    1018
+   ],
+   "envelope_px": [
+    232,
+    850,
+    920,
+    1180
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.42857142857142855
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 8,
+   "k_width": 0.5625846258485542,
+   "k_height": 0.5300071562114075,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    246,
+    834,
+    858,
+    1040
+   ],
+   "envelope_px": [
+    246,
+    834,
+    858,
+    1202
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.23076923076923078
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "GlyphGlow_TopBottomPair_SvToptoBottom": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 8,
+   "k_width": 0.5932301715035303,
+   "k_height": 0.5540476016796659,
+   "offset": [
+    0.013410470358837369,
+    -0.06705235179418684
+   ],
+   "settled_px": [
+    232,
+    852,
+    920,
+    1020
+   ],
+   "envelope_px": [
+    232,
+    852,
+    760,
+    1020
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.4,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 8,
+   "k_width": 0.5644981789976989,
+   "k_height": 0.5358314106752691,
+   "offset": [
+    0.0038733567284079725,
+    0.04648028074089567
+   ],
+   "settled_px": [
+    246,
+    836,
+    856,
+    1040
+   ],
+   "envelope_px": [
+    246,
+    836,
+    696,
+    1040
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.21739130434782608,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Glow_GradientSweep": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 0,
+   "k_width": 0.5874497166882993,
+   "k_height": 0.44059603521850266,
+   "offset": [
+    0.006818305787377951,
+    -0.05454644629902361
+   ],
+   "settled_px": [
+    234,
+    848,
+    924,
+    1012
+   ],
+   "envelope_px": [
+    234,
+    848,
+    924,
+    1012
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.1358
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 0,
+   "k_width": 0.6038140420000268,
+   "k_height": 0.5360308913906564,
+   "offset": [
+    0.0,
+    0.041666666666666664
+   ],
+   "settled_px": [
+    276,
+    804,
+    874,
+    1028
+   ],
+   "envelope_px": [
+    276,
+    804,
+    874,
+    1028
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.2
+  }
+ },
+ "Glyph_Glow_WordRise": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 6,
+   "k_width": 0.5913165257890028,
+   "k_height": 0.5540476016796659,
+   "offset": [
+    0.006705235179418684,
+    -0.06705235179418684
+   ],
+   "settled_px": [
+    232,
+    850,
+    920,
+    1020
+   ],
+   "envelope_px": [
+    232,
+    850,
+    920,
+    1098
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.78
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 5,
+   "k_width": 0.5625846258485542,
+   "k_height": 0.5300071562114075,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    246,
+    834,
+    858,
+    1040
+   ],
+   "envelope_px": [
+    246,
+    834,
+    858,
+    1134
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.42857142857142855
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Circle_GlowRise": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 17,
+   "k_width": 0.21432832002708194,
+   "k_height": 0.5540476016796659,
+   "offset": [
+    -0.013410470358837369,
+    -0.026820940717674737
+   ],
+   "settled_px": [
+    426,
+    650,
+    914,
+    1014
+   ],
+   "envelope_px": [
+    418,
+    650,
+    912,
+    1090
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.02,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 18,
+   "k_width": 0.25258901568710596,
+   "k_height": 0.36110377675942046,
+   "offset": [
+    -0.01549342691363189,
+    0.01549342691363189
+   ],
+   "settled_px": [
+    404,
+    668,
+    894,
+    1018
+   ],
+   "envelope_px": [
+    392,
+    668,
+    894,
+    1104
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Circle_WordByWord": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 13,
+   "k_width": 0.22197040368797488,
+   "k_height": 0.6575381089361797,
+   "offset": [
+    -0.014843313977651906,
+    -0.07421656988825953
+   ],
+   "settled_px": [
+    422,
+    654,
+    916,
+    1024
+   ],
+   "envelope_px": [
+    422,
+    654,
+    916,
+    1026
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.018518518518518517
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 14,
+   "k_width": 0.2602432282836849,
+   "k_height": 0.3727522856871437,
+   "offset": [
+    -0.023240140370447835,
+    -0.007746713456815945
+   ],
+   "settled_px": [
+    398,
+    670,
+    898,
+    1026
+   ],
+   "envelope_px": [
+    396,
+    672,
+    896,
+    1026
+   ],
+   "margin": [
+    0.007352941176470588,
+    0.007352941176470588,
+    0.015625,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Circle_WordByWord_Yellow": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 13,
+   "k_width": 0.22005686572514752,
+   "k_height": 0.6575381089361797,
+   "offset": [
+    -0.007421656988825953,
+    -0.07421656988825953
+   ],
+   "settled_px": [
+    424,
+    654,
+    916,
+    1024
+   ],
+   "envelope_px": [
+    422,
+    654,
+    916,
+    1026
+   ],
+   "margin": [
+    0.008695652173913044,
+    0.0,
+    0.0,
+    0.018518518518518517
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 14,
+   "k_width": 0.26215678143282967,
+   "k_height": 0.3727522856871437,
+   "offset": [
+    -0.01936678364203986,
+    -0.007746713456815945
+   ],
+   "settled_px": [
+    398,
+    672,
+    898,
+    1026
+   ],
+   "envelope_px": [
+    396,
+    672,
+    896,
+    1028
+   ],
+   "margin": [
+    0.0072992700729927005,
+    0.0,
+    0.015625,
+    0.015625
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Line_WordsTopToBottom_Premium": {
+  "portrait": {
+   "frames": 75,
+   "ok": false,
+   "settle_frame": 75,
+   "k_width": 0.6582570592126151,
+   "k_height": 0.5601250557604494,
+   "offset": [
+    0.0,
+    -0.044529941932955716
+   ],
+   "settled_px": [
+    196,
+    884,
+    920,
+    1012
+   ],
+   "envelope_px": [
+    196,
+    884,
+    542,
+    1016
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.2608695652173913,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476,
+   "reason": "animation does not settle inside the test clip"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": false,
+   "settle_frame": 75,
+   "k_width": 0.6046827951297385,
+   "k_height": 0.5300071562114075,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    224,
+    856,
+    858,
+    1040
+   ],
+   "envelope_px": [
+    220,
+    858,
+    478,
+    1044
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    1.8241758241758241,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905,
+   "reason": "animation does not settle inside the test clip"
+  }
+ },
+ "Glyph_Reveal_SlideDown": {
+  "portrait": {
+   "frames": 75,
+   "ok": false,
+   "settle_frame": 75,
+   "k_width": 0.6582570592126151,
+   "k_height": 1.972614326808539,
+   "offset": [
+    0.0,
+    0.8163822687708548
+   ],
+   "settled_px": [
+    196,
+    884,
+    688,
+    1012
+   ],
+   "envelope_px": [
+    196,
+    884,
+    680,
+    1012
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476,
+   "reason": "animation does not settle inside the test clip"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": false,
+   "settle_frame": 75,
+   "k_width": 0.6046827951297385,
+   "k_height": 1.106608348133708,
+   "offset": [
+    0.0,
+    0.42606924012487696
+   ],
+   "settled_px": [
+    224,
+    856,
+    660,
+    1040
+   ],
+   "envelope_px": [
+    224,
+    856,
+    660,
+    1040
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905,
+   "reason": "animation does not settle inside the test clip"
+  }
+ },
+ "Glyph_Reveal_SlideUp": {
+  "portrait": {
+   "frames": 75,
+   "ok": false,
+   "settle_frame": 75,
+   "k_width": 0.6582570592126151,
+   "k_height": 2.009144221749438,
+   "offset": [
+    0.0,
+    -0.9277071236032441
+   ],
+   "settled_px": [
+    196,
+    884,
+    920,
+    1250
+   ],
+   "envelope_px": [
+    196,
+    884,
+    920,
+    1250
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476,
+   "reason": "animation does not settle inside the test clip"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": false,
+   "settle_frame": 75,
+   "k_width": 0.6046827951297385,
+   "k_height": 1.1706751472361856,
+   "offset": [
+    0.0,
+    -0.3834623161123893
+   ],
+   "settled_px": [
+    224,
+    856,
+    858,
+    1260
+   ],
+   "envelope_px": [
+    224,
+    856,
+    858,
+    1260
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905,
+   "reason": "animation does not settle inside the test clip"
+  }
+ },
+ "Glyph_Whoop_WordsThatLand_Premium": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 18,
+   "k_width": 0.6946166060313441,
+   "k_height": 0.5959083332888625,
+   "offset": [
+    0.004447077114095989,
+    -0.013341231342287967
+   ],
+   "settled_px": [
+    178,
+    904,
+    896,
+    1030
+   ],
+   "envelope_px": [
+    120,
+    904,
+    894,
+    1040
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.014925373134328358,
+    0.07462686567164178
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.20821
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 18,
+   "k_width": 0.5625846258485542,
+   "k_height": 0.5300071562114075,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    246,
+    834,
+    858,
+    1040
+   ],
+   "envelope_px": [
+    188,
+    836,
+    854,
+    1042
+   ],
+   "margin": [
+    0.0,
+    0.003401360544217687,
+    0.01098901098901099,
+    0.01098901098901099
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "GlyphRealestate_Pair2_BottomtoTop": {
+  "portrait": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  }
+ },
+ "GlyphRealestate_Pair2_wordbyword1": {
+  "portrait": {
+   "frames": 150,
+   "ok": false,
+   "settle_frame": 150,
+   "k_width": 0.323396579563904,
+   "k_height": 1.4815060585561093,
+   "offset": [
+    0.006543646119617851,
+    0.8048684727129957
+   ],
+   "settled_px": [
+    372,
+    710,
+    700,
+    974
+   ],
+   "envelope_px": [
+    372,
+    710,
+    700,
+    1210
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.072992700729927
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.1415,
+   "reason": "animation does not settle inside the test clip"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  }
+ },
+ "GlyphRealestate_Pair3_BottomtoTop": {
+  "portrait": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  }
+ },
+ "GlyphRealestate_Pair3_toptobottom": {
+  "portrait": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  }
+ },
+ "GlyphRealestate_Pair4_bottomtobottom": {
+  "portrait": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  }
+ },
+ "GlyphRealestate_Pair4_toptotop": {
+  "portrait": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  }
+ },
+ "GlyphRealestate_Pair6_Bounce": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 9,
+   "k_width": 0.6639880415788502,
+   "k_height": 0.5474256240836793,
+   "offset": [
+    0.006901139792248087,
+    -0.0552091183379847
+   ],
+   "settled_px": [
+    194,
+    888,
+    920,
+    1016
+   ],
+   "envelope_px": [
+    194,
+    888,
+    878,
+    1034
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.2708333333333333,
+    0.1875
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13417
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 7,
+   "k_width": 0.6046827951297385,
+   "k_height": 0.5300071562114075,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    224,
+    856,
+    858,
+    1040
+   ],
+   "envelope_px": [
+    224,
+    856,
+    810,
+    1058
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.06593406593406594,
+    0.0989010989010989
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "GlyphRealestate_Pair6_Trackingslide": {
+  "portrait": {
+   "frames": 150,
+   "ok": false,
+   "settle_frame": 150,
+   "k_width": 0.7118551928862266,
+   "k_height": 0.4109286877746872,
+   "offset": [
+    -1.099332548095799,
+    -0.013087292239235703
+   ],
+   "settled_px": [
+    0,
+    744,
+    924,
+    1000
+   ],
+   "envelope_px": [
+    0,
+    1080,
+    922,
+    1020
+   ],
+   "margin": [
+    0.0,
+    0.23387096774193547,
+    0.02631578947368421,
+    0.2631578947368421
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.1415,
+   "reason": "settled text touches the frame edge"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  }
+ },
+ "GlyphRealestate_SvRealEstateTextAnim_wordbyword1": {
+  "portrait": {
+   "frames": 150,
+   "ok": false,
+   "settle_frame": 150,
+   "k_width": 0.323396579563904,
+   "k_height": 1.4815060585561093,
+   "offset": [
+    0.006543646119617851,
+    0.8048684727129957
+   ],
+   "settled_px": [
+    372,
+    710,
+    700,
+    974
+   ],
+   "envelope_px": [
+    372,
+    710,
+    700,
+    1210
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.072992700729927
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.1415,
+   "reason": "animation does not settle inside the test clip"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  }
+ },
+ "GlyphRealestate_SvRealEstateTextAnim_wordbywordLtR": {
+  "portrait": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  }
+ },
+ "GlyphRealestate_SvRealEstateTextAnim_wordbywordRtL": {
+  "portrait": {
+   "frames": 150,
+   "ok": false,
+   "settle_frame": 150,
+   "k_width": 0.568336000772068,
+   "k_height": 0.28116173374057546,
+   "offset": [
+    -1.236749116607774,
+    -0.03926187671770711
+   ],
+   "settled_px": [
+    54,
+    648,
+    940,
+    992
+   ],
+   "envelope_px": [
+    54,
+    956,
+    938,
+    994
+   ],
+   "margin": [
+    0.0,
+    0.10437710437710437,
+    0.038461538461538464,
+    0.038461538461538464
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.1415,
+   "reason": "animation does not settle inside the test clip"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  }
+ },
+ "GlyphRealestate_SvRealEstateTextAnim_wordbywordfade": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 8,
+   "k_width": 0.6161757314767875,
+   "k_height": 0.529881728972623,
+   "offset": [
+    0.013087292239235703,
+    -0.07198010731579636
+   ],
+   "settled_px": [
+    220,
+    864,
+    922,
+    1020
+   ],
+   "envelope_px": [
+    220,
+    864,
+    922,
+    1020
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.1415
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 5,
+   "k_width": 0.5472762006553963,
+   "k_height": 0.5183586472836842,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    254,
+    826,
+    860,
+    1038
+   ],
+   "envelope_px": [
+    254,
+    826,
+    860,
+    1038
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "GlyphSaas_SaaSTextPresets_SaaSTextPreset_05": {
+  "portrait": {
+   "frames": 90,
+   "ok": true,
+   "settle_frame": 34,
+   "k_width": 0.7963812436289499,
+   "k_height": 0.5952380952380952,
+   "offset": [
+    -0.05208333333333333,
+    -0.05208333333333333
+   ],
+   "settled_px": [
+    288,
+    783,
+    929,
+    1001
+   ],
+   "envelope_px": [
+    288,
+    1080,
+    929,
+    1001
+   ],
+   "margin": [
+    0.0,
+    0.4409090909090909,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": true,
+   "measured_text": "Glyph Motions",
+   "size": 0.08
+  },
+  "ok": true,
+  "hindi_ok": false
+ },
+ "Glyph_Bold_FlatGreenWord": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 0,
+   "k_width": 0.6582570592126151,
+   "k_height": 0.5601250557604494,
+   "offset": [
+    0.0,
+    -0.044529941932955716
+   ],
+   "settled_px": [
+    196,
+    884,
+    920,
+    1012
+   ],
+   "envelope_px": [
+    196,
+    884,
+    920,
+    1012
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 0,
+   "k_width": 0.6027692419805938,
+   "k_height": 0.5300071562114075,
+   "offset": [
+    0.0038733567284079725,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    226,
+    856,
+    858,
+    1040
+   ],
+   "envelope_px": [
+    226,
+    856,
+    858,
+    1040
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Bounce_Text": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 21,
+   "k_width": 0.6831296816318225,
+   "k_height": 0.5709442883268655,
+   "offset": [
+    0.006195142017435607,
+    -0.024780568069742426
+   ],
+   "settled_px": [
+    184,
+    898,
+    910,
+    1018
+   ],
+   "envelope_px": [
+    184,
+    898,
+    824,
+    1290
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.7962962962962963,
+    2.5185185185185186
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.14946
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 21,
+   "k_width": 0.6027692419805938,
+   "k_height": 0.5358314106752691,
+   "offset": [
+    0.0038733567284079725,
+    0.07746713456815944
+   ],
+   "settled_px": [
+    226,
+    856,
+    848,
+    1032
+   ],
+   "envelope_px": [
+    226,
+    856,
+    762,
+    1454
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.4673913043478261,
+    1.815217391304348
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Bounce_Text_Soft": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 22,
+   "k_width": 0.6831296816318225,
+   "k_height": 0.5709442883268655,
+   "offset": [
+    0.006195142017435607,
+    -0.024780568069742426
+   ],
+   "settled_px": [
+    184,
+    898,
+    910,
+    1018
+   ],
+   "envelope_px": [
+    184,
+    898,
+    818,
+    1290
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.8518518518518519,
+    0.6481481481481481
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.14946
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 21,
+   "k_width": 0.6027692419805938,
+   "k_height": 0.5358314106752691,
+   "offset": [
+    0.0038733567284079725,
+    0.07746713456815944
+   ],
+   "settled_px": [
+    226,
+    856,
+    848,
+    1032
+   ],
+   "envelope_px": [
+    226,
+    856,
+    758,
+    1452
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.4891304347826087,
+    1.7391304347826086
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Melt_LiquidText": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 67,
+   "k_width": 0.6544299832869604,
+   "k_height": 1.1933099014026964,
+   "offset": [
+    0.0,
+    -0.6679491289943358
+   ],
+   "settled_px": [
+    198,
+    882,
+    952,
+    1148
+   ],
+   "envelope_px": [
+    196,
+    884,
+    920,
+    1148
+   ],
+   "margin": [
+    0.0029239766081871343,
+    0.0029239766081871343,
+    0.15306122448979592,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 64,
+   "k_width": 0.600855688831449,
+   "k_height": 0.7804500981574571,
+   "offset": [
+    0.0,
+    -0.30212182481582184
+   ],
+   "settled_px": [
+    226,
+    854,
+    904,
+    1172
+   ],
+   "envelope_px": [
+    224,
+    856,
+    858,
+    1172
+   ],
+   "margin": [
+    0.0031847133757961785,
+    0.0031847133757961785,
+    0.14925373134328357,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Melt_LiquidText_Premium": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 66,
+   "k_width": 0.6563435212497878,
+   "k_height": 1.2785463229314604,
+   "offset": [
+    0.007421656988825953,
+    -0.6605274720055098
+   ],
+   "settled_px": [
+    198,
+    884,
+    944,
+    1154
+   ],
+   "envelope_px": [
+    196,
+    884,
+    920,
+    1154
+   ],
+   "margin": [
+    0.0029154518950437317,
+    0.0,
+    0.11428571428571428,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 64,
+   "k_width": 0.6046827951297385,
+   "k_height": 0.8212198794044885,
+   "offset": [
+    0.0,
+    -0.31374189500104577
+   ],
+   "settled_px": [
+    224,
+    856,
+    900,
+    1182
+   ],
+   "envelope_px": [
+    224,
+    856,
+    858,
+    1182
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.1276595744680851,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Melt_MorphWord": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 63,
+   "k_width": 0.6563435212497878,
+   "k_height": 0.8523642152876404,
+   "offset": [
+    0.007421656988825953,
+    -0.40076947739660146
+   ],
+   "settled_px": [
+    198,
+    884,
+    944,
+    1084
+   ],
+   "envelope_px": [
+    196,
+    884,
+    920,
+    1084
+   ],
+   "margin": [
+    0.0029154518950437317,
+    0.0,
+    0.17142857142857143,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 60,
+   "k_width": 0.600855688831449,
+   "k_height": 0.675613517807948,
+   "offset": [
+    0.0,
+    -0.12394741530905512
+   ],
+   "settled_px": [
+    226,
+    854,
+    876,
+    1108
+   ],
+   "envelope_px": [
+    224,
+    856,
+    858,
+    1108
+   ],
+   "margin": [
+    0.0031847133757961785,
+    0.0031847133757961785,
+    0.07758620689655173,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Melt_MorphWord_Premium": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 63,
+   "k_width": 0.6582570592126151,
+   "k_height": 0.8888941102285393,
+   "offset": [
+    0.0,
+    -0.4081911343854274
+   ],
+   "settled_px": [
+    196,
+    884,
+    942,
+    1088
+   ],
+   "envelope_px": [
+    196,
+    884,
+    920,
+    1088
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.1506849315068493,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 60,
+   "k_width": 0.6046827951297385,
+   "k_height": 0.6989105356633944,
+   "offset": [
+    0.0,
+    -0.12394741530905512
+   ],
+   "settled_px": [
+    224,
+    856,
+    872,
+    1112
+   ],
+   "envelope_px": [
+    224,
+    856,
+    858,
+    1112
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.058333333333333334,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Melt_MorphWord_Yellow": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 63,
+   "k_width": 0.6563435212497878,
+   "k_height": 0.8523642152876404,
+   "offset": [
+    0.007421656988825953,
+    -0.40076947739660146
+   ],
+   "settled_px": [
+    198,
+    884,
+    944,
+    1084
+   ],
+   "envelope_px": [
+    196,
+    884,
+    920,
+    1084
+   ],
+   "margin": [
+    0.0029154518950437317,
+    0.0,
+    0.17142857142857143,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 60,
+   "k_width": 0.6046827951297385,
+   "k_height": 0.675613517807948,
+   "offset": [
+    0.0,
+    -0.12394741530905512
+   ],
+   "settled_px": [
+    224,
+    856,
+    876,
+    1108
+   ],
+   "envelope_px": [
+    224,
+    856,
+    856,
+    1108
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.07758620689655173,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Melt_MorphWord_Yellow_Premium": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 63,
+   "k_width": 0.6582570592126151,
+   "k_height": 0.9010707418755055,
+   "offset": [
+    0.0,
+    -0.40076947739660146
+   ],
+   "settled_px": [
+    196,
+    884,
+    940,
+    1088
+   ],
+   "envelope_px": [
+    196,
+    884,
+    920,
+    1088
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.13513513513513514,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 60,
+   "k_width": 0.6046827951297385,
+   "k_height": 0.6989105356633944,
+   "offset": [
+    0.0,
+    -0.12394741530905512
+   ],
+   "settled_px": [
+    224,
+    856,
+    872,
+    1112
+   ],
+   "envelope_px": [
+    224,
+    856,
+    856,
+    1112
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.058333333333333334,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Melt_ResolveIn": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 71,
+   "k_width": 0.6544299832869604,
+   "k_height": 1.2054865330496627,
+   "offset": [
+    0.0,
+    -0.7495873558714212
+   ],
+   "settled_px": [
+    198,
+    882,
+    962,
+    1160
+   ],
+   "envelope_px": [
+    196,
+    884,
+    920,
+    1174
+   ],
+   "margin": [
+    0.0029239766081871343,
+    0.0029239766081871343,
+    0.21212121212121213,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 70,
+   "k_width": 0.600855688831449,
+   "k_height": 0.8503411517237965,
+   "offset": [
+    0.0,
+    -0.2943751113590059
+   ],
+   "settled_px": [
+    226,
+    854,
+    890,
+    1182
+   ],
+   "envelope_px": [
+    224,
+    856,
+    858,
+    1184
+   ],
+   "margin": [
+    0.0031847133757961785,
+    0.0031847133757961785,
+    0.1095890410958904,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Scribble_OneWordWhite": {
+  "portrait": {
+   "frames": 75,
+   "ok": false,
+   "reason": "no visible settled text"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": false,
+   "reason": "no visible settled text"
+  }
+ },
+ "Glassy": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 39,
+   "k_width": 0.6735653629152341,
+   "k_height": 0.5723016874074156,
+   "offset": [
+    0.0,
+    -0.037108284944129766
+   ],
+   "settled_px": [
+    188,
+    892,
+    918,
+    1012
+   ],
+   "envelope_px": [
+    132,
+    946,
+    914,
+    1020
+   ],
+   "margin": [
+    0.07102272727272728,
+    0.07386363636363637,
+    0.0425531914893617,
+    0.0851063829787234
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476
+  },
+  "ok": true,
+  "hindi_ok": false
+ },
+ "Lightsaber": {
+  "portrait": {
+   "frames": 75,
+   "ok": false,
+   "reason": "no visible settled text"
+  },
+  "ok": false,
+  "hindi_ok": false
+ },
+ "Liquid Text": {
+  "portrait": {
+   "ok": false,
+   "reason": "render failed: The Fusion composition at 01:00:56:24 could not be processed successfully."
+  },
+  "ok": false,
+  "hindi_ok": false
+ },
+ "Modern Flicker": {
+  "portrait": {
+   "frames": 75,
+   "ok": false,
+   "settle_frame": 75,
+   "k_width": 0.14925596110053482,
+   "k_height": 0.5235951608195505,
+   "offset": [
+    -1.9741607590277035,
+    -0.06679491289943358
+   ],
+   "settled_px": [
+    196,
+    352,
+    926,
+    1012
+   ],
+   "envelope_px": [
+    196,
+    884,
+    920,
+    1012
+   ],
+   "margin": [
+    0.0,
+    3.41025641025641,
+    0.06976744186046512,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476,
+   "reason": "animation does not settle inside the test clip"
+  },
+  "ok": false,
+  "hindi_ok": false
+ },
+ "Neon": {
+  "portrait": {
+   "frames": 75,
+   "ok": false,
+   "settle_frame": 75,
+   "k_width": 0.7864667926411951,
+   "k_height": 0.517523527784001,
+   "offset": [
+    0.006857186743138013,
+    -0.12342936137648423
+   ],
+   "settled_px": [
+    130,
+    952,
+    932,
+    1024
+   ],
+   "envelope_px": [
+    130,
+    952,
+    932,
+    1040
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.17391304347826086
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13503,
+   "reason": "animation does not settle inside the test clip"
+  },
+  "ok": false,
+  "hindi_ok": false
+ },
+ "Plasma": {
+  "portrait": {
+   "frames": 75,
+   "ok": false,
+   "reason": "no visible settled text"
+  },
+  "ok": false,
+  "hindi_ok": false
+ },
+ "RGB Text": {
+  "portrait": {
+   "frames": 75,
+   "ok": false,
+   "reason": "no visible settled text"
+  },
+  "ok": false,
+  "hindi_ok": false
+ },
+ "Text Slice": {
+  "portrait": {
+   "frames": 75,
+   "ok": false,
+   "reason": "no visible settled text"
+  },
+  "ok": false,
+  "hindi_ok": false
+ },
+ "Glyph 01 - Character Rise": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 18,
+   "k_width": 0.5913165257890028,
+   "k_height": 0.5540476016796659,
+   "offset": [
+    0.006705235179418684,
+    -0.06705235179418684
+   ],
+   "settled_px": [
+    232,
+    850,
+    920,
+    1020
+   ],
+   "envelope_px": [
+    232,
+    850,
+    920,
+    1132
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.8
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 9,
+   "k_width": 0.5625846258485542,
+   "k_height": 0.5416556651391307,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    246,
+    834,
+    856,
+    1042
+   ],
+   "envelope_px": [
+    246,
+    834,
+    856,
+    1148
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.43010752688172044
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph 03 - Word Stagger": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 6,
+   "k_width": 0.6946166060313441,
+   "k_height": 0.6136966417452465,
+   "offset": [
+    0.004447077114095989,
+    -0.022235385570479944
+   ],
+   "settled_px": [
+    178,
+    904,
+    896,
+    1034
+   ],
+   "envelope_px": [
+    178,
+    904,
+    896,
+    1134
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.7246376811594203
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.20821
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 5,
+   "k_width": 0.5625846258485542,
+   "k_height": 0.5416556651391307,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    246,
+    834,
+    856,
+    1042
+   ],
+   "envelope_px": [
+    246,
+    834,
+    856,
+    1146
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.40860215053763443
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph 04 - Flicker Accent": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 0,
+   "k_width": 0.5913165257890028,
+   "k_height": 0.5429666496460726,
+   "offset": [
+    0.006705235179418684,
+    -0.06034711661476815
+   ],
+   "settled_px": [
+    232,
+    850,
+    920,
+    1018
+   ],
+   "envelope_px": [
+    232,
+    850,
+    920,
+    1018
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 17,
+   "k_width": 0.5625846258485542,
+   "k_height": 0.5416556651391307,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    246,
+    834,
+    856,
+    1042
+   ],
+   "envelope_px": [
+    246,
+    834,
+    856,
+    1042
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph 05 - Word Sweep Right": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 6,
+   "k_width": 0.5912759966087807,
+   "k_height": 0.5411274737236615,
+   "offset": [
+    0.007169939026838515,
+    -0.05735951221470812
+   ],
+   "settled_px": [
+    232,
+    850,
+    922,
+    1014
+   ],
+   "envelope_px": [
+    0,
+    850,
+    920,
+    1016
+   ],
+   "margin": [
+    0.1650485436893204,
+    0.0,
+    0.021739130434782608,
+    0.021739130434782608
+   ],
+   "entry_offscreen": true,
+   "measured_text": "Glyph Motions",
+   "size": 0.12914
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 5,
+   "k_width": 0.5625846258485542,
+   "k_height": 0.5358314106752691,
+   "offset": [
+    0.0,
+    0.04648028074089567
+   ],
+   "settled_px": [
+    246,
+    834,
+    856,
+    1040
+   ],
+   "envelope_px": [
+    0,
+    834,
+    848,
+    1052
+   ],
+   "margin": [
+    0.3435374149659864,
+    0.0,
+    0.043478260869565216,
+    0.06521739130434782
+   ],
+   "entry_offscreen": true,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph 06 - Word Sweep Left": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 9,
+   "k_width": 0.6946166060313441,
+   "k_height": 0.6136966417452465,
+   "offset": [
+    0.004447077114095989,
+    -0.022235385570479944
+   ],
+   "settled_px": [
+    178,
+    904,
+    896,
+    1034
+   ],
+   "envelope_px": [
+    178,
+    982,
+    874,
+    1054
+   ],
+   "margin": [
+    0.0,
+    0.10743801652892562,
+    0.15942028985507245,
+    0.14492753623188406
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.20821
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 6,
+   "k_width": 0.5625846258485542,
+   "k_height": 0.5416556651391307,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    246,
+    834,
+    856,
+    1042
+   ],
+   "envelope_px": [
+    246,
+    1080,
+    844,
+    1052
+   ],
+   "margin": [
+    0.0,
+    0.3231292517006803,
+    0.06451612903225806,
+    0.053763440860215055
+   ],
+   "entry_offscreen": true,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph 07 - Character Bounce": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 20,
+   "k_width": 0.6946166060313441,
+   "k_height": 0.6048024875170545,
+   "offset": [
+    0.004447077114095989,
+    -0.017788308456383958
+   ],
+   "settled_px": [
+    178,
+    904,
+    896,
+    1032
+   ],
+   "envelope_px": [
+    178,
+    904,
+    760,
+    1060
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.9852941176470589,
+    0.20588235294117646
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.20821
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 13,
+   "k_width": 0.5644981789976989,
+   "k_height": 0.5358314106752691,
+   "offset": [
+    0.0038733567284079725,
+    0.04648028074089567
+   ],
+   "settled_px": [
+    246,
+    836,
+    856,
+    1040
+   ],
+   "envelope_px": [
+    246,
+    836,
+    720,
+    1070
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.5,
+    0.16304347826086957
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph 08 - Tracking Slide": {
+  "portrait": {
+   "frames": 150,
+   "ok": false,
+   "settle_frame": 150,
+   "k_width": 0.6831613236881692,
+   "k_height": 0.32264038048690197,
+   "offset": [
+    -1.1167497821422556,
+    0.0
+   ],
+   "settled_px": [
+    0,
+    714,
+    924,
+    996
+   ],
+   "envelope_px": [
+    0,
+    1080,
+    920,
+    1018
+   ],
+   "margin": [
+    0.0,
+    0.23529411764705882,
+    0.05555555555555555,
+    0.3055555555555556
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.15173,
+   "reason": "settled text touches the frame edge"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  }
+ },
+ "Glyph 09 - Paired Slide Right": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 5,
+   "k_width": 0.5912759966087807,
+   "k_height": 0.5411274737236615,
+   "offset": [
+    0.007169939026838515,
+    -0.05735951221470812
+   ],
+   "settled_px": [
+    232,
+    850,
+    922,
+    1014
+   ],
+   "envelope_px": [
+    64,
+    850,
+    922,
+    1014
+   ],
+   "margin": [
+    0.16828478964401294,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12914
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 6,
+   "k_width": 0.5625846258485542,
+   "k_height": 0.5358314106752691,
+   "offset": [
+    0.0,
+    0.04648028074089567
+   ],
+   "settled_px": [
+    246,
+    834,
+    856,
+    1040
+   ],
+   "envelope_px": [
+    78,
+    834,
+    856,
+    1042
+   ],
+   "margin": [
+    0.11224489795918367,
+    0.0,
+    0.0,
+    0.010869565217391304
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph 10 - Paired Slide Left": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 5,
+   "k_width": 0.6946166060313441,
+   "k_height": 0.6048024875170545,
+   "offset": [
+    0.004447077114095989,
+    -0.017788308456383958
+   ],
+   "settled_px": [
+    178,
+    904,
+    896,
+    1032
+   ],
+   "envelope_px": [
+    178,
+    1072,
+    896,
+    1034
+   ],
+   "margin": [
+    0.0,
+    0.14325068870523416,
+    0.0,
+    0.014705882352941176
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.20821
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 6,
+   "k_width": 0.5644981789976989,
+   "k_height": 0.5358314106752691,
+   "offset": [
+    0.0038733567284079725,
+    0.04648028074089567
+   ],
+   "settled_px": [
+    246,
+    836,
+    856,
+    1040
+   ],
+   "envelope_px": [
+    246,
+    1002,
+    856,
+    1042
+   ],
+   "margin": [
+    0.0,
+    0.10847457627118644,
+    0.0,
+    0.010869565217391304
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph 11 - Angle Reveal": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 9,
+   "k_width": 0.6831385022324966,
+   "k_height": 0.4860731366473105,
+   "offset": [
+    0.004339938720065273,
+    0.0
+   ],
+   "settled_px": [
+    184,
+    898,
+    904,
+    1016
+   ],
+   "envelope_px": [
+    184,
+    898,
+    884,
+    1066
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.17857142857142858,
+    0.30357142857142855
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.21335
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 7,
+   "k_width": 0.5740659447434227,
+   "k_height": 0.5183586472836842,
+   "offset": [
+    0.0,
+    0.042606924012487696
+   ],
+   "settled_px": [
+    240,
+    840,
+    860,
+    1038
+   ],
+   "envelope_px": [
+    240,
+    840,
+    840,
+    1088
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.11235955056179775,
+    0.14606741573033707
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Flow_LineRotateSlide": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 24,
+   "k_width": 0.5874609205286585,
+   "k_height": 0.4406236492722909,
+   "offset": [
+    0.006383494835752677,
+    -0.05745145352177409
+   ],
+   "settled_px": [
+    234,
+    848,
+    922,
+    1016
+   ],
+   "envelope_px": [
+    234,
+    854,
+    704,
+    1262
+   ],
+   "margin": [
+    0.0,
+    0.009771986970684038,
+    0.3191489361702128,
+    0.5106382978723404
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.14505
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 20,
+   "k_width": 0.5717936003788132,
+   "k_height": 0.5221080110947952,
+   "offset": [
+    0.0,
+    0.06018518518518518
+   ],
+   "settled_px": [
+    290,
+    790,
+    872,
+    1022
+   ],
+   "envelope_px": [
+    290,
+    802,
+    722,
+    1194
+   ],
+   "margin": [
+    0.0,
+    0.02,
+    0.13333333333333333,
+    0.3466666666666667
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.2
+  }
+ },
+ "Glyph_Flow_LineSlideUp": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 12,
+   "k_width": 0.5874609205286585,
+   "k_height": 0.4406236492722909,
+   "offset": [
+    0.006383494835752677,
+    -0.05745145352177409
+   ],
+   "settled_px": [
+    234,
+    848,
+    922,
+    1016
+   ],
+   "envelope_px": [
+    234,
+    848,
+    922,
+    1052
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.19148936170212766
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.14505
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 10,
+   "k_width": 0.5717936003788132,
+   "k_height": 0.5221080110947952,
+   "offset": [
+    0.0,
+    0.06018518518518518
+   ],
+   "settled_px": [
+    290,
+    790,
+    872,
+    1022
+   ],
+   "envelope_px": [
+    290,
+    790,
+    872,
+    1060
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.14666666666666667
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.2
+  }
+ },
+ "Glyph_Flow_WordFade": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 9,
+   "k_width": 0.5874609205286585,
+   "k_height": 0.4406236492722909,
+   "offset": [
+    0.006383494835752677,
+    -0.05745145352177409
+   ],
+   "settled_px": [
+    234,
+    848,
+    922,
+    1016
+   ],
+   "envelope_px": [
+    234,
+    848,
+    922,
+    1016
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.14505
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 9,
+   "k_width": 0.5717936003788132,
+   "k_height": 0.5221080110947952,
+   "offset": [
+    0.0,
+    0.06018518518518518
+   ],
+   "settled_px": [
+    290,
+    790,
+    872,
+    1022
+   ],
+   "envelope_px": [
+    290,
+    790,
+    872,
+    1022
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.2
+  }
+ },
+ "Glyph_Flow_WordRotateIn": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 20,
+   "k_width": 0.5874609205286585,
+   "k_height": 0.4406236492722909,
+   "offset": [
+    0.006383494835752677,
+    -0.05745145352177409
+   ],
+   "settled_px": [
+    234,
+    848,
+    922,
+    1016
+   ],
+   "envelope_px": [
+    234,
+    860,
+    792,
+    1112
+   ],
+   "margin": [
+    0.0,
+    0.019543973941368076,
+    1.1914893617021276,
+    0.9574468085106383
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.14505
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 15,
+   "k_width": 0.5717936003788132,
+   "k_height": 0.5221080110947952,
+   "offset": [
+    0.0,
+    0.06018518518518518
+   ],
+   "settled_px": [
+    290,
+    790,
+    872,
+    1022
+   ],
+   "envelope_px": [
+    290,
+    822,
+    802,
+    1046
+   ],
+   "margin": [
+    0.0,
+    0.064,
+    0.4666666666666667,
+    0.12
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.2
+  }
+ },
+ "Glyph_Flow_WordSlideDown": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 17,
+   "k_width": 0.5874609205286585,
+   "k_height": 0.4406236492722909,
+   "offset": [
+    0.006383494835752677,
+    -0.05745145352177409
+   ],
+   "settled_px": [
+    234,
+    848,
+    922,
+    1016
+   ],
+   "envelope_px": [
+    234,
+    848,
+    884,
+    1016
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.3617021276595745,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.14505
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 10,
+   "k_width": 0.5717936003788132,
+   "k_height": 0.5221080110947952,
+   "offset": [
+    0.0,
+    0.06018518518518518
+   ],
+   "settled_px": [
+    290,
+    790,
+    872,
+    1022
+   ],
+   "envelope_px": [
+    290,
+    790,
+    836,
+    1022
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.14666666666666667,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.2
+  }
+ },
+ "Glyph_Flow_WordSlideLeft": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 11,
+   "k_width": 0.5874609205286585,
+   "k_height": 0.4406236492722909,
+   "offset": [
+    0.006383494835752677,
+    -0.05745145352177409
+   ],
+   "settled_px": [
+    234,
+    848,
+    922,
+    1016
+   ],
+   "envelope_px": [
+    234,
+    884,
+    922,
+    1016
+   ],
+   "margin": [
+    0.0,
+    0.05863192182410423,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.14505
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 12,
+   "k_width": 0.5717936003788132,
+   "k_height": 0.5221080110947952,
+   "offset": [
+    0.0,
+    0.06018518518518518
+   ],
+   "settled_px": [
+    290,
+    790,
+    872,
+    1022
+   ],
+   "envelope_px": [
+    290,
+    826,
+    872,
+    1022
+   ],
+   "margin": [
+    0.0,
+    0.072,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.2
+  }
+ },
+ "Glyph_Flow_WordSlideRight": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 11,
+   "k_width": 0.5874609205286585,
+   "k_height": 0.4406236492722909,
+   "offset": [
+    0.006383494835752677,
+    -0.05745145352177409
+   ],
+   "settled_px": [
+    234,
+    848,
+    922,
+    1016
+   ],
+   "envelope_px": [
+    196,
+    848,
+    922,
+    1016
+   ],
+   "margin": [
+    0.035830618892508145,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.14505
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 12,
+   "k_width": 0.5717936003788132,
+   "k_height": 0.5221080110947952,
+   "offset": [
+    0.0,
+    0.06018518518518518
+   ],
+   "settled_px": [
+    290,
+    790,
+    872,
+    1022
+   ],
+   "envelope_px": [
+    254,
+    790,
+    872,
+    1022
+   ],
+   "margin": [
+    0.036,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.2
+  }
+ },
+ "Glyph_Elegant_PairHorizontal": {
+  "portrait": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  }
+ },
+ "Glyph_Elegant_PairVertical": {
+  "portrait": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 150,
+   "ok": false,
+   "reason": "no visible settled text"
+  }
+ },
+ "Glyph_Elegant_WordByWord": {
+  "portrait": {
+   "frames": 90,
+   "ok": true,
+   "settle_frame": 7,
+   "k_width": 0.3242021664577353,
+   "k_height": 0.3073999552872792,
+   "offset": [
+    0.00744047619047619,
+    -0.03720238095238095
+   ],
+   "settled_px": [
+    374,
+    709,
+    938,
+    994
+   ],
+   "envelope_px": [
+    374,
+    709,
+    938,
+    1210
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    3.52
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.14
+  },
+  "ok": true,
+  "hindi_ok": false
+ },
+ "Glyph_Flow_BlurStack": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 33,
+   "k_width": 0.662121417226521,
+   "k_height": 0.5318856976124793,
+   "offset": [
+    0.0,
+    -0.026820940717674737
+   ],
+   "settled_px": [
+    194,
+    886,
+    916,
+    1012
+   ],
+   "envelope_px": [
+    186,
+    894,
+    912,
+    1020
+   ],
+   "margin": [
+    0.0,
+    0.011560693641618497,
+    0.020833333333333332,
+    0.020833333333333332
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 5,
+   "k_width": 0.5702388384451331,
+   "k_height": 0.5241829017475458,
+   "offset": [
+    0.0,
+    0.05422699419771161
+   ],
+   "settled_px": [
+    242,
+    838,
+    856,
+    1036
+   ],
+   "envelope_px": [
+    230,
+    842,
+    844,
+    1036
+   ],
+   "margin": [
+    0.020134228187919462,
+    0.006711409395973154,
+    0.06666666666666667,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Flow_BlurZoom": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 15,
+   "k_width": 0.662121417226521,
+   "k_height": 0.5318856976124793,
+   "offset": [
+    0.0,
+    -0.026820940717674737
+   ],
+   "settled_px": [
+    194,
+    886,
+    916,
+    1012
+   ],
+   "envelope_px": [
+    192,
+    888,
+    914,
+    1012
+   ],
+   "margin": [
+    0.0,
+    0.002890173410404624,
+    0.020833333333333332,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 5,
+   "k_width": 0.5702388384451331,
+   "k_height": 0.5241829017475458,
+   "offset": [
+    0.0,
+    0.05422699419771161
+   ],
+   "settled_px": [
+    242,
+    838,
+    856,
+    1036
+   ],
+   "envelope_px": [
+    242,
+    838,
+    852,
+    1036
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.022222222222222223,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Flow_BlurZoomSpin": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 26,
+   "k_width": 0.662121417226521,
+   "k_height": 0.5318856976124793,
+   "offset": [
+    0.0,
+    -0.026820940717674737
+   ],
+   "settled_px": [
+    194,
+    886,
+    916,
+    1012
+   ],
+   "envelope_px": [
+    194,
+    898,
+    912,
+    1012
+   ],
+   "margin": [
+    0.0,
+    0.017341040462427744,
+    0.041666666666666664,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 6,
+   "k_width": 0.5702388384451331,
+   "k_height": 0.5241829017475458,
+   "offset": [
+    0.0,
+    0.05422699419771161
+   ],
+   "settled_px": [
+    242,
+    838,
+    856,
+    1036
+   ],
+   "envelope_px": [
+    242,
+    838,
+    842,
+    1036
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.07777777777777778,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Flow_Breathe": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 10,
+   "k_width": 0.662121417226521,
+   "k_height": 0.5318856976124793,
+   "offset": [
+    0.0,
+    -0.026820940717674737
+   ],
+   "settled_px": [
+    194,
+    886,
+    916,
+    1012
+   ],
+   "envelope_px": [
+    194,
+    886,
+    914,
+    1018
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.020833333333333332,
+    0.041666666666666664
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 3,
+   "k_width": 0.5702388384451331,
+   "k_height": 0.5241829017475458,
+   "offset": [
+    0.0,
+    0.05422699419771161
+   ],
+   "settled_px": [
+    242,
+    838,
+    856,
+    1036
+   ],
+   "envelope_px": [
+    242,
+    838,
+    848,
+    1036
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.044444444444444446,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Flow_EchoTrail": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 2,
+   "k_width": 0.662121417226521,
+   "k_height": 0.5318856976124793,
+   "offset": [
+    0.0,
+    -0.026820940717674737
+   ],
+   "settled_px": [
+    194,
+    886,
+    916,
+    1012
+   ],
+   "envelope_px": [
+    194,
+    920,
+    916,
+    1012
+   ],
+   "margin": [
+    0.0,
+    0.049132947976878616,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 2,
+   "k_width": 0.5702388384451331,
+   "k_height": 0.5241829017475458,
+   "offset": [
+    0.0,
+    0.05422699419771161
+   ],
+   "settled_px": [
+    242,
+    838,
+    856,
+    1036
+   ],
+   "envelope_px": [
+    242,
+    872,
+    856,
+    1036
+   ],
+   "margin": [
+    0.0,
+    0.05704697986577181,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Flow_FlipIn": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 4,
+   "k_width": 0.662121417226521,
+   "k_height": 0.5318856976124793,
+   "offset": [
+    0.0,
+    -0.026820940717674737
+   ],
+   "settled_px": [
+    194,
+    886,
+    916,
+    1012
+   ],
+   "envelope_px": [
+    194,
+    886,
+    914,
+    1014
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.020833333333333332,
+    0.020833333333333332
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 3,
+   "k_width": 0.5702388384451331,
+   "k_height": 0.5241829017475458,
+   "offset": [
+    0.0,
+    0.05422699419771161
+   ],
+   "settled_px": [
+    242,
+    838,
+    856,
+    1036
+   ],
+   "envelope_px": [
+    242,
+    838,
+    854,
+    1036
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.011111111111111112,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Flow_FocusPull": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 68,
+   "k_width": 0.4745841372028243,
+   "k_height": 0.5208047455788859,
+   "offset": [
+    -0.657113047583031,
+    -0.03352617589709342
+   ],
+   "settled_px": [
+    194,
+    690,
+    918,
+    1012
+   ],
+   "envelope_px": [
+    184,
+    690,
+    912,
+    1020
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0425531914893617,
+    0.0425531914893617
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 13,
+   "k_width": 0.5702388384451331,
+   "k_height": 0.5241829017475458,
+   "offset": [
+    0.0,
+    0.05422699419771161
+   ],
+   "settled_px": [
+    242,
+    838,
+    856,
+    1036
+   ],
+   "envelope_px": [
+    226,
+    842,
+    842,
+    1036
+   ],
+   "margin": [
+    0.020134228187919462,
+    0.006711409395973154,
+    0.07777777777777778,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Flow_LineByLine": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 9,
+   "k_width": 0.662121417226521,
+   "k_height": 0.5318856976124793,
+   "offset": [
+    0.0,
+    -0.026820940717674737
+   ],
+   "settled_px": [
+    194,
+    886,
+    916,
+    1012
+   ],
+   "envelope_px": [
+    190,
+    890,
+    916,
+    1034
+   ],
+   "margin": [
+    0.005780346820809248,
+    0.005780346820809248,
+    0.0,
+    0.22916666666666666
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 6,
+   "k_width": 0.5702388384451331,
+   "k_height": 0.5241829017475458,
+   "offset": [
+    0.0,
+    0.05422699419771161
+   ],
+   "settled_px": [
+    242,
+    838,
+    856,
+    1036
+   ],
+   "envelope_px": [
+    238,
+    842,
+    856,
+    1050
+   ],
+   "margin": [
+    0.006711409395973154,
+    0.006711409395973154,
+    0.0,
+    0.07777777777777778
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Flow_LivePulse": {
+  "portrait": {
+   "frames": 75,
+   "ok": false,
+   "settle_frame": 75,
+   "k_width": 0.673603291513686,
+   "k_height": 0.6094523618476325,
+   "offset": [
+    0.0,
+    -0.07375758697360553
+   ],
+   "settled_px": [
+    188,
+    892,
+    916,
+    1026
+   ],
+   "envelope_px": [
+    188,
+    892,
+    914,
+    1038
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.01818181818181818,
+    0.03636363636363636
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809,
+   "reason": "animation does not settle inside the test clip"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": false,
+   "settle_frame": 75,
+   "k_width": 0.6180776671737517,
+   "k_height": 0.6115467187054702,
+   "offset": [
+    0.0038733567284079725,
+    0.01936678364203986
+   ],
+   "settled_px": [
+    218,
+    864,
+    850,
+    1060
+   ],
+   "envelope_px": [
+    218,
+    864,
+    850,
+    1060
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905,
+   "reason": "animation does not settle inside the test clip"
+  }
+ },
+ "Glyph_Flow_LiveRotate": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 23,
+   "k_width": 0.677430582942741,
+   "k_height": 0.5651285537132592,
+   "offset": [
+    0.013410470358837369,
+    -0.020115705538256052
+   ],
+   "settled_px": [
+    188,
+    896,
+    912,
+    1014
+   ],
+   "envelope_px": [
+    188,
+    896,
+    912,
+    1034
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0196078431372549
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 67,
+   "k_width": 0.5702388384451331,
+   "k_height": 0.5940739553138853,
+   "offset": [
+    -0.007746713456815945,
+    0.06197370765452756
+   ],
+   "settled_px": [
+    240,
+    836,
+    842,
+    1046
+   ],
+   "envelope_px": [
+    240,
+    848,
+    840,
+    1052
+   ],
+   "margin": [
+    0.0,
+    0.020134228187919462,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Flow_LiveShake": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 23,
+   "k_width": 0.662121417226521,
+   "k_height": 0.5762095057468525,
+   "offset": [
+    0.0,
+    -0.040231411076512104
+   ],
+   "settled_px": [
+    194,
+    886,
+    914,
+    1018
+   ],
+   "envelope_px": [
+    192,
+    890,
+    914,
+    1034
+   ],
+   "margin": [
+    0.0,
+    0.005780346820809248,
+    0.0,
+    0.019230769230769232
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 7,
+   "k_width": 0.5702388384451331,
+   "k_height": 0.5241829017475458,
+   "offset": [
+    0.0,
+    0.06197370765452756
+   ],
+   "settled_px": [
+    242,
+    838,
+    854,
+    1034
+   ],
+   "envelope_px": [
+    238,
+    844,
+    850,
+    1050
+   ],
+   "margin": [
+    0.006711409395973154,
+    0.010067114093959731,
+    0.022222222222222223,
+    0.08888888888888889
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Flow_LiveSway": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 63,
+   "k_width": 0.6602077715119935,
+   "k_height": 0.6094523618476325,
+   "offset": [
+    0.006705235179418684,
+    0.03352617589709342
+   ],
+   "settled_px": [
+    196,
+    886,
+    900,
+    1010
+   ],
+   "envelope_px": [
+    190,
+    890,
+    900,
+    1040
+   ],
+   "margin": [
+    0.005797101449275362,
+    0.005797101449275362,
+    0.0,
+    0.16363636363636364
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 58,
+   "k_width": 0.5721523915942779,
+   "k_height": 0.553304174066854,
+   "offset": [
+    0.0038733567284079725,
+    0.011620070185223918
+   ],
+   "settled_px": [
+    242,
+    840,
+    862,
+    1052
+   ],
+   "envelope_px": [
+    236,
+    840,
+    840,
+    1052
+   ],
+   "margin": [
+    0.0033444816053511705,
+    0.0,
+    0.11578947368421053,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Flow_SlideAqua": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 25,
+   "k_width": 0.6582570592126151,
+   "k_height": 0.5601250557604494,
+   "offset": [
+    0.0,
+    -0.014843313977651906
+   ],
+   "settled_px": [
+    196,
+    884,
+    916,
+    1008
+   ],
+   "envelope_px": [
+    196,
+    992,
+    900,
+    1008
+   ],
+   "margin": [
+    0.0,
+    0.1569767441860465,
+    0.13043478260869565,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 5,
+   "k_width": 0.5817201573400016,
+   "k_height": 0.5183586472836842,
+   "offset": [
+    0.0,
+    0.058100350926119586
+   ],
+   "settled_px": [
+    236,
+    844,
+    856,
+    1034
+   ],
+   "envelope_px": [
+    236,
+    958,
+    832,
+    1034
+   ],
+   "margin": [
+    0.0,
+    0.1875,
+    0.06741573033707865,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Flow_SlideDiagonal": {
+  "portrait": {
+   "frames": 75,
+   "ok": false,
+   "settle_frame": 61,
+   "k_width": 0.6582570592126151,
+   "k_height": 0.5601250557604494,
+   "offset": [
+    0.0,
+    -0.014843313977651906
+   ],
+   "settled_px": [
+    196,
+    884,
+    916,
+    1008
+   ],
+   "envelope_px": [
+    196,
+    1080,
+    864,
+    1008
+   ],
+   "margin": [
+    0.0,
+    0.28488372093023256,
+    0.45652173913043476,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476,
+   "reason": "settled text touches the frame edge"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": false,
+   "settle_frame": 13,
+   "k_width": 0.5817201573400016,
+   "k_height": 0.5183586472836842,
+   "offset": [
+    0.0,
+    0.058100350926119586
+   ],
+   "settled_px": [
+    236,
+    844,
+    856,
+    1034
+   ],
+   "envelope_px": [
+    236,
+    1080,
+    796,
+    1034
+   ],
+   "margin": [
+    0.0,
+    0.3881578947368421,
+    0.1348314606741573,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905,
+   "reason": "settled text touches the frame edge"
+  }
+ },
+ "Glyph_Flow_SlideEmerald": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 25,
+   "k_width": 0.6582570592126151,
+   "k_height": 0.5601250557604494,
+   "offset": [
+    0.0,
+    -0.014843313977651906
+   ],
+   "settled_px": [
+    196,
+    884,
+    916,
+    1008
+   ],
+   "envelope_px": [
+    196,
+    992,
+    900,
+    1008
+   ],
+   "margin": [
+    0.0,
+    0.1569767441860465,
+    0.13043478260869565,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 5,
+   "k_width": 0.5817201573400016,
+   "k_height": 0.5183586472836842,
+   "offset": [
+    0.0,
+    0.058100350926119586
+   ],
+   "settled_px": [
+    236,
+    844,
+    856,
+    1034
+   ],
+   "envelope_px": [
+    236,
+    958,
+    832,
+    1034
+   ],
+   "margin": [
+    0.0,
+    0.1875,
+    0.06741573033707865,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Flow_SlideGold": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 25,
+   "k_width": 0.6582570592126151,
+   "k_height": 0.5601250557604494,
+   "offset": [
+    0.0,
+    -0.014843313977651906
+   ],
+   "settled_px": [
+    196,
+    884,
+    916,
+    1008
+   ],
+   "envelope_px": [
+    196,
+    992,
+    900,
+    1008
+   ],
+   "margin": [
+    0.0,
+    0.1569767441860465,
+    0.13043478260869565,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 5,
+   "k_width": 0.5817201573400016,
+   "k_height": 0.5183586472836842,
+   "offset": [
+    0.0,
+    0.058100350926119586
+   ],
+   "settled_px": [
+    236,
+    844,
+    856,
+    1034
+   ],
+   "envelope_px": [
+    236,
+    958,
+    832,
+    1034
+   ],
+   "margin": [
+    0.0,
+    0.1875,
+    0.06741573033707865,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Flow_SnapBack": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 15,
+   "k_width": 0.662121417226521,
+   "k_height": 0.5318856976124793,
+   "offset": [
+    0.0,
+    -0.026820940717674737
+   ],
+   "settled_px": [
+    194,
+    886,
+    916,
+    1012
+   ],
+   "envelope_px": [
+    194,
+    888,
+    914,
+    1036
+   ],
+   "margin": [
+    0.0,
+    0.002890173410404624,
+    0.020833333333333332,
+    0.10416666666666667
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 5,
+   "k_width": 0.5702388384451331,
+   "k_height": 0.5241829017475458,
+   "offset": [
+    0.0,
+    0.05422699419771161
+   ],
+   "settled_px": [
+    242,
+    838,
+    856,
+    1036
+   ],
+   "envelope_px": [
+    240,
+    840,
+    854,
+    1048
+   ],
+   "margin": [
+    0.003355704697986577,
+    0.003355704697986577,
+    0.011111111111111112,
+    0.044444444444444446
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Flow_SoftSettle": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 26,
+   "k_width": 0.662121417226521,
+   "k_height": 0.5318856976124793,
+   "offset": [
+    0.0,
+    -0.026820940717674737
+   ],
+   "settled_px": [
+    194,
+    886,
+    916,
+    1012
+   ],
+   "envelope_px": [
+    194,
+    984,
+    916,
+    1012
+   ],
+   "margin": [
+    0.0,
+    0.1416184971098266,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 8,
+   "k_width": 0.5702388384451331,
+   "k_height": 0.5241829017475458,
+   "offset": [
+    0.0,
+    0.05422699419771161
+   ],
+   "settled_px": [
+    242,
+    838,
+    856,
+    1036
+   ],
+   "envelope_px": [
+    242,
+    946,
+    856,
+    1036
+   ],
+   "margin": [
+    0.0,
+    0.14429530201342283,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Flow_SpringPop": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 25,
+   "k_width": 0.6582570592126151,
+   "k_height": 0.5601250557604494,
+   "offset": [
+    0.0,
+    -0.014843313977651906
+   ],
+   "settled_px": [
+    196,
+    884,
+    916,
+    1008
+   ],
+   "envelope_px": [
+    190,
+    936,
+    910,
+    1028
+   ],
+   "margin": [
+    0.00872093023255814,
+    0.0755813953488372,
+    0.06521739130434782,
+    0.13043478260869565
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 5,
+   "k_width": 0.5817201573400016,
+   "k_height": 0.5183586472836842,
+   "offset": [
+    0.0,
+    0.058100350926119586
+   ],
+   "settled_px": [
+    236,
+    844,
+    856,
+    1034
+   ],
+   "envelope_px": [
+    228,
+    864,
+    848,
+    1044
+   ],
+   "margin": [
+    0.013157894736842105,
+    0.03289473684210526,
+    0.0449438202247191,
+    0.0449438202247191
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Flow_StretchSnap": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 7,
+   "k_width": 0.662121417226521,
+   "k_height": 0.5318856976124793,
+   "offset": [
+    0.0,
+    -0.026820940717674737
+   ],
+   "settled_px": [
+    194,
+    886,
+    916,
+    1012
+   ],
+   "envelope_px": [
+    192,
+    888,
+    914,
+    1054
+   ],
+   "margin": [
+    0.0,
+    0.002890173410404624,
+    0.020833333333333332,
+    0.22916666666666666
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13809
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 3,
+   "k_width": 0.5702388384451331,
+   "k_height": 0.5241829017475458,
+   "offset": [
+    0.0,
+    0.05422699419771161
+   ],
+   "settled_px": [
+    242,
+    838,
+    856,
+    1036
+   ],
+   "envelope_px": [
+    242,
+    838,
+    836,
+    1098
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.1111111111111111,
+    0.34444444444444444
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_Flow_ZoomPop": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 12,
+   "k_width": 0.6582570592126151,
+   "k_height": 0.5601250557604494,
+   "offset": [
+    0.0,
+    -0.014843313977651906
+   ],
+   "settled_px": [
+    196,
+    884,
+    916,
+    1008
+   ],
+   "envelope_px": [
+    196,
+    884,
+    914,
+    1008
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.021739130434782608,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.12476
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 5,
+   "k_width": 0.5817201573400016,
+   "k_height": 0.5183586472836842,
+   "offset": [
+    0.0,
+    0.058100350926119586
+   ],
+   "settled_px": [
+    236,
+    844,
+    856,
+    1034
+   ],
+   "envelope_px": [
+    236,
+    844,
+    856,
+    1034
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_ShineGreen_CircleSlide": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 17,
+   "k_width": 0.22388069413465553,
+   "k_height": 0.6500679285993691,
+   "offset": [
+    -0.02070341937674426,
+    -0.07591253771472896
+   ],
+   "settled_px": [
+    420,
+    654,
+    914,
+    1028
+   ],
+   "envelope_px": [
+    418,
+    654,
+    912,
+    1052
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.017543859649122806,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13417
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 19,
+   "k_width": 0.26215678143282967,
+   "k_height": 0.37857654015100534,
+   "offset": [
+    -0.01936678364203986,
+    -0.0038733567284079725
+   ],
+   "settled_px": [
+    398,
+    672,
+    896,
+    1026
+   ],
+   "envelope_px": [
+    394,
+    672,
+    896,
+    1046
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_ShineGreen_FedUp": {
+  "portrait": {
+   "frames": 75,
+   "ok": false,
+   "settle_frame": 75,
+   "k_width": 0.6639880415788502,
+   "k_height": 0.6614726291011125,
+   "offset": [
+    0.006901139792248087,
+    0.0
+   ],
+   "settled_px": [
+    194,
+    888,
+    902,
+    1018
+   ],
+   "envelope_px": [
+    194,
+    888,
+    894,
+    1018
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13417,
+   "reason": "animation does not settle inside the test clip"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": false,
+   "settle_frame": 75,
+   "k_width": 0.6027692419805938,
+   "k_height": 0.553304174066854,
+   "offset": [
+    0.0038733567284079725,
+    0.050353637469303644
+   ],
+   "settled_px": [
+    226,
+    856,
+    852,
+    1042
+   ],
+   "envelope_px": [
+    226,
+    856,
+    836,
+    1042
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905,
+   "reason": "animation does not settle inside the test clip"
+  }
+ },
+ "Glyph_ShineGreen_LineDrop": {
+  "portrait": {
+   "frames": 75,
+   "ok": false,
+   "settle_frame": 75,
+   "k_width": 0.6639880415788502,
+   "k_height": 0.5588303245854226,
+   "offset": [
+    0.006901139792248087,
+    -0.062110258130232784
+   ],
+   "settled_px": [
+    194,
+    888,
+    920,
+    1018
+   ],
+   "envelope_px": [
+    194,
+    888,
+    888,
+    1020
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.22448979591836735,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13417,
+   "reason": "animation does not settle inside the test clip"
+  },
+  "ok": false,
+  "hindi_ok": false,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": false,
+   "settle_frame": 75,
+   "k_width": 0.6027692419805938,
+   "k_height": 0.5300071562114075,
+   "offset": [
+    0.0038733567284079725,
+    0.034860210555671754
+   ],
+   "settled_px": [
+    226,
+    856,
+    860,
+    1042
+   ],
+   "envelope_px": [
+    226,
+    856,
+    822,
+    1044
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.2087912087912088,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905,
+   "reason": "animation does not settle inside the test clip"
+  }
+ },
+ "Glyph_ShineGreen_WordByWord": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 6,
+   "k_width": 0.5931881639465232,
+   "k_height": 0.5588303245854226,
+   "offset": [
+    0.0,
+    -0.062110258130232784
+   ],
+   "settled_px": [
+    230,
+    850,
+    920,
+    1018
+   ],
+   "envelope_px": [
+    230,
+    850,
+    920,
+    1026
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.08163265306122448
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13417
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 4,
+   "k_width": 0.5625846258485542,
+   "k_height": 0.5358314106752691,
+   "offset": [
+    0.007746713456815945,
+    0.03873356728407972
+   ],
+   "settled_px": [
+    248,
+    836,
+    858,
+    1042
+   ],
+   "envelope_px": [
+    246,
+    836,
+    858,
+    1058
+   ],
+   "margin": [
+    0.003401360544217687,
+    0.0,
+    0.0,
+    0.08695652173913043
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.23905
+  }
+ },
+ "Glyph_ShineGreen_WordsThatLand": {
+  "portrait": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 19,
+   "k_width": 0.5931881639465232,
+   "k_height": 0.5588303245854226,
+   "offset": [
+    0.0,
+    -0.062110258130232784
+   ],
+   "settled_px": [
+    230,
+    850,
+    920,
+    1018
+   ],
+   "envelope_px": [
+    174,
+    850,
+    920,
+    1018
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.13417
+  },
+  "ok": true,
+  "hindi_ok": true,
+  "portrait_hindi": {
+   "frames": 75,
+   "ok": true,
+   "settle_frame": 19,
+   "k_width": 0.5604781059713168,
+   "k_height": 0.5276038848957931,
+   "offset": [
+    0.003898635477582846,
+    0.03898635477582846
+   ],
+   "settled_px": [
+    250,
+    832,
+    860,
+    1040
+   ],
+   "envelope_px": [
+    206,
+    834,
+    860,
+    1042
+   ],
+   "margin": [
+    0.003436426116838488,
+    0.003436426116838488,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "\u0939\u093f\u0902\u0926\u0940 \u0936\u092c\u094d\u0926",
+   "size": 0.2375
+  }
+ },
+ "Owner_SoftSettle_SangGuru": {
+  "portrait": {
+   "frames": 90,
+   "ok": true,
+   "settle_frame": 26,
+   "k_width": 0.4786821316530545,
+   "k_height": 0.3811083694943135,
+   "offset": [
+    -0.09672619047619047,
+    -0.03720238095238095
+   ],
+   "settled_px": [
+    268,
+    783,
+    918,
+    1015
+   ],
+   "envelope_px": [
+    268,
+    864,
+    918,
+    1015
+   ],
+   "margin": [
+    0.0,
+    0.1572052401746725,
+    0.0,
+    0.0
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.14
+  },
+  "ok": true,
+  "hindi_ok": false
+ },
+ "Owner_WordRise_Segoe": {
+  "portrait": {
+   "frames": 90,
+   "ok": true,
+   "settle_frame": 6,
+   "k_width": 0.530755378637096,
+   "k_height": 0.4475211523669673,
+   "offset": [
+    0.00744047619047619,
+    -0.0744047619047619
+   ],
+   "settled_px": [
+    266,
+    817,
+    927,
+    1017
+   ],
+   "envelope_px": [
+    266,
+    817,
+    927,
+    1096
+   ],
+   "margin": [
+    0.0,
+    0.0,
+    0.0,
+    0.875
+   ],
+   "entry_offscreen": false,
+   "measured_text": "Glyph Motions",
+   "size": 0.14
+  },
+  "ok": true,
+  "hindi_ok": false
+ }
+}

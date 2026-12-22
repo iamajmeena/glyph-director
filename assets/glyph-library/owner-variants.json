@@ -1,0 +1,14 @@
+{
+  "Owner_SoftSettle_SangGuru": {
+    "base": "Glyph_Flow_SoftSettle",
+    "copy": "presets/Owner_SoftSettle_SangGuru.setting",
+    "font": "Sang Guru",
+    "font_style": "Regular"
+  },
+  "Owner_WordRise_Segoe": {
+    "base": "Glyph_Glow_WordRise",
+    "copy": "presets/Owner_WordRise_Segoe.setting",
+    "font": "Segoe UI",
+    "font_style": "Bold"
+  }
+}

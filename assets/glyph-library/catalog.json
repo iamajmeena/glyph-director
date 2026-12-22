@@ -1,0 +1,7779 @@
+{
+ "source": {
+  "drfx": "Davinci Plugin\\release\\Glyph_Motions_Update\\GlyphMotions.drfx",
+  "sha256": "102c68ce6a80337267c5c8b86c7218aeccb3e7f1b1f5d9558376562572d97594"
+ },
+ "presets": [
+  {
+   "id": "GlyphGlow_6BounceTextAnimation_SvCharBounce",
+   "folder": "00. Best",
+   "root": "SvCharBounce",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Char Bounce"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.2087,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 10.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "f1ec10016a677254bb65081c2b73d21f142be032ce5d887274c20688f84dbdf9",
+   "folders": [
+    "00. Best",
+    "01. Glow Text"
+   ],
+   "copy": "presets/GlyphGlow_6BounceTextAnimation_SvCharBounce.setting",
+   "source_sha256": "2680e5657970d864149e236c6e3e99f437c1ebf58e2d48834de2f92121e1da89"
+  },
+  {
+   "id": "GlyphGlow_CharbyChar_Svcharbychardown",
+   "folder": "00. Best",
+   "root": "Svcharbychardown",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Char By Char Down"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "Size",
+     "value": 0.163,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 6.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "5e9c3889fbf62f2c0296de539142dfbbb9c5136a1b10d56a2a3b4b751b1ef7c0",
+   "folders": [
+    "00. Best",
+    "01. Glow Text"
+   ],
+   "copy": "presets/GlyphGlow_CharbyChar_Svcharbychardown.setting",
+   "source_sha256": "9a93b2cbcec0a187a815349954f9316969cb14f6d4d74ff0fd200abf9bf37efd"
+  },
+  {
+   "id": "GlyphGlow_CharbyChar_Svcharbycharup",
+   "folder": "00. Best",
+   "root": "Svcharbycharup",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Char By Char Up"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.2087,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 6.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "213b12b99af3ccdd26f4ab6a128ce932fdd180b1260f214129ac46156944ed52",
+   "folders": [
+    "00. Best",
+    "01. Glow Text"
+   ],
+   "copy": "presets/GlyphGlow_CharbyChar_Svcharbycharup.setting",
+   "source_sha256": "fe9620318250163c409282b9c1882360c76086def7732dcc165c2a283ee4ee8f"
+  },
+  {
+   "id": "GlyphGlow_DevinJatho_SvDevinJatho2",
+   "folder": "00. Best",
+   "root": "SvDevinJatho2",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1_1",
+     "input": "Text",
+     "default": "Character Cascade 2"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1_1",
+     "input": "UserSize",
+     "value": 0.1181,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Regular"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 8.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "fdbc957bce3d9151efaa52f9a06fc50d4934e596eed9df3b060a987bbcf259c8",
+   "folders": [
+    "00. Best",
+    "01. Glow Text"
+   ],
+   "copy": "presets/GlyphGlow_DevinJatho_SvDevinJatho2.setting",
+   "source_sha256": "4b9e19fd7a8179046aa0a5ee558801d6d6e7520da17cab4b014c5cb62fb6187c"
+  },
+  {
+   "id": "GlyphGlow_DevinJatho_Svdevinjatho",
+   "folder": "00. Best",
+   "root": "Svdevinjatho",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1_1",
+     "input": "Text",
+     "default": "Character Cascade"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1_1",
+     "input": "UserSize",
+     "value": 0.1181,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Regular"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 8.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "cf976021773a80d6d6ea0968bae2d7d90ba41e902f0465fec22f851e4d370b88",
+   "folders": [
+    "00. Best",
+    "01. Glow Text"
+   ],
+   "copy": "presets/GlyphGlow_DevinJatho_Svdevinjatho.setting",
+   "source_sha256": "73711a1286c1f76147c87305128980470614c76331b7ee9be221d0f79dd10896"
+  },
+  {
+   "id": "GlyphGlow_SvGlowingTextAnimation_Righttoleftbouncetextani",
+   "folder": "00. Best",
+   "root": "Righttoleftbouncetextanimation",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Right To Left Bounce"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Template",
+     "input": "UserSize",
+     "value": 0.1285,
+     "center": null,
+     "font": "Inter",
+     "style": "SemiBold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 15.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "e4958ccbee4fc905c7240d37e4004498f4c7b3bc5c47b30eb6cc34d4ba6448a4",
+   "folders": [
+    "00. Best",
+    "01. Glow Text"
+   ],
+   "copy": "presets/GlyphGlow_SvGlowingTextAnimation_Righttoleftbouncetextani.setting"
+  },
+  {
+   "id": "GlyphGlow_SvGlowingTextAnimation_Svwordbywordfade",
+   "folder": "00. Best",
+   "root": "Svwordbywordfade",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1_1_1",
+     "input": "Text",
+     "default": "Word By Word Fade"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1_1_1",
+     "input": "UserSize",
+     "value": 0.1299,
+     "center": null,
+     "font": "Inter",
+     "style": "Medium Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 6.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "1afad90c49fb1b059538471c25028288d9163a9d2fc15b4d4c2e5d1bcdfa6eb6",
+   "folders": [
+    "00. Best",
+    "01. Glow Text"
+   ],
+   "copy": "presets/GlyphGlow_SvGlowingTextAnimation_Svwordbywordfade.setting",
+   "source_sha256": "c9e4dd7cb555c5618a2a3c1b88df858470b3be1005064e0144e6ff7335710e91"
+  },
+  {
+   "id": "GlyphGlow_WordbyWord&Flicker_SvFlicker",
+   "folder": "00. Best",
+   "root": "SvFlicker",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Flicker"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "Size",
+     "value": 0.3189,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 18.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "e85501b1088ed12b0b5fdb14a275878bc1986f97dc5afea94e3fd8b57877a46c",
+   "folders": [
+    "00. Best",
+    "01. Glow Text"
+   ],
+   "copy": "presets/GlyphGlow_WordbyWord&Flicker_SvFlicker.setting",
+   "source_sha256": "ccfc85be9b664e74df52fc9086fb62401354cf237553f2c24ef9e3b1a0d05dd5"
+  },
+  {
+   "id": "GlyphGlow_WordbyWord&Flicker_Svwordbyword",
+   "folder": "00. Best",
+   "root": "Svwordbyword",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Word By Word"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.1496,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 6.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "5ec3b0e532d247459f3dd23ac7fb49ea78ea446e890052760706b21fd130814c",
+   "folders": [
+    "00. Best",
+    "01. Glow Text"
+   ],
+   "copy": "presets/GlyphGlow_WordbyWord&Flicker_Svwordbyword.setting",
+   "source_sha256": "6846fe936ad35d033bf58a9eb9218069950661313f6eb98ef572b121c0df63ab"
+  },
+  {
+   "id": "GlyphGlow_WordbywordLtRRtL_SvwordbywordLtR",
+   "folder": "00. Best",
+   "root": "SvwordbywordLtR",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Word By Word Left To Right"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.106,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 6.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "dcdcaee4fab213357f0f58fe93959f65b6b9614342622e8a68bdf80a9037aef9",
+   "folders": [
+    "00. Best",
+    "01. Glow Text"
+   ],
+   "copy": "presets/GlyphGlow_WordbywordLtRRtL_SvwordbywordLtR.setting",
+   "source_sha256": "db0675fbc15531eb0221f40c97e414f6814fb88597504c5b24bd971127289bf0"
+  },
+  {
+   "id": "GlyphGlow_WordbywordLtRRtL_SvwordbywordRtL",
+   "folder": "00. Best",
+   "root": "SvwordbywordRtL",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Word By Word Right To Left"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.106,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 6.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "b112b871600d7e42807a34c27b62f3ce904f4c0616eec2f61f4b7e1a96b55686",
+   "folders": [
+    "00. Best",
+    "01. Glow Text"
+   ],
+   "copy": "presets/GlyphGlow_WordbywordLtRRtL_SvwordbywordRtL.setting",
+   "source_sha256": "b7b0c4e18b44ad25c7bdf6f752646f3b4545b9ac8900a60a10c0b6bf417cac0c"
+  },
+  {
+   "id": "GlyphRealestate_SvRealEstateTextAnim_Charbychar",
+   "folder": "00. Best",
+   "root": "Charbychar11",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Character Reveal"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.1496,
+     "center": null,
+     "font": "Inter",
+     "style": "Medium Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 114.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "2aa8caa4595d467c088bbea229c77b7e9315766f1ac126630af013abd03485a6",
+   "folders": [
+    "00. Best",
+    "03. Elegant Text"
+   ],
+   "copy": "presets/GlyphRealestate_SvRealEstateTextAnim_Charbychar.setting"
+  },
+  {
+   "id": "GlyphRealestate_SvRealEstateTextAnim_FLICKER",
+   "folder": "00. Best",
+   "root": "Flicker",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Flicker"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.2559,
+     "center": null,
+     "font": "Inter",
+     "style": "Black"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 8.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "b40cd70e107b942233f8f20e1fd5daf8ecb7970d335a2e15f49cb4faa4a6b71d",
+   "folders": [
+    "00. Best",
+    "03. Elegant Text"
+   ],
+   "copy": "presets/GlyphRealestate_SvRealEstateTextAnim_FLICKER.setting"
+  },
+  {
+   "id": "GlyphRealestate_SvRealEstateTextAnim_charbychar1",
+   "folder": "00. Best",
+   "root": "charbychar11",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Character Reveal 2"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "Size",
+     "value": 0.1496,
+     "center": null,
+     "font": "Inter",
+     "style": "Medium Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 114.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "e9fec8cb052bd926f943b73c6062c76f68ade738ab64d70cc7de92146b8f7888",
+   "folders": [
+    "00. Best",
+    "03. Elegant Text"
+   ],
+   "copy": "presets/GlyphRealestate_SvRealEstateTextAnim_charbychar1.setting"
+  },
+  {
+   "id": "GlyphSaas_SaaSTextPresets_SaaSTextPreset_02",
+   "folder": "00. Best",
+   "root": "SaaSTextPreset_02",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "SaaS Preset 02"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "keyframes",
+   "last_key_frame": 124.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "f7de60dd566543ecb016763848d786cdf35153443ad4aa31116b189c943c2f93",
+   "folders": [
+    "00. Best",
+    "04. SaaS Text"
+   ],
+   "copy": "presets/GlyphSaas_SaaSTextPresets_SaaSTextPreset_02.setting"
+  },
+  {
+   "id": "GlyphSaas_SaaSTextPresets_SaaSTextPreset_04",
+   "folder": "00. Best",
+   "root": "SaaSTextPreset_04",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "SaaS Preset 04"
+    },
+    {
+     "node": "Follower1_1",
+     "input": "Text",
+     "default": "SaaS Preset 04"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "keyframes",
+   "last_key_frame": 103.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "4e59eb952b153fef711caf74cf6ed1068a08ff849b83c68447df78391c16f2d0",
+   "folders": [
+    "00. Best",
+    "04. SaaS Text"
+   ],
+   "copy": "presets/GlyphSaas_SaaSTextPresets_SaaSTextPreset_04.setting"
+  },
+  {
+   "id": "GlyphSaas_SaaSTextPresets_SaaSTextPreset_06",
+   "folder": "00. Best",
+   "root": "SaaSTextPreset_05",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "SaaS Preset 06"
+    },
+    {
+     "node": "Follower1_1",
+     "input": "Text",
+     "default": "SaaS Preset 06"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "keyframes",
+   "last_key_frame": 87.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "95ed175b30e560b93530cce8c280c3d9085db08ad91d27aa4fa1a17b8bf61d9c",
+   "folders": [
+    "00. Best",
+    "04. SaaS Text"
+   ],
+   "copy": "presets/GlyphSaas_SaaSTextPresets_SaaSTextPreset_06.setting"
+  },
+  {
+   "id": "GlyphSaas_SaaSTextPresets_SaaSTextPreset_08",
+   "folder": "00. Best",
+   "root": "SaaSTextPreset_08",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "SaaS Preset 08"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "keyframes",
+   "last_key_frame": 58.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "ad16cbfa1ee3308685388133655b6c73f0e9ad4012208e1e825dc0d9ae429196",
+   "folders": [
+    "00. Best",
+    "04. SaaS Text"
+   ],
+   "copy": "presets/GlyphSaas_SaaSTextPresets_SaaSTextPreset_08.setting"
+  },
+  {
+   "id": "GlyphSaas_SaaSTextPresets_SaaSTextPreset_09",
+   "folder": "00. Best",
+   "root": "SaaSTextPreset_09",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "SaaS Preset 09"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "keyframes",
+   "last_key_frame": 64.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "3894210c7635046f67adad3d1d73b2e4317cbd393fca9dde0bf36df0ad2a08d7",
+   "folders": [
+    "00. Best",
+    "04. SaaS Text"
+   ],
+   "copy": "presets/GlyphSaas_SaaSTextPresets_SaaSTextPreset_09.setting"
+  },
+  {
+   "id": "GlyphSaas_SaaSTextPresets_SaaSTextPreset_12",
+   "folder": "00. Best",
+   "root": "SaaSTextPreset_12",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "SaaS Preset 12"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "keyframes",
+   "last_key_frame": 77.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "8c356bea92eae66719e8f8f5ed58f4449f74f6d8ca40394c39185c66671c79de",
+   "folders": [
+    "00. Best",
+    "04. SaaS Text"
+   ],
+   "copy": "presets/GlyphSaas_SaaSTextPresets_SaaSTextPreset_12.setting"
+  },
+  {
+   "id": "Glyph_Circle_ArcWordBounce",
+   "folder": "00. Best",
+   "root": "Glyph_Circle_ArcWordBounce",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "SeqFollow",
+     "input": "Text",
+     "default": "Circle Text Effect"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "SeqT",
+     "input": "UserSize",
+     "value": 0.135,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "0c98340cbebbbed675e7630117d807b20d5b2816a2ed58f1b5389495521892fc",
+   "folders": [
+    "00. Best",
+    "02. Whoop Word Motion"
+   ],
+   "copy": "presets/Glyph_Circle_ArcWordBounce.setting"
+  },
+  {
+   "id": "Glyph_Circle_ArcWordBounce_Yellow",
+   "folder": "00. Best",
+   "root": "Glyph_Circle_ArcWordBounce_Yellow",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "SeqFollow",
+     "input": "Text",
+     "default": "Circle Text Effect"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "SeqT",
+     "input": "UserSize",
+     "value": 0.135,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "03d4e32c350fd60f66ab4648b1984d303c97069a4d1e5570a8a978685f5239d2",
+   "folders": [
+    "00. Best",
+    "02. Whoop Word Motion"
+   ],
+   "copy": "presets/Glyph_Circle_ArcWordBounce_Yellow.setting"
+  },
+  {
+   "id": "Glyph_Circle_OneByOneSlide",
+   "folder": "00. Best",
+   "root": "Glyph_Circle_OneByOneSlide",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "SeqFollow",
+     "input": "Text",
+     "default": "Circle Text Effect"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "SeqT",
+     "input": "UserSize",
+     "value": 0.135,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "894f16c208151d2baede466ed728890178f361fd6a813203ca587338b24de101",
+   "folders": [
+    "00. Best",
+    "02. Whoop Word Motion"
+   ],
+   "copy": "presets/Glyph_Circle_OneByOneSlide.setting"
+  },
+  {
+   "id": "Glyph_Circle_OneByOneSlide_Yellow",
+   "folder": "00. Best",
+   "root": "Glyph_Circle_OneByOneSlide_Yellow",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "SeqFollow",
+     "input": "Text",
+     "default": "Circle Text Effect"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "SeqT",
+     "input": "UserSize",
+     "value": 0.135,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "9c947c1039074a194c1bdca765353ecd717a6cdfa5e7d0800910e0d5969f6376",
+   "folders": [
+    "00. Best",
+    "02. Whoop Word Motion"
+   ],
+   "copy": "presets/Glyph_Circle_OneByOneSlide_Yellow.setting"
+  },
+  {
+   "id": "Glyph_Launch_GlassStack",
+   "folder": "00. Best",
+   "root": "Glyph_Launch_GlassStack",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Pill1Text",
+     "input": "StyledText",
+     "default": "Payment received  ·  ₹4,999"
+    },
+    {
+     "node": "Pill2Text",
+     "input": "StyledText",
+     "default": "New student enrolled"
+    },
+    {
+     "node": "Pill3Text",
+     "input": "StyledText",
+     "default": "Course completed"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Pill1Text",
+     "input": "Size",
+     "value": 0.026,
+     "center": [
+      0.325,
+      0.66
+     ],
+     "font": "Inter",
+     "style": "Medium"
+    },
+    {
+     "node": "Pill2Text",
+     "input": "Size",
+     "value": 0.026,
+     "center": [
+      0.325,
+      0.5
+     ],
+     "font": null,
+     "style": null
+    },
+    {
+     "node": "Pill3Text",
+     "input": "Size",
+     "value": 0.026,
+     "center": [
+      0.325,
+      0.34
+     ],
+     "font": null,
+     "style": null
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "fabe34aa450812a8c0bda97fa155495e14f329526452b5753df632d67be7986b",
+   "folders": [
+    "00. Best",
+    "05. SaaS Scenes"
+   ],
+   "copy": "presets/Glyph_Launch_GlassStack.setting"
+  },
+  {
+   "id": "Glyph_Launch_TimelineDrop",
+   "folder": "00. Best",
+   "root": "Glyph_Launch_TimelineDrop",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "ChipLabel",
+     "input": "StyledText",
+     "default": "fx"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "ChipLabel",
+     "input": "Size",
+     "value": 0.034,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Inter",
+     "style": "Semi Bold Italic"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "be4d55ce93fc17897b12301978b20459a1c4d084482987b29f94187305478924",
+   "folders": [
+    "00. Best",
+    "05. SaaS Scenes"
+   ],
+   "copy": "presets/Glyph_Launch_TimelineDrop.setting"
+  },
+  {
+   "id": "Glyph_Line_WordsLeftToRight",
+   "folder": "00. Best",
+   "root": "Glyph_Line_WordsLeftToRight",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "LnXFollow",
+     "input": "Text",
+     "default": "You Are Good"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "LnXT",
+     "input": "UserSize",
+     "value": 0.135,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "1b03f6c551d3d02d76453f7e88e51dec988012c5275848b28f45d9a95798e175",
+   "folders": [
+    "00. Best",
+    "02. Whoop Word Motion"
+   ],
+   "copy": "presets/Glyph_Line_WordsLeftToRight.setting"
+  },
+  {
+   "id": "Glyph_Line_WordsTopToBottom",
+   "folder": "00. Best",
+   "root": "Glyph_Line_WordsTopToBottom",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "LnXFollow",
+     "input": "Text",
+     "default": "You Are Good"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "LnXT",
+     "input": "UserSize",
+     "value": 0.135,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "6ca05c2955dba53a29a8f1353bec5e6081d95569fe7dbf90f7e7470c1cb6215e",
+   "folders": [
+    "00. Best",
+    "02. Whoop Word Motion"
+   ],
+   "copy": "presets/Glyph_Line_WordsTopToBottom.setting"
+  },
+  {
+   "id": "Glyph_Shine_Caption",
+   "folder": "00. Best",
+   "root": "Glyph_Shine_Caption",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "ShineFollow",
+     "input": "Text",
+     "default": "shine"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Shine",
+     "input": "Size",
+     "value": 0.378,
+     "center": null,
+     "font": "Inter",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": false,
+   "reason": "",
+   "sha256": "2ae4e8263e4ad4d0a0a68306fcc3b9e676f10e36effae060b0c73424fc022b58",
+   "folders": [
+    "00. Best",
+    "01. Glow Text"
+   ],
+   "copy": "presets/Glyph_Shine_Caption.setting"
+  },
+  {
+   "id": "Glyph_Whoop_BoldIdeas",
+   "folder": "00. Best",
+   "root": "Glyph_Whoop_BoldIdeas",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "BIFollow",
+     "input": "Text",
+     "default": "BOLD IDEAS"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "BIT",
+     "input": "UserSize",
+     "value": 0.0906,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Bold"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "713486aea09d26296a9703db01258cd878bf3c571558aa94a8e828384ea60569",
+   "folders": [
+    "00. Best",
+    "02. Whoop Word Motion"
+   ],
+   "copy": "presets/Glyph_Whoop_BoldIdeas.setting"
+  },
+  {
+   "id": "Glyph_Whoop_MoveWithPurpose",
+   "folder": "00. Best",
+   "root": "Glyph_Whoop_MoveWithPurpose",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "MPFollow",
+     "input": "Text",
+     "default": "MOVE WITH PURPOSE"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "MPT",
+     "input": "UserSize",
+     "value": 0.0866,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Bold"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "ebfb7c17da461dc8e742730a0e89591a69c4d503b0df36035f4a737d4e36e9f6",
+   "folders": [
+    "00. Best",
+    "02. Whoop Word Motion"
+   ],
+   "copy": "presets/Glyph_Whoop_MoveWithPurpose.setting"
+  },
+  {
+   "id": "Glyph_Whoop_SandwichHero",
+   "folder": "00. Best",
+   "root": "Glyph_Whoop_SandwichHero",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "SW0Follow",
+     "input": "Text",
+     "default": "I thought"
+    },
+    {
+     "node": "SW1Follow",
+     "input": "Text",
+     "default": "EveryCut"
+    },
+    {
+     "node": "SW2Follow",
+     "input": "Text",
+     "default": "need"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "SW0T",
+     "input": "UserSize",
+     "value": 0.055,
+     "center": [
+      0.47,
+      0.64
+     ],
+     "font": "Montserrat",
+     "style": "Bold"
+    },
+    {
+     "node": "SW1T",
+     "input": "UserSize",
+     "value": 0.189,
+     "center": [
+      0.5,
+      0.548
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "SW2T",
+     "input": "UserSize",
+     "value": 0.055,
+     "center": [
+      0.44,
+      0.411
+     ],
+     "font": "Montserrat",
+     "style": "Bold"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "3e7a4648d55d090b0a4ff42aec4f99d448761db4bfb55d6a37433bc18f600256",
+   "folders": [
+    "00. Best",
+    "02. Whoop Word Motion"
+   ],
+   "copy": "presets/Glyph_Whoop_SandwichHero.setting"
+  },
+  {
+   "id": "Glyph_Whoop_Scribble",
+   "folder": "00. Best",
+   "root": "Glyph_Whoop_Scribble",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "SCFollow",
+     "input": "Text",
+     "default": "SCRIBBLE"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "SCT",
+     "input": "UserSize",
+     "value": 0.1417,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Kalam",
+     "style": "Bold"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "959c9bb1f8516011f928f891912fb7b3ff6acca8e9c799ef3ed2bac2e8aac438",
+   "folders": [
+    "00. Best",
+    "02. Whoop Word Motion"
+   ],
+   "copy": "presets/Glyph_Whoop_Scribble.setting"
+  },
+  {
+   "id": "Glyph_Whoop_SmallBigStack",
+   "folder": "00. Best",
+   "root": "Glyph_Whoop_SmallBigStack",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "SB0Follow",
+     "input": "Text",
+     "default": "sometimes"
+    },
+    {
+     "node": "SB1Follow",
+     "input": "Text",
+     "default": "is the"
+    },
+    {
+     "node": "SB2Follow",
+     "input": "Text",
+     "default": "this"
+    },
+    {
+     "node": "SB3Follow",
+     "input": "Text",
+     "default": "best way"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "SB0T",
+     "input": "Size",
+     "value": 0.055,
+     "center": [
+      0.488,
+      0.62
+     ],
+     "font": "Montserrat",
+     "style": "Bold"
+    },
+    {
+     "node": "SB1T",
+     "input": "Size",
+     "value": 0.055,
+     "center": [
+      0.488,
+      0.5526
+     ],
+     "font": "Montserrat",
+     "style": "Bold"
+    },
+    {
+     "node": "SB2T",
+     "input": "Size",
+     "value": 0.135,
+     "center": [
+      0.5,
+      0.5977
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "SB3T",
+     "input": "Size",
+     "value": 0.135,
+     "center": [
+      0.2949,
+      0.4844
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "4cdbd6d658acc23efe8e19160abba99da35c43d9fdc7abaa99d022ca8be1afd0",
+   "folders": [
+    "00. Best",
+    "02. Whoop Word Motion"
+   ],
+   "copy": "presets/Glyph_Whoop_SmallBigStack.setting"
+  },
+  {
+   "id": "Glyph_Whoop_WordsThatLand",
+   "folder": "00. Best",
+   "root": "Glyph_Whoop_WordsThatLand",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "WLFollow",
+     "input": "Text",
+     "default": "WORDS THAT LAND"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "WLT",
+     "input": "UserSize",
+     "value": 0.1496,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Bebas Neue",
+     "style": "Bold"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "f994c3ef27213f7299977c1081956cacfbbd4c4d4da89eda698fc345e53ed263",
+   "folders": [
+    "00. Best",
+    "02. Whoop Word Motion"
+   ],
+   "copy": "presets/Glyph_Whoop_WordsThatLand.setting"
+  },
+  {
+   "id": "Glyph_Widget_LiquidGlassBlue",
+   "folder": "00. Best",
+   "root": "Glyph_Widget_LiquidGlassBlue",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "AmountFollow",
+     "input": "Text",
+     "default": "$1578"
+    },
+    {
+     "node": "CaptionFollow",
+     "input": "Text",
+     "default": "Hit your goal!"
+    },
+    {
+     "node": "SmallFollow",
+     "input": "Text",
+     "default": "$15.88"
+    },
+    {
+     "node": "BadgeFollow",
+     "input": "Text",
+     "default": "BTC"
+    },
+    {
+     "node": "Unit",
+     "input": "StyledText",
+     "default": "$"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Amount",
+     "input": "Size",
+     "value": 0.11109,
+     "center": [
+      0.29844,
+      0.61273
+     ],
+     "font": "Inter",
+     "style": "Bold"
+    },
+    {
+     "node": "Caption",
+     "input": "Size",
+     "value": 0.04751,
+     "center": [
+      0.30469,
+      0.51704
+     ],
+     "font": null,
+     "style": "Regular"
+    },
+    {
+     "node": "Small",
+     "input": "Size",
+     "value": 0.02835,
+     "center": [
+      0.30417,
+      0.40722
+     ],
+     "font": null,
+     "style": "Regular"
+    },
+    {
+     "node": "Badge",
+     "input": "Size",
+     "value": 0.03569,
+     "center": [
+      0.63177,
+      0.47065
+     ],
+     "font": null,
+     "style": null
+    },
+    {
+     "node": "Unit",
+     "input": "Size",
+     "value": 0.04581,
+     "center": [
+      0.68177,
+      0.35222
+     ],
+     "font": null,
+     "style": "Regular"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "f0d56d64c78ad1bcadf546fe6144bb8c21fc8742da90cf22d7cf7de486f54518",
+   "folders": [
+    "00. Best",
+    "05. SaaS Scenes"
+   ],
+   "copy": "presets/Glyph_Widget_LiquidGlassBlue.setting"
+  },
+  {
+   "id": "Glyph_Widget_TrackerOrange",
+   "folder": "00. Best",
+   "root": "Glyph_Widget_TrackerOrange",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "DialNum220",
+     "input": "StyledText",
+     "default": "220"
+    },
+    {
+     "node": "DialNum230",
+     "input": "StyledText",
+     "default": "230"
+    },
+    {
+     "node": "DialNum240",
+     "input": "StyledText",
+     "default": "240"
+    },
+    {
+     "node": "DialNum250",
+     "input": "StyledText",
+     "default": "250"
+    },
+    {
+     "node": "DialNum260",
+     "input": "StyledText",
+     "default": "260"
+    },
+    {
+     "node": "DialNum270",
+     "input": "StyledText",
+     "default": "270"
+    },
+    {
+     "node": "DialNum280",
+     "input": "StyledText",
+     "default": "280"
+    },
+    {
+     "node": "DialNum290",
+     "input": "StyledText",
+     "default": "290"
+    },
+    {
+     "node": "DialNum300",
+     "input": "StyledText",
+     "default": "300"
+    },
+    {
+     "node": "DialNum310",
+     "input": "StyledText",
+     "default": "310"
+    },
+    {
+     "node": "DialNum320",
+     "input": "StyledText",
+     "default": "320"
+    },
+    {
+     "node": "DialW",
+     "input": "StyledText",
+     "default": "W\n270°"
+    },
+    {
+     "node": "DialWNW",
+     "input": "StyledText",
+     "default": "WNW\n292.5°"
+    },
+    {
+     "node": "DialWSW",
+     "input": "StyledText",
+     "default": "WSW\n247.5°"
+    },
+    {
+     "node": "TitleFollow",
+     "input": "Text",
+     "default": "Tracker 06"
+    },
+    {
+     "node": "HeadingFollow",
+     "input": "Text",
+     "default": "220°"
+    },
+    {
+     "node": "SubLineFollow",
+     "input": "Text",
+     "default": "23min pi"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "DialNum220",
+     "input": "Size",
+     "value": 0.01983,
+     "center": [
+      0.36876,
+      0.22195
+     ],
+     "font": "Inter",
+     "style": "Regular"
+    },
+    {
+     "node": "DialNum230",
+     "input": "Size",
+     "value": 0.01983,
+     "center": [
+      0.3436,
+      0.26669
+     ],
+     "font": "Inter",
+     "style": "Regular"
+    },
+    {
+     "node": "DialNum240",
+     "input": "Size",
+     "value": 0.01983,
+     "center": [
+      0.32319,
+      0.31852
+     ],
+     "font": "Inter",
+     "style": "Regular"
+    },
+    {
+     "node": "DialNum250",
+     "input": "Size",
+     "value": 0.01983,
+     "center": [
+      0.30815,
+      0.37586
+     ],
+     "font": "Inter",
+     "style": "Regular"
+    },
+    {
+     "node": "DialNum260",
+     "input": "Size",
+     "value": 0.01983,
+     "center": [
+      0.29894,
+      0.43697
+     ],
+     "font": "Inter",
+     "style": "Regular"
+    },
+    {
+     "node": "DialNum270",
+     "input": "Size",
+     "value": 0.01983,
+     "center": [
+      0.29583,
+      0.5
+     ],
+     "font": "Inter",
+     "style": "Regular"
+    },
+    {
+     "node": "DialNum280",
+     "input": "Size",
+     "value": 0.01983,
+     "center": [
+      0.29894,
+      0.56303
+     ],
+     "font": "Inter",
+     "style": "Regular"
+    },
+    {
+     "node": "DialNum290",
+     "input": "Size",
+     "value": 0.01983,
+     "center": [
+      0.30815,
+      0.62414
+     ],
+     "font": "Inter",
+     "style": "Regular"
+    },
+    {
+     "node": "DialNum300",
+     "input": "Size",
+     "value": 0.01983,
+     "center": [
+      0.32319,
+      0.68148
+     ],
+     "font": "Inter",
+     "style": "Regular"
+    },
+    {
+     "node": "DialNum310",
+     "input": "Size",
+     "value": 0.01983,
+     "center": [
+      0.3436,
+      0.73331
+     ],
+     "font": "Inter",
+     "style": "Regular"
+    },
+    {
+     "node": "DialNum320",
+     "input": "Size",
+     "value": 0.01983,
+     "center": [
+      0.36876,
+      0.77805
+     ],
+     "font": "Inter",
+     "style": "Regular"
+    },
+    {
+     "node": "DialW",
+     "input": "Size",
+     "value": 0.01803,
+     "center": [
+      0.22396,
+      0.5
+     ],
+     "font": "Inter",
+     "style": "Regular"
+    },
+    {
+     "node": "DialWNW",
+     "input": "Size",
+     "value": 0.01262,
+     "center": [
+      0.25941,
+      0.67717
+     ],
+     "font": "Inter",
+     "style": "Regular"
+    },
+    {
+     "node": "DialWSW",
+     "input": "Size",
+     "value": 0.01262,
+     "center": [
+      0.26903,
+      0.32992
+     ],
+     "font": "Inter",
+     "style": "Regular"
+    },
+    {
+     "node": "Title",
+     "input": "Size",
+     "value": 0.04696,
+     "center": [
+      0.49688,
+      0.60369
+     ],
+     "font": "Inter",
+     "style": "Medium"
+    },
+    {
+     "node": "Heading",
+     "input": "Size",
+     "value": 0.13171,
+     "center": [
+      0.49167,
+      0.51322
+     ],
+     "font": null,
+     "style": "Bold"
+    },
+    {
+     "node": "SubLine",
+     "input": "Size",
+     "value": 0.04581,
+     "center": [
+      0.49896,
+      0.4087
+     ],
+     "font": null,
+     "style": null
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "222736e5a9d50c7e775b1e50f3de9b4c3b1458c121a32bf75280026c47886ac7",
+   "folders": [
+    "00. Best",
+    "05. SaaS Scenes"
+   ],
+   "copy": "presets/Glyph_Widget_TrackerOrange.setting"
+  },
+  {
+   "id": "GlyphGlow_LeftRightPair_SvLefttoRight",
+   "folder": "01. Glow Text",
+   "root": "SvLefttoRight",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Left To Right"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.2283,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 9.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "5c263640895b672ec4afef0f76b866dcf429290678f41883b1dcdd15cac0bdac",
+   "folders": [
+    "01. Glow Text"
+   ],
+   "copy": "presets/GlyphGlow_LeftRightPair_SvLefttoRight.setting",
+   "source_sha256": "a45f95a30a0e442b87704f98ea0891ace200708e3b98990230b17157384ea621"
+  },
+  {
+   "id": "GlyphGlow_LeftRightPair_SvRighttoLeft",
+   "folder": "01. Glow Text",
+   "root": "SvRighttoLeft",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Right To Left"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.2283,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 9.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "2cd7b4d04cc1790889b0ef1dc8e319d99e1e06119ebe1f4c68ce42ffa7cc3205",
+   "folders": [
+    "01. Glow Text"
+   ],
+   "copy": "presets/GlyphGlow_LeftRightPair_SvRighttoLeft.setting",
+   "source_sha256": "bfe05551dd823c58c5adee0bc89f99732c5423b8b02d6088e73add636ba2ff63"
+  },
+  {
+   "id": "GlyphGlow_TopBottomPair_SvBottomtoTop",
+   "folder": "01. Glow Text",
+   "root": "SvBottomtoTop",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Bottom To Top"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "Size",
+     "value": 0.18,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 9.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "4846f9e12c568136ec1e98579671fcb06e7ff4479b1428405916d51c069d838c",
+   "folders": [
+    "01. Glow Text"
+   ],
+   "copy": "presets/GlyphGlow_TopBottomPair_SvBottomtoTop.setting",
+   "source_sha256": "02f73438e1a16695c6e0bb40afec8c533e7111eb84c7ddd402ddd0e1d8759d85"
+  },
+  {
+   "id": "GlyphGlow_TopBottomPair_SvToptoBottom",
+   "folder": "01. Glow Text",
+   "root": "SvToptoBottom",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Top To Bottom"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.18,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 9.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "967da3ffc631ca7f22b5e121bf41e200afab18166b08c01c6986fa4d15fa387a",
+   "folders": [
+    "01. Glow Text"
+   ],
+   "copy": "presets/GlyphGlow_TopBottomPair_SvToptoBottom.setting",
+   "source_sha256": "be89bcca40a461f16f68a0a258a319c9fa51a42b1e5d148b21c5db115b7b327b"
+  },
+  {
+   "id": "Glyph_Glow_GradientSweep",
+   "folder": "01. Glow Text",
+   "root": "Glyph_Glow_GradientSweep",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Glow",
+     "input": "StyledText",
+     "default": "GLOW TEXT HERE"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Glow",
+     "input": "UserSize",
+     "value": 0.08,
+     "center": null,
+     "font": "Open Sans",
+     "style": "Bold"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "cbc7bcdff9a56f759d758bf484ca9675b17f559fc5a250271c30ffcd1a825613",
+   "folders": [
+    "01. Glow Text"
+   ],
+   "copy": "presets/Glyph_Glow_GradientSweep.setting"
+  },
+  {
+   "id": "Glyph_Glow_WordRise",
+   "folder": "01. Glow Text",
+   "root": "GlyphWordRise",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Watch your feet"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.1496,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 6.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "2fbd95b1fef09d8c3f62e0d3d1cb424f46356b1c63bebfe109006947fe00bc26",
+   "folders": [
+    "01. Glow Text"
+   ],
+   "copy": "presets/Glyph_Glow_WordRise.setting",
+   "source_sha256": "aaa4e19e072e0cb9399266d9fe18b26137ac5b7dfa9e5624988cbabdbac42448"
+  },
+  {
+   "id": "Glyph_Circle_GlowRise",
+   "folder": "02. Whoop Word Motion",
+   "root": "Glyph_Circle_GlowRise",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "SeqFollow",
+     "input": "Text",
+     "default": "Glow Around The Circle"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "SeqT",
+     "input": "UserSize",
+     "value": 0.12,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "d263c2cbfaad5da7b7893ce291738da3f6dba6b9c0a9162d1dd6e491c5c4f903",
+   "folders": [
+    "02. Whoop Word Motion"
+   ],
+   "copy": "presets/Glyph_Circle_GlowRise.setting",
+   "source_sha256": "0c25fc6145aefc6f1df00d7767cd1850ac1394d07b6293780a51bf9f876fc4be"
+  },
+  {
+   "id": "Glyph_Circle_WordByWord",
+   "folder": "02. Whoop Word Motion",
+   "root": "Glyph_Circle_WordByWord",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "SeqFollow",
+     "input": "Text",
+     "default": "One Word At A Time"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "SeqT",
+     "input": "UserSize",
+     "value": 0.135,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "63399be240ca001427a2055022811d5c9fe60f73360de3917c4a52c00debf02d",
+   "folders": [
+    "02. Whoop Word Motion"
+   ],
+   "copy": "presets/Glyph_Circle_WordByWord.setting"
+  },
+  {
+   "id": "Glyph_Circle_WordByWord_Yellow",
+   "folder": "02. Whoop Word Motion",
+   "root": "Glyph_Circle_WordByWord_Yellow",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "SeqFollow",
+     "input": "Text",
+     "default": "One Word At A Time"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "SeqT",
+     "input": "UserSize",
+     "value": 0.135,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "4f0a4124907b0101083e282f4dfc4a8a529a133c09a71afe1942493f1497a0ac",
+   "folders": [
+    "02. Whoop Word Motion"
+   ],
+   "copy": "presets/Glyph_Circle_WordByWord_Yellow.setting"
+  },
+  {
+   "id": "Glyph_Line_WordsTopToBottom_Premium",
+   "folder": "02. Whoop Word Motion",
+   "root": "Glyph_Line_WordsTopToBottom_Premium",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "LnXFollow",
+     "input": "Text",
+     "default": "You Are Good"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "LnXT",
+     "input": "UserSize",
+     "value": 0.135,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "4f122786b649c61deda752d74eca2aee729f98c2de783472800e9e74ebaf9a4b",
+   "folders": [
+    "02. Whoop Word Motion"
+   ],
+   "copy": "presets/Glyph_Line_WordsTopToBottom_Premium.setting"
+  },
+  {
+   "id": "Glyph_Reveal_SlideDown",
+   "folder": "02. Whoop Word Motion",
+   "root": "Glyph_Reveal_SlideDown",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "UpFollow",
+     "input": "Text",
+     "default": "Slide Down"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "UpT",
+     "input": "UserSize",
+     "value": 0.135,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "4d94d9c3a1eac7108a5190ddacff9e801c148762d237cc9039d752e14d5404e8",
+   "folders": [
+    "02. Whoop Word Motion"
+   ],
+   "copy": "presets/Glyph_Reveal_SlideDown.setting"
+  },
+  {
+   "id": "Glyph_Reveal_SlideUp",
+   "folder": "02. Whoop Word Motion",
+   "root": "Glyph_Reveal_SlideUp",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "UpFollow",
+     "input": "Text",
+     "default": "Slide Up"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "UpT",
+     "input": "UserSize",
+     "value": 0.135,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "420e6365961fe504458467f1576ee8aa2c48ef276ae0435e43c00db3eca1bb0a",
+   "folders": [
+    "02. Whoop Word Motion"
+   ],
+   "copy": "presets/Glyph_Reveal_SlideUp.setting"
+  },
+  {
+   "id": "Glyph_Web_GlyphLetterStagger",
+   "folder": "02. Whoop Word Motion",
+   "root": "Ria_Web_GlyphLetterStagger",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "GlT0",
+     "input": "StyledText",
+     "default": "G"
+    },
+    {
+     "node": "GlT1",
+     "input": "StyledText",
+     "default": "L"
+    },
+    {
+     "node": "GlT2",
+     "input": "StyledText",
+     "default": "Y"
+    },
+    {
+     "node": "GlT3",
+     "input": "StyledText",
+     "default": "P"
+    },
+    {
+     "node": "GlT4",
+     "input": "StyledText",
+     "default": "H"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlT0",
+     "input": "Size",
+     "value": 0.1235,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "GlT1",
+     "input": "Size",
+     "value": 0.1235,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "GlT2",
+     "input": "Size",
+     "value": 0.1235,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "GlT3",
+     "input": "Size",
+     "value": 0.1235,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "GlT4",
+     "input": "Size",
+     "value": 0.1235,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "9fa6d2d84e4829401b181547560fdccfee6066c23f8b5dd4d92116c49aeadd2f",
+   "folders": [
+    "02. Whoop Word Motion"
+   ],
+   "copy": "presets/Glyph_Web_GlyphLetterStagger.setting"
+  },
+  {
+   "id": "Glyph_Whoop_WordsThatLand_Premium",
+   "folder": "02. Whoop Word Motion",
+   "root": "Glyph_Whoop_WordsThatLand_Premium",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "WLFollow",
+     "input": "Text",
+     "default": "WORDS THAT LAND"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "WLT",
+     "input": "UserSize",
+     "value": 0.1496,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Bebas Neue",
+     "style": "Bold"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "a8ca9a47782c75cc5d783f83ea561be560ff22222787ccbf1e150c9a8b22df2c",
+   "folders": [
+    "02. Whoop Word Motion"
+   ],
+   "copy": "presets/Glyph_Whoop_WordsThatLand_Premium.setting"
+  },
+  {
+   "id": "GlyphRealestate_Pair1_lefttoright",
+   "folder": "03. Elegant Text",
+   "root": "lefttoright",
+   "kind": "layout",
+   "slots": [],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "Size",
+     "value": 0.2087,
+     "center": null,
+     "font": "Playfair Display",
+     "style": "SemiBold Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 119.0,
+   "hindi_safe": true,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "525d1f2614eb12e2171ee728d0f644586cd344f12150543c4a8beba0b37eadd8",
+   "folders": [
+    "03. Elegant Text"
+   ],
+   "copy": "presets/GlyphRealestate_Pair1_lefttoright.setting"
+  },
+  {
+   "id": "GlyphRealestate_Pair1_righttoleft",
+   "folder": "03. Elegant Text",
+   "root": "righttoleft",
+   "kind": "layout",
+   "slots": [],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.2087,
+     "center": null,
+     "font": "Playfair Display",
+     "style": "SemiBold Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 119.0,
+   "hindi_safe": true,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "d1be3536c76f1f90f497d6bcce4cbdd78d629794da75d92a98926d2b922dfa50",
+   "folders": [
+    "03. Elegant Text"
+   ],
+   "copy": "presets/GlyphRealestate_Pair1_righttoleft.setting"
+  },
+  {
+   "id": "GlyphRealestate_Pair2_BottomtoTop",
+   "folder": "03. Elegant Text",
+   "root": "BottomtoTop",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Pair Bottom To Top"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.181,
+     "center": null,
+     "font": "Playfair Display",
+     "style": "SemiBold Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 119.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "173e9b605c07f77e22982808d0f9c754d22a24d3b3e5dca215367aa68ab6d664",
+   "folders": [
+    "03. Elegant Text"
+   ],
+   "copy": "presets/GlyphRealestate_Pair2_BottomtoTop.setting"
+  },
+  {
+   "id": "GlyphRealestate_Pair2_wordbyword1",
+   "folder": "03. Elegant Text",
+   "root": "wordbyword1",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Word Sequence"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.185,
+     "center": null,
+     "font": "Inter",
+     "style": "Medium Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 118.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "1c56e81918b5460376f9f1f8dc2c5d62e067e95b16afb81908269e3f7401a558",
+   "folders": [
+    "03. Elegant Text"
+   ],
+   "copy": "presets/GlyphRealestate_Pair2_wordbyword1.setting"
+  },
+  {
+   "id": "GlyphRealestate_Pair3_BottomtoTop",
+   "folder": "03. Elegant Text",
+   "root": "BottomtoTop",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Pair Climb"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.2087,
+     "center": null,
+     "font": "Playfair Display",
+     "style": "SemiBold Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 119.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "652e8095cf049ce3889dc2c9b9e7e7883b3dafe4ba8278cef8c5ede2ededb1ac",
+   "folders": [
+    "03. Elegant Text"
+   ],
+   "copy": "presets/GlyphRealestate_Pair3_BottomtoTop.setting"
+  },
+  {
+   "id": "GlyphRealestate_Pair3_toptobottom",
+   "folder": "03. Elegant Text",
+   "root": "toptobottom",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Pair Drop"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.2087,
+     "center": null,
+     "font": "Playfair Display",
+     "style": "SemiBold Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 119.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "d6b53914b530e13d24f4d70746528f853201cd12ee13bc1df24ee1f17001548d",
+   "folders": [
+    "03. Elegant Text"
+   ],
+   "copy": "presets/GlyphRealestate_Pair3_toptobottom.setting"
+  },
+  {
+   "id": "GlyphRealestate_Pair4_bottomtobottom",
+   "folder": "03. Elegant Text",
+   "root": "bottomtobottom1",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Pair Bottom"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.2087,
+     "center": null,
+     "font": "Playfair Display",
+     "style": "SemiBold Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 119.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "bae8aa3550bd7d9d37c9d2db6ee7e6c2bfbd4931e590403bbce78be0c3d4fbcf",
+   "folders": [
+    "03. Elegant Text"
+   ],
+   "copy": "presets/GlyphRealestate_Pair4_bottomtobottom.setting"
+  },
+  {
+   "id": "GlyphRealestate_Pair4_toptotop",
+   "folder": "03. Elegant Text",
+   "root": "toptotop",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Pair Top"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.2087,
+     "center": null,
+     "font": "Playfair Display",
+     "style": "SemiBold Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 119.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "e0c7b69abed90dabc52f4ab9f4a3d38bc5189694b71981c316af531dcc560473",
+   "folders": [
+    "03. Elegant Text"
+   ],
+   "copy": "presets/GlyphRealestate_Pair4_toptotop.setting"
+  },
+  {
+   "id": "GlyphRealestate_Pair5_lefttoleft",
+   "folder": "03. Elegant Text",
+   "root": "lefttoleft",
+   "kind": "layout",
+   "slots": [],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.2087,
+     "center": null,
+     "font": "Playfair Display",
+     "style": "SemiBold Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 119.0,
+   "hindi_safe": true,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "36cdf0f98b87c39c582947aa00e2dc1773d6a14db88822bdda0599cf2bfdf23b",
+   "folders": [
+    "03. Elegant Text"
+   ],
+   "copy": "presets/GlyphRealestate_Pair5_lefttoleft.setting"
+  },
+  {
+   "id": "GlyphRealestate_Pair5_righttoright",
+   "folder": "03. Elegant Text",
+   "root": "righttoright",
+   "kind": "layout",
+   "slots": [],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.2087,
+     "center": null,
+     "font": "Playfair Display",
+     "style": "SemiBold Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 119.0,
+   "hindi_safe": true,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "191521011dede7b8e2c4bc3ed451ac6b052c946151c790f095f9246a6c977f9c",
+   "folders": [
+    "03. Elegant Text"
+   ],
+   "copy": "presets/GlyphRealestate_Pair5_righttoright.setting"
+  },
+  {
+   "id": "GlyphRealestate_Pair6_Bounce",
+   "folder": "03. Elegant Text",
+   "root": "Bounce",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1_1",
+     "input": "Text",
+     "default": "Bounce"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1_1",
+     "input": "UserSize",
+     "value": 0.1732,
+     "center": null,
+     "font": "Inter",
+     "style": "Black"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 8.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "18a78328a5d6e628c6679feb5bfe2e562270c5ad5046ae5a4c8a72cbff38afe1",
+   "folders": [
+    "03. Elegant Text"
+   ],
+   "copy": "presets/GlyphRealestate_Pair6_Bounce.setting"
+  },
+  {
+   "id": "GlyphRealestate_Pair6_Trackingslide",
+   "folder": "03. Elegant Text",
+   "root": "Trackingslide",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Tracking Slide"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.1614,
+     "center": null,
+     "font": "Inter",
+     "style": "Medium Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 117.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "77b26be141fc8888ca42fcddb28330d520f9e99ce0f91081020709941cfa0738",
+   "folders": [
+    "03. Elegant Text"
+   ],
+   "copy": "presets/GlyphRealestate_Pair6_Trackingslide.setting"
+  },
+  {
+   "id": "GlyphRealestate_SvRealEstateTextAnim_wordbyword1",
+   "folder": "03. Elegant Text",
+   "root": "wordbyword1",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Word Reveal"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.185,
+     "center": null,
+     "font": "Inter",
+     "style": "Medium Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 118.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "34649d1251d5c4e4d345cff002580bf0921d6ec98058bd1560eefc101f09a6a8",
+   "folders": [
+    "03. Elegant Text"
+   ],
+   "copy": "presets/GlyphRealestate_SvRealEstateTextAnim_wordbyword1.setting"
+  },
+  {
+   "id": "GlyphRealestate_SvRealEstateTextAnim_wordbywordLtR",
+   "folder": "03. Elegant Text",
+   "root": "wordbywordLtR",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Word Left To Right"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.185,
+     "center": null,
+     "font": "Inter",
+     "style": "Medium Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 118.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "686db0676f1b8edf2b41feeeb5231892882ed4f56adc4818c67caa0cbf9f3841",
+   "folders": [
+    "03. Elegant Text"
+   ],
+   "copy": "presets/GlyphRealestate_SvRealEstateTextAnim_wordbywordLtR.setting"
+  },
+  {
+   "id": "GlyphRealestate_SvRealEstateTextAnim_wordbywordRtL",
+   "folder": "03. Elegant Text",
+   "root": "wordbywordRtL",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Word Right To Left"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.185,
+     "center": null,
+     "font": "Inter",
+     "style": "Medium Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 119.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "dc3fd55fddbaa5023d71bd2ac7f87a4d1418126d1c2655bc4d242e91e7f33a3c",
+   "folders": [
+    "03. Elegant Text"
+   ],
+   "copy": "presets/GlyphRealestate_SvRealEstateTextAnim_wordbywordRtL.setting"
+  },
+  {
+   "id": "GlyphRealestate_SvRealEstateTextAnim_wordbywordfade",
+   "folder": "03. Elegant Text",
+   "root": "wordbywordfade1",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1_1",
+     "input": "Text",
+     "default": "Word Fade"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1_1",
+     "input": "UserSize",
+     "value": 0.1299,
+     "center": null,
+     "font": "Inter",
+     "style": "Medium Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 5.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "5cb4f95b33496b53afde2e48596c817ee388cb751de1ff8f5345d390b58aa1fa",
+   "folders": [
+    "03. Elegant Text"
+   ],
+   "copy": "presets/GlyphRealestate_SvRealEstateTextAnim_wordbywordfade.setting"
+  },
+  {
+   "id": "GlyphSaas_SaaSTextPresets_SaaSTextPreset_01",
+   "folder": "04. SaaS Text",
+   "root": "SaaSTextPreset_01",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "SaaS Preset 01"
+    },
+    {
+     "node": "Follower1_1",
+     "input": "Text",
+     "default": "SaaS Preset 01"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "keyframes",
+   "last_key_frame": 140.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "68362df874294748653f1ac839a13d84d43198b269cad2526aedf528682d2d26",
+   "folders": [
+    "04. SaaS Text"
+   ],
+   "copy": "presets/GlyphSaas_SaaSTextPresets_SaaSTextPreset_01.setting"
+  },
+  {
+   "id": "GlyphSaas_SaaSTextPresets_SaaSTextPreset_03",
+   "folder": "04. SaaS Text",
+   "root": "SaaSTextPreset_03",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "text2",
+     "input": "StyledText",
+     "default": "SaaS Preset 03"
+    },
+    {
+     "node": "text3",
+     "input": "StyledText",
+     "default": "SaaS Preset 03"
+    },
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "SaaS Preset 03"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "keyframes",
+   "last_key_frame": 79.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "e138261248b9574832bb2cd257eddb33836f8dd5496db87e6267e1728a219e45",
+   "folders": [
+    "04. SaaS Text"
+   ],
+   "copy": "presets/GlyphSaas_SaaSTextPresets_SaaSTextPreset_03.setting"
+  },
+  {
+   "id": "GlyphSaas_SaaSTextPresets_SaaSTextPreset_05",
+   "folder": "04. SaaS Text",
+   "root": "SaaSTextPreset_06",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "SaaS Preset 05"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "keyframes",
+   "last_key_frame": 79.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "19787211762f5aa866b17be84cb58464286c9c91de6532f16119f62c1b535186",
+   "folders": [
+    "04. SaaS Text"
+   ],
+   "copy": "presets/GlyphSaas_SaaSTextPresets_SaaSTextPreset_05.setting"
+  },
+  {
+   "id": "GlyphSaas_SaaSTextPresets_SaaSTextPreset_07",
+   "folder": "04. SaaS Text",
+   "root": "SaaSTextPreset_11",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "SaaS Preset 07"
+    },
+    {
+     "node": "Follower2",
+     "input": "Text",
+     "default": "SaaS Preset 07"
+    },
+    {
+     "node": "Follower2_1",
+     "input": "Text",
+     "default": "SaaS Preset 07"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "keyframes",
+   "last_key_frame": 123.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "d4f0d699ee305608a63103575707eaccc463eb60944f188af0dd7b197eaa05e7",
+   "folders": [
+    "04. SaaS Text"
+   ],
+   "copy": "presets/GlyphSaas_SaaSTextPresets_SaaSTextPreset_07.setting"
+  },
+  {
+   "id": "GlyphSaas_SaaSTextPresets_SaaSTextPreset_10",
+   "folder": "04. SaaS Text",
+   "root": "SaaSTextPreset_10",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "SaaS Preset 10"
+    },
+    {
+     "node": "Follower2",
+     "input": "Text",
+     "default": "SaaS Preset 10"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "keyframes",
+   "last_key_frame": 100.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "f8bf739fff4ceaa95dbfd6b328e45de96e097e6ac174ba8fb89ffae6cb3cce66",
+   "folders": [
+    "04. SaaS Text"
+   ],
+   "copy": "presets/GlyphSaas_SaaSTextPresets_SaaSTextPreset_10.setting"
+  },
+  {
+   "id": "GlyphSaas_SaaSTextPresets_SaaSTextPreset_11",
+   "folder": "04. SaaS Text",
+   "root": "SaaSTextPresets_07",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "SaaS Preset 11"
+    },
+    {
+     "node": "Follower2",
+     "input": "Text",
+     "default": "SaaS Preset 11"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "keyframes",
+   "last_key_frame": 96.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "5cd7e62b375a9573b1781dea95db8f795afa9c44b3163a7d909aa034bdc5754d",
+   "folders": [
+    "04. SaaS Text"
+   ],
+   "copy": "presets/GlyphSaas_SaaSTextPresets_SaaSTextPreset_11.setting"
+  },
+  {
+   "id": "Glyph_Launch_BoldLockup",
+   "folder": "05. SaaS Scenes",
+   "root": "Glyph_Launch_BoldLockup",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Word1Follow",
+     "input": "Text",
+     "default": "No"
+    },
+    {
+     "node": "Word2Follow",
+     "input": "Text",
+     "default": "Key"
+    },
+    {
+     "node": "Word3Follow",
+     "input": "Text",
+     "default": "frames"
+    },
+    {
+     "node": "ChipIcon",
+     "input": "StyledText",
+     "default": "»"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Word1",
+     "input": "Size",
+     "value": 0.11,
+     "center": [
+      0.3894,
+      0.6
+     ],
+     "font": "Inter",
+     "style": "Bold"
+    },
+    {
+     "node": "Word2",
+     "input": "Size",
+     "value": 0.11,
+     "center": [
+      0.4583,
+      0.44
+     ],
+     "font": null,
+     "style": null
+    },
+    {
+     "node": "Word3",
+     "input": "Size",
+     "value": 0.11,
+     "center": [
+      0.5417,
+      0.44
+     ],
+     "font": null,
+     "style": null
+    },
+    {
+     "node": "ChipIcon",
+     "input": "Size",
+     "value": 0.07,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "963fbbca3184049e5012c4278d68ce8f3ad1d1f338c147fe569c9dc98a4050ef",
+   "folders": [
+    "05. SaaS Scenes"
+   ],
+   "copy": "presets/Glyph_Launch_BoldLockup.setting"
+  },
+  {
+   "id": "Glyph_Launch_CardFlip",
+   "folder": "05. SaaS Scenes",
+   "root": "Glyph_Launch_CardFlip",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "CardTitle",
+     "input": "StyledText",
+     "default": "Glyph Pro"
+    },
+    {
+     "node": "CardSub",
+     "input": "StyledText",
+     "default": "Motion, made simple"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "CardTitle",
+     "input": "Size",
+     "value": 0.045,
+     "center": [
+      0.378,
+      0.42
+     ],
+     "font": "Inter",
+     "style": "Bold"
+    },
+    {
+     "node": "CardSub",
+     "input": "Size",
+     "value": 0.02,
+     "center": [
+      0.38,
+      0.365
+     ],
+     "font": null,
+     "style": "Regular"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "1135ed21ff1a83ea10284481cc88aa144328cff4dfcb11e5dc56747b2d243d55",
+   "folders": [
+    "05. SaaS Scenes"
+   ],
+   "copy": "presets/Glyph_Launch_CardFlip.setting"
+  },
+  {
+   "id": "Glyph_Launch_CommandBar",
+   "folder": "05. SaaS Scenes",
+   "root": "Glyph_Launch_CommandBar",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "BarIcon",
+     "input": "StyledText",
+     "default": "»"
+    },
+    {
+     "node": "TitleFollow",
+     "input": "Text",
+     "default": "How animation gets done"
+    },
+    {
+     "node": "SubLine",
+     "input": "StyledText",
+     "default": "All your motion. One collection."
+    },
+    {
+     "node": "ButtonText",
+     "input": "StyledText",
+     "default": "+ Fast"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "BarIcon",
+     "input": "Size",
+     "value": 0.05,
+     "center": [
+      0.205,
+      0.5
+     ],
+     "font": "Inter",
+     "style": "Bold"
+    },
+    {
+     "node": "Title",
+     "input": "Size",
+     "value": 0.03,
+     "center": [
+      0.235,
+      0.516
+     ],
+     "font": "Inter",
+     "style": "Medium"
+    },
+    {
+     "node": "SubLine",
+     "input": "Size",
+     "value": 0.017,
+     "center": [
+      0.235,
+      0.468
+     ],
+     "font": null,
+     "style": "Regular"
+    },
+    {
+     "node": "ButtonText",
+     "input": "Size",
+     "value": 0.028,
+     "center": [
+      0.745,
+      0.5
+     ],
+     "font": null,
+     "style": null
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "40303301d556c7ff305c4736b9450c6704587e55b24bca266741728131a27772",
+   "folders": [
+    "05. SaaS Scenes"
+   ],
+   "copy": "presets/Glyph_Launch_CommandBar.setting"
+  },
+  {
+   "id": "Glyph_Launch_CounterBars",
+   "folder": "05. SaaS Scenes",
+   "root": "Glyph_Launch_CounterBars",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Prefix",
+     "input": "StyledText",
+     "default": "₹"
+    },
+    {
+     "node": "Label",
+     "input": "StyledText",
+     "default": "Revenue this month"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Number",
+     "input": "Size",
+     "value": 0.1,
+     "center": [
+      0.345,
+      0.6
+     ],
+     "font": null,
+     "style": "Bold"
+    },
+    {
+     "node": "Prefix",
+     "input": "Size",
+     "value": 0.1,
+     "center": [
+      0.3,
+      0.6
+     ],
+     "font": "Inter",
+     "style": "Bold"
+    },
+    {
+     "node": "Label",
+     "input": "Size",
+     "value": 0.022,
+     "center": [
+      0.302,
+      0.715
+     ],
+     "font": "Inter",
+     "style": "Regular"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "66dec69c823e18139e0ecc31660fd3fd30c479fdf2e88d128593a78a893b44c2",
+   "folders": [
+    "05. SaaS Scenes"
+   ],
+   "copy": "presets/Glyph_Launch_CounterBars.setting"
+  },
+  {
+   "id": "Glyph_Launch_GlowRings",
+   "folder": "05. SaaS Scenes",
+   "root": "Glyph_Launch_GlowRings",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Word1Follow",
+     "input": "Text",
+     "default": "Motion"
+    },
+    {
+     "node": "Word2Follow",
+     "input": "Text",
+     "default": "Essentials"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Word1",
+     "input": "Size",
+     "value": 0.06,
+     "center": [
+      0.4498,
+      0.5
+     ],
+     "font": "Inter",
+     "style": "Semibold"
+    },
+    {
+     "node": "Word2",
+     "input": "Size",
+     "value": 0.06,
+     "center": [
+      0.4615,
+      0.5
+     ],
+     "font": null,
+     "style": null
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "fdab2bdffedc28d301964b168f2f53ba618e7e0a3a92cdd4fe08ddb02f4f344e",
+   "folders": [
+    "05. SaaS Scenes"
+   ],
+   "copy": "presets/Glyph_Launch_GlowRings.setting"
+  },
+  {
+   "id": "Glyph_Launch_NotifyCards",
+   "folder": "05. SaaS Scenes",
+   "root": "Glyph_Launch_NotifyCards",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Card1Title",
+     "input": "StyledText",
+     "default": "Slack"
+    },
+    {
+     "node": "Card1Body",
+     "input": "StyledText",
+     "default": "We need five more edits this week."
+    },
+    {
+     "node": "Card2Title",
+     "input": "StyledText",
+     "default": "WhatsApp"
+    },
+    {
+     "node": "Card2Body",
+     "input": "StyledText",
+     "default": "Client: when is the cut ready?"
+    },
+    {
+     "node": "Card3Title",
+     "input": "StyledText",
+     "default": "Gmail"
+    },
+    {
+     "node": "Card3Body",
+     "input": "StyledText",
+     "default": "Deadline: today, 6 PM"
+    },
+    {
+     "node": "Card4Title",
+     "input": "StyledText",
+     "default": "Calendar"
+    },
+    {
+     "node": "Card4Body",
+     "input": "StyledText",
+     "default": "Overdue by 2 hours"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Card1Title",
+     "input": "Size",
+     "value": 0.022,
+     "center": [
+      0.41,
+      0.556
+     ],
+     "font": "Inter",
+     "style": "Semibold"
+    },
+    {
+     "node": "Card1Body",
+     "input": "Size",
+     "value": 0.0165,
+     "center": [
+      0.387,
+      0.49
+     ],
+     "font": null,
+     "style": "Regular"
+    },
+    {
+     "node": "Card2Title",
+     "input": "Size",
+     "value": 0.022,
+     "center": [
+      0.41,
+      0.556
+     ],
+     "font": null,
+     "style": null
+    },
+    {
+     "node": "Card2Body",
+     "input": "Size",
+     "value": 0.0165,
+     "center": [
+      0.387,
+      0.49
+     ],
+     "font": null,
+     "style": "Regular"
+    },
+    {
+     "node": "Card3Title",
+     "input": "Size",
+     "value": 0.022,
+     "center": [
+      0.41,
+      0.556
+     ],
+     "font": null,
+     "style": null
+    },
+    {
+     "node": "Card3Body",
+     "input": "Size",
+     "value": 0.0165,
+     "center": [
+      0.387,
+      0.49
+     ],
+     "font": null,
+     "style": "Regular"
+    },
+    {
+     "node": "Card4Title",
+     "input": "Size",
+     "value": 0.022,
+     "center": [
+      0.41,
+      0.556
+     ],
+     "font": null,
+     "style": null
+    },
+    {
+     "node": "Card4Body",
+     "input": "Size",
+     "value": 0.0165,
+     "center": [
+      0.387,
+      0.49
+     ],
+     "font": null,
+     "style": "Regular"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "a03fb3e410558b1102110263c7aa6ce64f3aeb391dc7df25ba42ca4e5830316d",
+   "folders": [
+    "05. SaaS Scenes"
+   ],
+   "copy": "presets/Glyph_Launch_NotifyCards.setting"
+  },
+  {
+   "id": "Glyph_Launch_RouteDraw",
+   "folder": "05. SaaS Scenes",
+   "root": "Glyph_Launch_RouteDraw",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "PlaceLabel",
+     "input": "StyledText",
+     "default": "Goa"
+    },
+    {
+     "node": "PlaceSub",
+     "input": "StyledText",
+     "default": "584 km  ·  9 h 40 min"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "PlaceLabel",
+     "input": "Size",
+     "value": 0.034,
+     "center": [
+      0.7945,
+      0.754444
+     ],
+     "font": "Inter",
+     "style": "Semibold"
+    },
+    {
+     "node": "PlaceSub",
+     "input": "Size",
+     "value": 0.018,
+     "center": [
+      0.7945,
+      0.709444
+     ],
+     "font": null,
+     "style": "Regular"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "f7252bfc96962d5fb71aa4188b6226620206a73a37d66fde02593afde74b3466",
+   "folders": [
+    "05. SaaS Scenes"
+   ],
+   "copy": "presets/Glyph_Launch_RouteDraw.setting"
+  },
+  {
+   "id": "Glyph_Launch_WeightShift",
+   "folder": "05. SaaS Scenes",
+   "root": "Glyph_Launch_WeightShift",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Line1Follow",
+     "input": "Text",
+     "default": "design that"
+    },
+    {
+     "node": "Line3Follow",
+     "input": "Text",
+     "default": "with weight"
+    },
+    {
+     "node": "Hero",
+     "input": "StyledText",
+     "default": "moves"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Line1",
+     "input": "Size",
+     "value": 0.055,
+     "center": [
+      0.5,
+      0.64
+     ],
+     "font": "Inter",
+     "style": "Light"
+    },
+    {
+     "node": "Line3",
+     "input": "Size",
+     "value": 0.055,
+     "center": [
+      0.5,
+      0.36
+     ],
+     "font": null,
+     "style": null
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "9db4f55f253903fe8c4d64be3acc738019842b49d939425e8a19c6f91d36bd39",
+   "folders": [
+    "05. SaaS Scenes"
+   ],
+   "copy": "presets/Glyph_Launch_WeightShift.setting"
+  },
+  {
+   "id": "Glyph_Launch_WordRiseStar",
+   "folder": "05. SaaS Scenes",
+   "root": "Glyph_Launch_WordRiseStar",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Line1Follow",
+     "input": "Text",
+     "default": "Still rebuilding the same"
+    },
+    {
+     "node": "Line2Follow",
+     "input": "Text",
+     "default": "animations"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Line1",
+     "input": "Size",
+     "value": 0.07,
+     "center": [
+      0.5,
+      0.545
+     ],
+     "font": "Inter",
+     "style": "Semibold"
+    },
+    {
+     "node": "Line2",
+     "input": "Size",
+     "value": 0.07,
+     "center": [
+      0.5,
+      0.445
+     ],
+     "font": null,
+     "style": null
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "01914c05228f90507026c35ef657b2f2f86d88eaa5419db1b82ae498a1a7fff9",
+   "folders": [
+    "05. SaaS Scenes"
+   ],
+   "copy": "presets/Glyph_Launch_WordRiseStar.setting"
+  },
+  {
+   "id": "Glyph_Bold_FlatGreenWord",
+   "folder": "06. Kinetic Type",
+   "root": "Ria_Bold_FlatGreenWord",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "FlG",
+     "input": "StyledText",
+     "default": "Steady."
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "FlG",
+     "input": "UserSize",
+     "value": 0.135,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "aeb99532c9e491017da45d5fbdb5bc3646ebfebbe5142b2a1e7552df8809e469",
+   "folders": [
+    "06. Kinetic Type"
+   ],
+   "copy": "presets/Glyph_Bold_FlatGreenWord.setting"
+  },
+  {
+   "id": "Glyph_Bold_FlatOrangeLine",
+   "folder": "06. Kinetic Type",
+   "root": "Ria_Bold_FlatOrangeLine",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Fl1T",
+     "input": "StyledText",
+     "default": "Small choices,"
+    },
+    {
+     "node": "Fl2T",
+     "input": "StyledText",
+     "default": "bigger wins."
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Fl1T",
+     "input": "UserSize",
+     "value": 0.055,
+     "center": [
+      0.5,
+      0.54
+     ],
+     "font": "Montserrat",
+     "style": "Bold"
+    },
+    {
+     "node": "Fl2T",
+     "input": "UserSize",
+     "value": 0.055,
+     "center": [
+      0.5,
+      0.46
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "5bda9910eea879c95df11eaeec3813d9c430c55fcc35e3978c1d30566c9d4858",
+   "folders": [
+    "06. Kinetic Type"
+   ],
+   "copy": "presets/Glyph_Bold_FlatOrangeLine.setting"
+  },
+  {
+   "id": "Glyph_Bold_FlatTwoLineSmall",
+   "folder": "06. Kinetic Type",
+   "root": "Ria_Bold_FlatTwoLineSmall",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Sk0T",
+     "input": "StyledText",
+     "default": "Quiet"
+    },
+    {
+     "node": "Sk1T",
+     "input": "StyledText",
+     "default": "work,"
+    },
+    {
+     "node": "Sk2T",
+     "input": "StyledText",
+     "default": "loud"
+    },
+    {
+     "node": "Sk3T",
+     "input": "StyledText",
+     "default": "results."
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Sk0T",
+     "input": "Size",
+     "value": 0.044,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk1T",
+     "input": "Size",
+     "value": 0.044,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk2T",
+     "input": "Size",
+     "value": 0.04675,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk3T",
+     "input": "Size",
+     "value": 0.05225,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "3a6415b030aa1f5d2ee030d40de51fed98f5f430b90cb7a51c2dbe393faf7dac",
+   "folders": [
+    "06. Kinetic Type"
+   ],
+   "copy": "presets/Glyph_Bold_FlatTwoLineSmall.setting"
+  },
+  {
+   "id": "Glyph_Bold_StackBoldClimax",
+   "folder": "06. Kinetic Type",
+   "root": "Ria_Bold_StackBoldClimax",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Sk0T",
+     "input": "StyledText",
+     "default": "Go"
+    },
+    {
+     "node": "Sk1T",
+     "input": "StyledText",
+     "default": "LOUD"
+    },
+    {
+     "node": "Sk2T",
+     "input": "StyledText",
+     "default": "or"
+    },
+    {
+     "node": "Sk3T",
+     "input": "StyledText",
+     "default": "go"
+    },
+    {
+     "node": "Sk4T",
+     "input": "StyledText",
+     "default": "HOME."
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Sk0T",
+     "input": "Size",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk1T",
+     "input": "Size",
+     "value": 0.152,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk2T",
+     "input": "Size",
+     "value": 0.08075,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk3T",
+     "input": "Size",
+     "value": 0.08075,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk4T",
+     "input": "Size",
+     "value": 0.171,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "0c92f956290cc4185afc6bd7e4b8a3e35ab005c5765bc25e62736254473e686a",
+   "folders": [
+    "06. Kinetic Type"
+   ],
+   "copy": "presets/Glyph_Bold_StackBoldClimax.setting"
+  },
+  {
+   "id": "Glyph_Bounce_Text",
+   "folder": "06. Kinetic Type",
+   "root": "Glyph_Bounce_Text",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Text1",
+     "input": "StyledText",
+     "default": "JUMP IN"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "Size",
+     "value": 0.1,
+     "center": [
+      0.500801364297984,
+      0.504548370748959
+     ],
+     "font": "Roboto",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 0.316666667,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "a9d9c6d4390c175f0e601d7edf01824992b98463cc511cc3f269f7c1057dd194",
+   "folders": [
+    "06. Kinetic Type"
+   ],
+   "copy": "presets/Glyph_Bounce_Text.setting"
+  },
+  {
+   "id": "Glyph_Bounce_Text_Soft",
+   "folder": "06. Kinetic Type",
+   "root": "Glyph_Bounce_Text_Soft",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Text1",
+     "input": "StyledText",
+     "default": "JUMP IN"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "Size",
+     "value": 0.1,
+     "center": [
+      0.500801364297984,
+      0.504548370748959
+     ],
+     "font": "Roboto",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 0.316666667,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "c1a5e901af3ab527db83f7501ce08ef67f8a3d1feb85f8a688c2784f3c8dd43c",
+   "folders": [
+    "06. Kinetic Type"
+   ],
+   "copy": "presets/Glyph_Bounce_Text_Soft.setting"
+  },
+  {
+   "id": "Glyph_Bounce_Typography",
+   "folder": "06. Kinetic Type",
+   "root": "Glyph_Bounce_Typography",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Text1",
+     "input": "StyledText",
+     "default": "KEEP"
+    },
+    {
+     "node": "Text2",
+     "input": "StyledText",
+     "default": "IT"
+    },
+    {
+     "node": "Text3",
+     "input": "StyledText",
+     "default": "BOUNCING"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "Size",
+     "value": 0.1,
+     "center": [
+      0.500801364297984,
+      0.504548370748959
+     ],
+     "font": "Roboto",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 0.316666667,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "34ccd5c34e8911310bccd0e3009e3472b3a5cf9ac582c2349ec81dc40a4d371f",
+   "folders": [
+    "06. Kinetic Type"
+   ],
+   "copy": "presets/Glyph_Bounce_Typography.setting"
+  },
+  {
+   "id": "Glyph_Bounce_Typography_Soft",
+   "folder": "06. Kinetic Type",
+   "root": "Glyph_Bounce_Typography_Soft",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Text1",
+     "input": "StyledText",
+     "default": "KEEP"
+    },
+    {
+     "node": "Text2",
+     "input": "StyledText",
+     "default": "IT"
+    },
+    {
+     "node": "Text3",
+     "input": "StyledText",
+     "default": "BOUNCING"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "Size",
+     "value": 0.1,
+     "center": [
+      0.500801364297984,
+      0.504548370748959
+     ],
+     "font": "Roboto",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 0.316666667,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "8b989096ab03a4c5920f804cd27fc5fa022e6c03d3c8fc09c0741ab028fd2d9a",
+   "folders": [
+    "06. Kinetic Type"
+   ],
+   "copy": "presets/Glyph_Bounce_Typography_Soft.setting"
+  },
+  {
+   "id": "Glyph_Melt_LiquidText",
+   "folder": "06. Kinetic Type",
+   "root": "Glyph_Melt_LiquidText",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "LiquidT",
+     "input": "StyledText",
+     "default": "Liquid Text"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "LiquidT",
+     "input": "UserSize",
+     "value": 0.135,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "duration",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "543da1e8195ae632c7e684436e8c45dd06ec1c90da32b124e4d11db368b02047",
+   "folders": [
+    "06. Kinetic Type"
+   ],
+   "copy": "presets/Glyph_Melt_LiquidText.setting"
+  },
+  {
+   "id": "Glyph_Melt_LiquidText_Premium",
+   "folder": "06. Kinetic Type",
+   "root": "Glyph_Melt_LiquidText_Premium",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "LiquidT",
+     "input": "StyledText",
+     "default": "Liquid Text"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "LiquidT",
+     "input": "UserSize",
+     "value": 0.135,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "duration",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "6056dc752efed8cf8d65ef202fdb9fb0571a6dc59fdeb4d8f8629b74481c88f7",
+   "folders": [
+    "06. Kinetic Type"
+   ],
+   "copy": "presets/Glyph_Melt_LiquidText_Premium.setting"
+  },
+  {
+   "id": "Glyph_Melt_MorphWord",
+   "folder": "06. Kinetic Type",
+   "root": "Glyph_Melt_MorphWord",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "MorphT",
+     "input": "StyledText",
+     "default": "MORPH"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "MorphT",
+     "input": "UserSize",
+     "value": 0.2,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "duration",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "0249ca27a93ee4c6079f4ecad4fd60426e8e119e53fe691b5be5dd8f077675f0",
+   "folders": [
+    "06. Kinetic Type"
+   ],
+   "copy": "presets/Glyph_Melt_MorphWord.setting"
+  },
+  {
+   "id": "Glyph_Melt_MorphWord_Premium",
+   "folder": "06. Kinetic Type",
+   "root": "Glyph_Melt_MorphWord_Premium",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "MorphT",
+     "input": "StyledText",
+     "default": "MORPH"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "MorphT",
+     "input": "UserSize",
+     "value": 0.2,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "duration",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "b6856f180307b61ccc7891f274937c548bafc75c0f221e7ee354d1b74f6ad165",
+   "folders": [
+    "06. Kinetic Type"
+   ],
+   "copy": "presets/Glyph_Melt_MorphWord_Premium.setting"
+  },
+  {
+   "id": "Glyph_Melt_MorphWord_Yellow",
+   "folder": "06. Kinetic Type",
+   "root": "Glyph_Melt_MorphWord_Yellow",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "MorphT",
+     "input": "StyledText",
+     "default": "MORPH"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "MorphT",
+     "input": "UserSize",
+     "value": 0.2,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "duration",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "b43a4e18fbfa793a609c5533326aad189debb04ed59be32c56a97082abba7a87",
+   "folders": [
+    "06. Kinetic Type"
+   ],
+   "copy": "presets/Glyph_Melt_MorphWord_Yellow.setting"
+  },
+  {
+   "id": "Glyph_Melt_MorphWord_Yellow_Premium",
+   "folder": "06. Kinetic Type",
+   "root": "Glyph_Melt_MorphWord_Yellow_Premium",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "MorphT",
+     "input": "StyledText",
+     "default": "MORPH"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "MorphT",
+     "input": "UserSize",
+     "value": 0.2,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "duration",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "135fb7ae2fad27f8e60a17ed3f60afaf6aa2ee6e0f88dba2991dce69df4c06c3",
+   "folders": [
+    "06. Kinetic Type"
+   ],
+   "copy": "presets/Glyph_Melt_MorphWord_Yellow_Premium.setting"
+  },
+  {
+   "id": "Glyph_Melt_ResolveIn",
+   "folder": "06. Kinetic Type",
+   "root": "Glyph_Melt_ResolveIn",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "MeltInT",
+     "input": "StyledText",
+     "default": "Melt In"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "MeltInT",
+     "input": "UserSize",
+     "value": 0.2,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "925b156bb751778ee589c7049eae9585e1adf36b64512a6e947edcdfd46a13bd",
+   "folders": [
+    "06. Kinetic Type"
+   ],
+   "copy": "presets/Glyph_Melt_ResolveIn.setting"
+  },
+  {
+   "id": "Glyph_Mix_CapsSpread",
+   "folder": "06. Kinetic Type",
+   "root": "Glyph_Mix_CapsSpread",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "AT",
+     "input": "StyledText",
+     "default": "SHORTFORM"
+    },
+    {
+     "node": "BT",
+     "input": "StyledText",
+     "default": "IS"
+    },
+    {
+     "node": "CT",
+     "input": "StyledText",
+     "default": "NOT"
+    },
+    {
+     "node": "DT",
+     "input": "StyledText",
+     "default": "HARD"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "AT",
+     "input": "Size",
+     "value": 0.055,
+     "center": [
+      0.329419,
+      0.545
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "BT",
+     "input": "Size",
+     "value": 0.055,
+     "center": [
+      0.670581,
+      0.545
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "CT",
+     "input": "Size",
+     "value": 0.055,
+     "center": [
+      0.329419,
+      0.46665
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "DT",
+     "input": "Size",
+     "value": 0.055,
+     "center": [
+      0.670581,
+      0.46665
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "f39733faebcbd2c1b2655121c71b5cf29fb347e85f8ed224344297c3051eb82f",
+   "folders": [
+    "06. Kinetic Type"
+   ],
+   "copy": "presets/Glyph_Mix_CapsSpread.setting"
+  },
+  {
+   "id": "Glyph_Mix_SmallBigStack_Yellow",
+   "folder": "06. Kinetic Type",
+   "root": "Glyph_Mix_SmallBigStack_Yellow",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "AT",
+     "input": "StyledText",
+     "default": "sometimes"
+    },
+    {
+     "node": "BT",
+     "input": "StyledText",
+     "default": "is the"
+    },
+    {
+     "node": "CT",
+     "input": "StyledText",
+     "default": "this"
+    },
+    {
+     "node": "DT",
+     "input": "StyledText",
+     "default": "best way"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "AT",
+     "input": "Size",
+     "value": 0.055,
+     "center": [
+      0.488043,
+      0.627
+     ],
+     "font": "Montserrat",
+     "style": "Bold"
+    },
+    {
+     "node": "BT",
+     "input": "Size",
+     "value": 0.055,
+     "center": [
+      0.488043,
+      0.55265
+     ],
+     "font": "Montserrat",
+     "style": "Bold"
+    },
+    {
+     "node": "CT",
+     "input": "Size",
+     "value": 0.135,
+     "center": [
+      0.500043,
+      0.597745
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "DT",
+     "input": "Size",
+     "value": 0.135,
+     "center": [
+      0.294945,
+      0.43142
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "886b4580b5520aaa51e5e9f72e8ce276550fe5f20b7d466ff169697e606de3c4",
+   "folders": [
+    "06. Kinetic Type"
+   ],
+   "copy": "presets/Glyph_Mix_SmallBigStack_Yellow.setting"
+  },
+  {
+   "id": "Glyph_Scribble_OneWordWhite",
+   "folder": "06. Kinetic Type",
+   "root": "Ria_Scribble_OneWordWhite",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Word1T",
+     "input": "StyledText",
+     "default": "SCRIBBLE"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Word1T",
+     "input": "UserSize",
+     "value": 0.29,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Kalam",
+     "style": "Bold"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "cd51cf722e85759858a12b46065cd4bf288b3abc87f6e04c0c57e210cc03b651",
+   "folders": [
+    "06. Kinetic Type"
+   ],
+   "copy": "presets/Glyph_Scribble_OneWordWhite.setting"
+  },
+  {
+   "id": "Glyph_Lyrics_PutLyrics",
+   "folder": "07. New",
+   "root": "Glyph_Lyrics_PutLyrics",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "PLTop",
+     "input": "StyledText",
+     "default": "MAKE"
+    },
+    {
+     "node": "PLBot",
+     "input": "StyledText",
+     "default": "MOVE"
+    },
+    {
+     "node": "PLFollow",
+     "input": "Text",
+     "default": "WORDS"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "PLTop",
+     "input": "Size",
+     "value": 0.13,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Black Italic"
+    },
+    {
+     "node": "PLBot",
+     "input": "Size",
+     "value": 0.13,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Black Italic"
+    },
+    {
+     "node": "PLMid",
+     "input": "Size",
+     "value": 0.26,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Bebas Neue",
+     "style": "Bold"
+    }
+   ],
+   "timing": "duration",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "fce7daa8a3805647653a1516699264fd2e329eeb50bcc99e1fd5aba6e95aed8e",
+   "folders": [
+    "07. New",
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Lyrics_PutLyrics.setting"
+  },
+  {
+   "id": "Glyph_Sentence_AngledChaosToClarity",
+   "folder": "07. Sentences",
+   "root": "Glyph_Sentence_AngledChaosToClarity",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Sk0T",
+     "input": "StyledText",
+     "default": "Chaos"
+    },
+    {
+     "node": "Sk1T",
+     "input": "StyledText",
+     "default": "becomes"
+    },
+    {
+     "node": "Sk2T",
+     "input": "StyledText",
+     "default": "CLARITY."
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Sk0T",
+     "input": "UserSize",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk1T",
+     "input": "UserSize",
+     "value": 0.0855,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk2T",
+     "input": "UserSize",
+     "value": 0.1235,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Bebas Neue",
+     "style": "Bold"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "a17098ceb2aeceb510e630c3dfea9ae9707721a2a5df07ed2ea75a3c30fc6042",
+   "folders": [
+    "07. Sentences"
+   ],
+   "copy": "presets/Glyph_Sentence_AngledChaosToClarity.setting"
+  },
+  {
+   "id": "Glyph_Sentence_AngledClimaxRot",
+   "folder": "07. Sentences",
+   "root": "Glyph_Sentence_AngledClimaxRot",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Sk0T",
+     "input": "StyledText",
+     "default": "Everything"
+    },
+    {
+     "node": "Sk1T",
+     "input": "StyledText",
+     "default": "leans"
+    },
+    {
+     "node": "Sk2T",
+     "input": "StyledText",
+     "default": "until"
+    },
+    {
+     "node": "Sk3T",
+     "input": "StyledText",
+     "default": "IMPACT."
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Sk0T",
+     "input": "Size",
+     "value": 0.0855,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk1T",
+     "input": "Size",
+     "value": 0.0855,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk2T",
+     "input": "Size",
+     "value": 0.076,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk3T",
+     "input": "Size",
+     "value": 0.1235,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Bebas Neue",
+     "style": "Bold"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "94347d0ee2f0208677c5161c5c33016061319abd1e8572224dc682faf36d1da6",
+   "folders": [
+    "07. Sentences"
+   ],
+   "copy": "presets/Glyph_Sentence_AngledClimaxRot.setting"
+  },
+  {
+   "id": "Glyph_Sentence_AngledTwoWord",
+   "folder": "07. Sentences",
+   "root": "Glyph_Sentence_AngledTwoWord",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Sk0T",
+     "input": "StyledText",
+     "default": "tilt"
+    },
+    {
+     "node": "Sk1T",
+     "input": "StyledText",
+     "default": "THE"
+    },
+    {
+     "node": "Sk2T",
+     "input": "StyledText",
+     "default": "AXIS"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Sk0T",
+     "input": "UserSize",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk1T",
+     "input": "UserSize",
+     "value": 0.09025,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk2T",
+     "input": "UserSize",
+     "value": 0.1235,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Bebas Neue",
+     "style": "Bold"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "75f4ab167400ef8cc1215eb3202f79149ffe602024546d56e9c1122966038eb9",
+   "folders": [
+    "07. Sentences"
+   ],
+   "copy": "presets/Glyph_Sentence_AngledTwoWord.setting"
+  },
+  {
+   "id": "Glyph_Sentence_ClimaxLast",
+   "folder": "07. Sentences",
+   "root": "Glyph_Sentence_ClimaxLast",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Sk0T",
+     "input": "StyledText",
+     "default": "When"
+    },
+    {
+     "node": "Sk1T",
+     "input": "StyledText",
+     "default": "your"
+    },
+    {
+     "node": "Sk2T",
+     "input": "StyledText",
+     "default": "plan"
+    },
+    {
+     "node": "Sk3T",
+     "input": "StyledText",
+     "default": "still"
+    },
+    {
+     "node": "Sk4T",
+     "input": "StyledText",
+     "default": "needs"
+    },
+    {
+     "node": "Sk5T",
+     "input": "StyledText",
+     "default": "PROOF."
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Sk0T",
+     "input": "Size",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk1T",
+     "input": "Size",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk2T",
+     "input": "Size",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk3T",
+     "input": "Size",
+     "value": 0.0855,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk4T",
+     "input": "Size",
+     "value": 0.0855,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk5T",
+     "input": "Size",
+     "value": 0.13775,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Bebas Neue",
+     "style": "Bold"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "1ac7e6870165ed778e2829fed8b9aa1106b22180e89a803f9a43f6244a7a03a6",
+   "folders": [
+    "07. Sentences"
+   ],
+   "copy": "presets/Glyph_Sentence_ClimaxLast.setting"
+  },
+  {
+   "id": "Glyph_Sentence_EditorialReadTheRoom",
+   "folder": "07. Sentences",
+   "root": "Glyph_Sentence_EditorialReadTheRoom",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Sk0T",
+     "input": "StyledText",
+     "default": "Sometimes"
+    },
+    {
+     "node": "Sk1T",
+     "input": "StyledText",
+     "default": "the"
+    },
+    {
+     "node": "Sk2T",
+     "input": "StyledText",
+     "default": "loudest"
+    },
+    {
+     "node": "Sk3T",
+     "input": "StyledText",
+     "default": "room"
+    },
+    {
+     "node": "Sk4T",
+     "input": "StyledText",
+     "default": "says"
+    },
+    {
+     "node": "Sk5T",
+     "input": "StyledText",
+     "default": "NOTHING."
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Sk0T",
+     "input": "Size",
+     "value": 0.0855,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Playfair Display",
+     "style": "Regular"
+    },
+    {
+     "node": "Sk1T",
+     "input": "Size",
+     "value": 0.08075,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Playfair Display",
+     "style": "Regular"
+    },
+    {
+     "node": "Sk2T",
+     "input": "Size",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Playfair Display",
+     "style": "Regular"
+    },
+    {
+     "node": "Sk3T",
+     "input": "Size",
+     "value": 0.09025,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Playfair Display",
+     "style": "Regular"
+    },
+    {
+     "node": "Sk4T",
+     "input": "Size",
+     "value": 0.08075,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Playfair Display",
+     "style": "Regular"
+    },
+    {
+     "node": "Sk5T",
+     "input": "Size",
+     "value": 0.1235,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Playfair Display",
+     "style": "Regular"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "b8efa368005b53f24c99d42f463f593bef4624ba40e6760b5ca9f52b01d1b428",
+   "folders": [
+    "07. Sentences"
+   ],
+   "copy": "presets/Glyph_Sentence_EditorialReadTheRoom.setting"
+  },
+  {
+   "id": "Glyph_Sentence_FiveLine",
+   "folder": "07. Sentences",
+   "root": "Glyph_Sentence_FiveLine",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Sk0T",
+     "input": "StyledText",
+     "default": "Not"
+    },
+    {
+     "node": "Sk1T",
+     "input": "StyledText",
+     "default": "every"
+    },
+    {
+     "node": "Sk2T",
+     "input": "StyledText",
+     "default": "idea"
+    },
+    {
+     "node": "Sk3T",
+     "input": "StyledText",
+     "default": "survives"
+    },
+    {
+     "node": "Sk4T",
+     "input": "StyledText",
+     "default": "first"
+    },
+    {
+     "node": "Sk5T",
+     "input": "StyledText",
+     "default": "contact"
+    },
+    {
+     "node": "Sk6T",
+     "input": "StyledText",
+     "default": "with"
+    },
+    {
+     "node": "Sk7T",
+     "input": "StyledText",
+     "default": "reality."
+    },
+    {
+     "node": "Sk8T",
+     "input": "StyledText",
+     "default": "SHIP"
+    },
+    {
+     "node": "Sk9T",
+     "input": "StyledText",
+     "default": "anyway."
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Sk0T",
+     "input": "Size",
+     "value": 0.0855,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk1T",
+     "input": "Size",
+     "value": 0.0855,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk2T",
+     "input": "Size",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk3T",
+     "input": "Size",
+     "value": 0.0855,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk4T",
+     "input": "Size",
+     "value": 0.09025,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk5T",
+     "input": "Size",
+     "value": 0.09025,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk6T",
+     "input": "Size",
+     "value": 0.0855,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk7T",
+     "input": "Size",
+     "value": 0.09025,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk8T",
+     "input": "Size",
+     "value": 0.13775,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Bebas Neue",
+     "style": "Bold"
+    },
+    {
+     "node": "Sk9T",
+     "input": "Size",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "473f796cfe062446754a7721f1569a6e34e60d3ef4dfcdaf98f74e6974b45348",
+   "folders": [
+    "07. Sentences"
+   ],
+   "copy": "presets/Glyph_Sentence_FiveLine.setting"
+  },
+  {
+   "id": "Glyph_Sentence_GoNow",
+   "folder": "07. Sentences",
+   "root": "Glyph_Sentence_GoNow",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Sk0T",
+     "input": "StyledText",
+     "default": "GO"
+    },
+    {
+     "node": "Sk1T",
+     "input": "StyledText",
+     "default": "NOW."
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Sk0T",
+     "input": "UserSize",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk1T",
+     "input": "UserSize",
+     "value": 0.13775,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Bebas Neue",
+     "style": "Bold"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "a016b74aa508c5e1f4e08ef8dea26b9afb84f6111fc972d37af66454a1c1861c",
+   "folders": [
+    "07. Sentences"
+   ],
+   "copy": "presets/Glyph_Sentence_GoNow.setting"
+  },
+  {
+   "id": "Glyph_Sentence_IdeasAreCheapExecution",
+   "folder": "07. Sentences",
+   "root": "Glyph_Sentence_IdeasAreCheapExecution",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Sk0T",
+     "input": "StyledText",
+     "default": "Ideas"
+    },
+    {
+     "node": "Sk1T",
+     "input": "StyledText",
+     "default": "are"
+    },
+    {
+     "node": "Sk2T",
+     "input": "StyledText",
+     "default": "cheap."
+    },
+    {
+     "node": "Sk3T",
+     "input": "StyledText",
+     "default": "EXECUTION"
+    },
+    {
+     "node": "Sk4T",
+     "input": "StyledText",
+     "default": "isn't."
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Sk0T",
+     "input": "Size",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk1T",
+     "input": "Size",
+     "value": 0.0855,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk2T",
+     "input": "Size",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk3T",
+     "input": "Size",
+     "value": 0.13775,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Bebas Neue",
+     "style": "Bold"
+    },
+    {
+     "node": "Sk4T",
+     "input": "Size",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "5a5542e17ddf08ab34a2cb0fde429fa0341493033a70f24de0a149ce010d3ac5",
+   "folders": [
+    "07. Sentences"
+   ],
+   "copy": "presets/Glyph_Sentence_IdeasAreCheapExecution.setting"
+  },
+  {
+   "id": "Glyph_Sentence_Mono",
+   "folder": "07. Sentences",
+   "root": "Glyph_Sentence_Mono",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Sk0T",
+     "input": "StyledText",
+     "default": "status:"
+    },
+    {
+     "node": "Sk1T",
+     "input": "StyledText",
+     "default": "SHIPPED."
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Sk0T",
+     "input": "Size",
+     "value": 0.08075,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Consolas",
+     "style": "Regular"
+    },
+    {
+     "node": "Sk1T",
+     "input": "Size",
+     "value": 0.13775,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Bebas Neue",
+     "style": "Bold"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "cf5b77c5816a604f7017e6aac0e52c7c856ab87fb27b48e978a4557310d60654",
+   "folders": [
+    "07. Sentences"
+   ],
+   "copy": "presets/Glyph_Sentence_Mono.setting"
+  },
+  {
+   "id": "Glyph_Sentence_Rotated",
+   "folder": "07. Sentences",
+   "root": "Glyph_Sentence_Rotated",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Sk0T",
+     "input": "StyledText",
+     "default": "Nothing"
+    },
+    {
+     "node": "Sk1T",
+     "input": "StyledText",
+     "default": "about"
+    },
+    {
+     "node": "Sk2T",
+     "input": "StyledText",
+     "default": "this"
+    },
+    {
+     "node": "Sk3T",
+     "input": "StyledText",
+     "default": "is"
+    },
+    {
+     "node": "Sk4T",
+     "input": "StyledText",
+     "default": "an"
+    },
+    {
+     "node": "Sk5T",
+     "input": "StyledText",
+     "default": "ACCIDENT."
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Sk0T",
+     "input": "Size",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk1T",
+     "input": "Size",
+     "value": 0.0855,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk2T",
+     "input": "Size",
+     "value": 0.09025,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk3T",
+     "input": "Size",
+     "value": 0.08075,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk4T",
+     "input": "Size",
+     "value": 0.08075,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk5T",
+     "input": "Size",
+     "value": 0.12825,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Bebas Neue",
+     "style": "Bold"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "7d4445d98529ad3cea68963119451c0123d690c65deaa8c90095bdff5cd9aacd",
+   "folders": [
+    "07. Sentences"
+   ],
+   "copy": "presets/Glyph_Sentence_Rotated.setting"
+  },
+  {
+   "id": "Glyph_Sentence_ShortPunch",
+   "folder": "07. Sentences",
+   "root": "Glyph_Sentence_ShortPunch",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Sk0T",
+     "input": "StyledText",
+     "default": "No"
+    },
+    {
+     "node": "Sk1T",
+     "input": "StyledText",
+     "default": "excuses."
+    },
+    {
+     "node": "Sk2T",
+     "input": "StyledText",
+     "default": "JUST RESULTS."
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Sk0T",
+     "input": "Size",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk1T",
+     "input": "Size",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk2T",
+     "input": "Size",
+     "value": 0.12825,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Bebas Neue",
+     "style": "Bold"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "eb98f2e1153083ac670d727eab5ddf0e758c424fb8ae00fef9015b9e4d1638dd",
+   "folders": [
+    "07. Sentences"
+   ],
+   "copy": "presets/Glyph_Sentence_ShortPunch.setting"
+  },
+  {
+   "id": "Glyph_Sentence_StatOpen",
+   "folder": "07. Sentences",
+   "root": "Glyph_Sentence_StatOpen",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Sk0T",
+     "input": "StyledText",
+     "default": "9"
+    },
+    {
+     "node": "Sk1T",
+     "input": "StyledText",
+     "default": "out"
+    },
+    {
+     "node": "Sk2T",
+     "input": "StyledText",
+     "default": "of"
+    },
+    {
+     "node": "Sk3T",
+     "input": "StyledText",
+     "default": "10"
+    },
+    {
+     "node": "Sk4T",
+     "input": "StyledText",
+     "default": "teams"
+    },
+    {
+     "node": "Sk5T",
+     "input": "StyledText",
+     "default": "skip"
+    },
+    {
+     "node": "Sk6T",
+     "input": "StyledText",
+     "default": "this"
+    },
+    {
+     "node": "Sk7T",
+     "input": "StyledText",
+     "default": "step."
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Sk0T",
+     "input": "Size",
+     "value": 0.12825,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Bebas Neue",
+     "style": "Bold"
+    },
+    {
+     "node": "Sk1T",
+     "input": "Size",
+     "value": 0.0855,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk2T",
+     "input": "Size",
+     "value": 0.076,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk3T",
+     "input": "Size",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk4T",
+     "input": "Size",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk5T",
+     "input": "Size",
+     "value": 0.09025,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk6T",
+     "input": "Size",
+     "value": 0.09025,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk7T",
+     "input": "Size",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "5a0d460bf919b36f5f0170d157d735f3763f99802ad2165fc8a0d0d94a2ad312",
+   "folders": [
+    "07. Sentences"
+   ],
+   "copy": "presets/Glyph_Sentence_StatOpen.setting"
+  },
+  {
+   "id": "Glyph_Sentence_StopScrollingStart",
+   "folder": "07. Sentences",
+   "root": "Glyph_Sentence_StopScrollingStart",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "Sk0T",
+     "input": "StyledText",
+     "default": "Stop"
+    },
+    {
+     "node": "Sk1T",
+     "input": "StyledText",
+     "default": "scrolling."
+    },
+    {
+     "node": "Sk2T",
+     "input": "StyledText",
+     "default": "START BUILDING."
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Sk0T",
+     "input": "Size",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk1T",
+     "input": "Size",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Montserrat",
+     "style": "Black"
+    },
+    {
+     "node": "Sk2T",
+     "input": "Size",
+     "value": 0.1235,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Bebas Neue",
+     "style": "Bold"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "c74cea41abebd74a834556a3f43c26e347cff211f4ac39602c4485df83725bcd",
+   "folders": [
+    "07. Sentences"
+   ],
+   "copy": "presets/Glyph_Sentence_StopScrollingStart.setting"
+  },
+  {
+   "id": "Box",
+   "folder": "Pointers",
+   "root": "Box",
+   "kind": "layout",
+   "slots": [],
+   "size_knobs": [],
+   "timing": "keyframes",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "d9da8bb1fe2017951fae9dcb01c3aefcdaaea67113a4922c80cc09d90d7fcad3",
+   "folders": [
+    "Pointers"
+   ],
+   "copy": "presets/Box.setting"
+  },
+  {
+   "id": "Cursor",
+   "folder": "Pointers",
+   "root": "Cursor",
+   "kind": "layout",
+   "slots": [],
+   "size_knobs": [],
+   "timing": "duration",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "18e05b7947e4e46fa56230684c915da94ebcdb78dde05a2caedcd9719e0ba1b1",
+   "folders": [
+    "Pointers"
+   ],
+   "copy": "presets/Cursor.setting"
+  },
+  {
+   "id": "Doted Circle",
+   "folder": "Pointers",
+   "root": "DotedCircle",
+   "kind": "layout",
+   "slots": [],
+   "size_knobs": [],
+   "timing": "keyframes",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "2773e9cab3306443bd6790f9f43be41edaf1095d7ca65926204d9a722f88212e",
+   "folders": [
+    "Pointers"
+   ],
+   "copy": "presets/Doted Circle.setting"
+  },
+  {
+   "id": "Highlight",
+   "folder": "Pointers",
+   "root": "Highlight",
+   "kind": "layout",
+   "slots": [],
+   "size_knobs": [],
+   "timing": "keyframes",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "3ba8ba0302b464ca277043a04cb64105469bca5c550e3cc845427ce92ebcc92e",
+   "folders": [
+    "Pointers"
+   ],
+   "copy": "presets/Highlight.setting"
+  },
+  {
+   "id": "Underline",
+   "folder": "Pointers",
+   "root": "Underline",
+   "kind": "layout",
+   "slots": [],
+   "size_knobs": [],
+   "timing": "keyframes",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "21aa40a5ba76371dc815cbae2a8075dfc6dedc46348015e1000bf7f00002c41a",
+   "folders": [
+    "Pointers"
+   ],
+   "copy": "presets/Underline.setting"
+  },
+  {
+   "id": "Glassy",
+   "folder": "Styled Text",
+   "root": "Glassy",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Text",
+     "input": "StyledText",
+     "default": "GLASSY"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text",
+     "input": "Size",
+     "value": 0.1772,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": false,
+   "reason": "",
+   "sha256": "2c24887355b2159608a6c869ed24dfa0a5e0ee54553fc53efeb6e93cb4626086",
+   "folders": [
+    "Styled Text"
+   ],
+   "copy": "presets/Glassy.setting"
+  },
+  {
+   "id": "Lightsaber",
+   "folder": "Styled Text",
+   "root": "Lightsaber",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Text1",
+     "input": "StyledText",
+     "default": "LIGHTSABER"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "Size",
+     "value": 0.1063,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "duration",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": false,
+   "reason": "",
+   "sha256": "906a5864c446b2b454898de1174a813ac7dc87fe6c8423e4fc495f09e7407427",
+   "folders": [
+    "Styled Text"
+   ],
+   "copy": "presets/Lightsaber.setting"
+  },
+  {
+   "id": "Liquid Text",
+   "folder": "Styled Text",
+   "root": "LiquidTextt",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Text1",
+     "input": "StyledText",
+     "default": "LIQUID"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "Size",
+     "value": 0.3661,
+     "center": null,
+     "font": "Poppins",
+     "style": "Black"
+    }
+   ],
+   "timing": "duration",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": false,
+   "reason": "",
+   "sha256": "fac910ec05ce4aacadb46a8fe89b5ac9022bcdb3bf8a9573a136ae820f3c9dde",
+   "folders": [
+    "Styled Text"
+   ],
+   "copy": "presets/Liquid Text.setting",
+   "source_sha256": "96aabf557b405770b5864d729b062143606dfd916f665df84d9912e74f375d87"
+  },
+  {
+   "id": "Modern Flicker",
+   "folder": "Styled Text",
+   "root": "ModernFlicker1",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "VIDEO EDITOR STUDIO"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Template",
+     "input": "Size",
+     "value": 0.0668,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 2.0,
+   "hindi_safe": false,
+   "excluded": false,
+   "reason": "",
+   "sha256": "f6a50ab18ca3f23442c61e3b171cb9fa3032f25b38fe631ff4ba68f845fb78c8",
+   "folders": [
+    "Styled Text"
+   ],
+   "copy": "presets/Modern Flicker.setting"
+  },
+  {
+   "id": "Neon",
+   "folder": "Styled Text",
+   "root": "Neon",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Text1",
+     "input": "StyledText",
+     "default": "NEON"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "Size",
+     "value": 0.2244,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Regular"
+    }
+   ],
+   "timing": "duration",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": false,
+   "reason": "",
+   "sha256": "242fd1bc2856c1d325ba411e084be4ff0af58392f382836e3a98b24b49816805",
+   "folders": [
+    "Styled Text"
+   ],
+   "copy": "presets/Neon.setting"
+  },
+  {
+   "id": "Plasma",
+   "folder": "Styled Text",
+   "root": "Plasma",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "PLASMA"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": false,
+   "reason": "",
+   "sha256": "1cfbdc5446078713172233be8faed6f8c3bf8f1647a54b104281dfa8a7986a6b",
+   "folders": [
+    "Styled Text"
+   ],
+   "copy": "presets/Plasma.setting"
+  },
+  {
+   "id": "RGB Text",
+   "folder": "Styled Text",
+   "root": "RGBText",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Text1",
+     "input": "StyledText",
+     "default": "THE\nSCIENCE\nSHOW"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "Size",
+     "value": 0.2,
+     "center": null,
+     "font": "Poppins",
+     "style": "Thin Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 60.0,
+   "hindi_safe": false,
+   "excluded": false,
+   "reason": "",
+   "sha256": "338d4998d23991ffb98f310e346a30c2c4d4acaae16833a8f29a2359e9f5fed9",
+   "folders": [
+    "Styled Text"
+   ],
+   "copy": "presets/RGB Text.setting"
+  },
+  {
+   "id": "Text Slice",
+   "folder": "Styled Text",
+   "root": "TextSlice",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Text1",
+     "input": "StyledText",
+     "default": "DAVINCI"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "Size",
+     "value": 0.25,
+     "center": null,
+     "font": "Poppins",
+     "style": "Black Italic"
+    }
+   ],
+   "timing": "duration",
+   "last_key_frame": 1.0,
+   "hindi_safe": false,
+   "excluded": false,
+   "reason": "",
+   "sha256": "8180d2c8e8d1ecaffb85f1dfc21e0d884cb2745c22b145b3580a41f74bb0ba69",
+   "folders": [
+    "Styled Text"
+   ],
+   "copy": "presets/Text Slice.setting",
+   "source_sha256": "a374171e8fb7f9be5df31fc0b8f43ef40c41589411a4102de7040847c233739b"
+  },
+  {
+   "id": "Glyph 01 - Character Rise",
+   "folder": "09. Curated Variations",
+   "root": "Svcharbycharup",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "MAKE IT MOVE"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.2087,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 6.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "d4697ebe9a86f3b7410dfe76b3411cdbdbd9ccbd96e1105b4526775b1c01e119",
+   "folders": [
+    "09. Curated Variations"
+   ],
+   "copy": "presets/Glyph 01 - Character Rise.setting",
+   "source_sha256": "f77aa5ed1e6cfaf2fc289c293e329d4e88729389362b86ef351f667a1c7c7041"
+  },
+  {
+   "id": "Glyph 02 - Character Drop",
+   "folder": "09. Curated Variations",
+   "root": "Svcharbychardown",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "BOLD IDEAS"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.2087,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 6.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "6807413873f20a084886dc1680dea04d7aaaf0d6476eb7ccb8bbf4ee88b96617",
+   "folders": [
+    "09. Curated Variations"
+   ],
+   "copy": "presets/Glyph 02 - Character Drop.setting",
+   "source_sha256": "2193e3fdc3e6797195b827ab04538016672bc6c244b5fe25767be292b477df9f"
+  },
+  {
+   "id": "Glyph 03 - Word Stagger",
+   "folder": "09. Curated Variations",
+   "root": "Svwordbyword",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "WORDS THAT LAND"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.1496,
+     "center": null,
+     "font": "Bebas Neue",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 6.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "ac5e48e21c47d448a5b0add5ec09d4a836aebfaf732b6c0f457b6a8ff74b8240",
+   "folders": [
+    "09. Curated Variations"
+   ],
+   "copy": "presets/Glyph 03 - Word Stagger.setting",
+   "source_sha256": "18ebc94edf723b212c52687cfd97d68f8638cc36090fa450c28efaa7be7ae11e"
+  },
+  {
+   "id": "Glyph 04 - Flicker Accent",
+   "folder": "09. Curated Variations",
+   "root": "SvFlicker",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "SIGNAL FOUND"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.21,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 18.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "29c963ab346f5d2e25f97048e82b8dff3f0d23676252f1fb2000b2e0f1e4d984",
+   "folders": [
+    "09. Curated Variations"
+   ],
+   "copy": "presets/Glyph 04 - Flicker Accent.setting",
+   "source_sha256": "b0c478ada587ef10c5588e5174553682743b52e1c2023268ba09d6a7c91e525d"
+  },
+  {
+   "id": "Glyph 05 - Word Sweep Right",
+   "folder": "09. Curated Variations",
+   "root": "SvwordbywordLtR",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "MOVE WITH PURPOSE"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.125,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 6.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "0846916417e0c6ea050033bdb92d280bbafc601078f8503c780a8992539f2231",
+   "folders": [
+    "09. Curated Variations"
+   ],
+   "copy": "presets/Glyph 05 - Word Sweep Right.setting",
+   "source_sha256": "6508520de9e60e11f5872e6268d04c3bd66a893a46cb5a66ee8fbf2ccdbc38d0"
+  },
+  {
+   "id": "Glyph 06 - Word Sweep Left",
+   "folder": "09. Curated Variations",
+   "root": "SvwordbywordRtL",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "MAKE IT CLEAR"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.1496,
+     "center": null,
+     "font": "Bebas Neue",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 6.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "a53e53d6591a47069420a88e987c2f1382ad1523bea258143fd87e7955994ff1",
+   "folders": [
+    "09. Curated Variations"
+   ],
+   "copy": "presets/Glyph 06 - Word Sweep Left.setting",
+   "source_sha256": "8dea40cc298839bcbda670f163d3220111670e687cb055c639bbae028f9f3b2a"
+  },
+  {
+   "id": "Glyph 07 - Character Bounce",
+   "folder": "09. Curated Variations",
+   "root": "SvCharBounce",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "FEEL THE BEAT"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.2087,
+     "center": null,
+     "font": "Bebas Neue",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 10.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "2a33c8fa0c3df79b3b2c2cadcb29c8f7a7eb732be6de78077958a0848c99495f",
+   "folders": [
+    "09. Curated Variations"
+   ],
+   "copy": "presets/Glyph 07 - Character Bounce.setting",
+   "source_sha256": "129e3c0a5098d25173e47a377259cd6bd3544b8e72e13684bb75105d2cb3fae2"
+  },
+  {
+   "id": "Glyph 08 - Tracking Slide",
+   "folder": "09. Curated Variations",
+   "root": "Trackingslide",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "FROM NOISE\nTO FOCUS"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "Size",
+     "value": 0.1614,
+     "center": null,
+     "font": "Open Sans",
+     "style": "Medium Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 117.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "4d4df7f754dd6487bc5087ed989a74afed0a12a6c161e07927d005f674155eef",
+   "folders": [
+    "09. Curated Variations"
+   ],
+   "copy": "presets/Glyph 08 - Tracking Slide.setting"
+  },
+  {
+   "id": "Glyph 09 - Paired Slide Right",
+   "folder": "09. Curated Variations",
+   "root": "SvLefttoRight",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "BUILD\nBETTER"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "Size",
+     "value": 0.2283,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 9.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "5fe1ced64a402a9384282904087cf448457f9f0b78448323ffe223aed6482c41",
+   "folders": [
+    "09. Curated Variations"
+   ],
+   "copy": "presets/Glyph 09 - Paired Slide Right.setting",
+   "source_sha256": "02c9e04ed98959105390a20a5446d635d0f2af26bee1ac0b1c14b63a7e149ca6"
+  },
+  {
+   "id": "Glyph 10 - Paired Slide Left",
+   "folder": "09. Curated Variations",
+   "root": "SvRighttoLeft",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "DESIGN\nIN MOTION"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "Size",
+     "value": 0.2283,
+     "center": null,
+     "font": "Bebas Neue",
+     "style": "Bold"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 9.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "e802864497e2c51cd981dc9e3dfc3ad392c0370c02d7b98b478776f37bb9db3e",
+   "folders": [
+    "09. Curated Variations"
+   ],
+   "copy": "presets/Glyph 10 - Paired Slide Left.setting",
+   "source_sha256": "825fde142cf4e389a03a6e7f442caef7f2e3677d87cc826395909e507883c08e"
+  },
+  {
+   "id": "Glyph 11 - Angle Reveal",
+   "folder": "09. Curated Variations",
+   "root": "SvDevinJatho2",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1_1",
+     "input": "Text",
+     "default": "TAKE THE ANGLE"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1_1",
+     "input": "UserSize",
+     "value": 0.1181,
+     "center": null,
+     "font": "Bebas Neue",
+     "style": "Regular"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 8.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "3a49a8320c576e706196a93d86fcf1296531fe41286e6ece5ae0393bc3e7927d",
+   "folders": [
+    "09. Curated Variations"
+   ],
+   "copy": "presets/Glyph 11 - Angle Reveal.setting",
+   "source_sha256": "35adfd60f90aadb5dd9f2295ea1598027509359fd63fd2d3fd8fb298e090c136"
+  },
+  {
+   "id": "Glyph 12 - Clean SaaS",
+   "folder": "09. Curated Variations",
+   "root": "SaaSTextPreset_03",
+   "kind": "layout",
+   "slots": [
+    {
+     "node": "text2",
+     "input": "StyledText",
+     "default": "IN"
+    },
+    {
+     "node": "text3",
+     "input": "StyledText",
+     "default": "MOTION"
+    },
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "MOTION"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "keyframes",
+   "last_key_frame": 79.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "60d4055e3cf8c90ee273b3a778b98493c948ab6551ffcc5d5204500673e8cecf",
+   "folders": [
+    "09. Curated Variations"
+   ],
+   "copy": "presets/Glyph 12 - Clean SaaS.setting"
+  },
+  {
+   "id": "Glyph_Flow_LineRotateSlide",
+   "folder": "10. Glyph Flow",
+   "root": "Glyph_Flow_LineRotateSlide",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Make Every Line\nFeel Alive"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "f054c6bb8f4687a993d26196ee3faa04b52c1b855b5dd0e219120881824af6a6",
+   "folders": [
+    "10. Glyph Flow"
+   ],
+   "copy": "presets/Glyph_Flow_LineRotateSlide.setting"
+  },
+  {
+   "id": "Glyph_Flow_LineSlideUp",
+   "folder": "10. Glyph Flow",
+   "root": "Glyph_Flow_LineSlideUp",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Your Animation\nIs Smooth"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "391a4bdff27e1f4bf4eb16e96ce2c23adec4f1509b7c88a6e47fe5690e8a9458",
+   "folders": [
+    "10. Glyph Flow"
+   ],
+   "copy": "presets/Glyph_Flow_LineSlideUp.setting"
+  },
+  {
+   "id": "Glyph_Flow_WordFade",
+   "folder": "10. Glyph Flow",
+   "root": "Glyph_Flow_WordFade",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Give Your Words Smoothness"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "6211a807d6f151e9c400bf371904203c28281d8faa0d191694df9c54ed829ba7",
+   "folders": [
+    "10. Glyph Flow"
+   ],
+   "copy": "presets/Glyph_Flow_WordFade.setting"
+  },
+  {
+   "id": "Glyph_Flow_WordRotateIn",
+   "folder": "10. Glyph Flow",
+   "root": "Glyph_Flow_WordRotateIn",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Let Your Words Spin"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "d61af5883e29b69222585b388d8889b0aaa40525c73249d7bb199fdc1ee7a1c5",
+   "folders": [
+    "10. Glyph Flow"
+   ],
+   "copy": "presets/Glyph_Flow_WordRotateIn.setting"
+  },
+  {
+   "id": "Glyph_Flow_WordSlideDown",
+   "folder": "10. Glyph Flow",
+   "root": "Glyph_Flow_WordSlideDown",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Your Word, Your Style"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "fd6ecc9fc1cc38e8097e5be006ba19a0490c906f49a7df72541846cd7b9a78f0",
+   "folders": [
+    "10. Glyph Flow"
+   ],
+   "copy": "presets/Glyph_Flow_WordSlideDown.setting"
+  },
+  {
+   "id": "Glyph_Flow_WordSlideLeft",
+   "folder": "10. Glyph Flow",
+   "root": "Glyph_Flow_WordSlideLeft",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Words That Look Cool"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "2628e8b38a0ab3ab01e6fbaa854e49cfca8ad6680f46a2b1292d8faeb8fc891f",
+   "folders": [
+    "10. Glyph Flow"
+   ],
+   "copy": "presets/Glyph_Flow_WordSlideLeft.setting"
+  },
+  {
+   "id": "Glyph_Flow_WordSlideRight",
+   "folder": "10. Glyph Flow",
+   "root": "Glyph_Flow_WordSlideRight",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Smooth Moves Only"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "724bbfba78086367da0cb0d4357213acfe414fe7750216043d33a79fb91c9149",
+   "folders": [
+    "10. Glyph Flow"
+   ],
+   "copy": "presets/Glyph_Flow_WordSlideRight.setting"
+  },
+  {
+   "id": "Glyph_Flow_WordSlideUp",
+   "folder": "10. Glyph Flow",
+   "root": "Glyph_Flow_WordSlideUp",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Make Your Words Dance"
+    }
+   ],
+   "size_knobs": [],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "d4430796f4795a77c85f09577964adab4c5c94c294a0cce47811396aa28152f2",
+   "folders": [
+    "10. Glyph Flow"
+   ],
+   "copy": "presets/Glyph_Flow_WordSlideUp.setting"
+  },
+  {
+   "id": "Glyph_Elegant_PairHorizontal",
+   "folder": "11. Check New",
+   "root": "Glyph_Elegant_PairHorizontal",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Side Glide"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.2087,
+     "center": null,
+     "font": "Playfair Display",
+     "style": "SemiBold Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 119.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "c6f5621553051851c5f7aef708902464a1902456d8937fbb36707f0f7e16d27c",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Elegant_PairHorizontal.setting"
+  },
+  {
+   "id": "Glyph_Elegant_PairVertical",
+   "folder": "11. Check New",
+   "root": "Glyph_Elegant_PairVertical",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Rise Drop"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.2087,
+     "center": null,
+     "font": "Playfair Display",
+     "style": "SemiBold Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 119.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "2bd3181befdffb24e6b22c5ae3ab61bb873c70c0b35f1b84da5acbcf4adac5c5",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Elegant_PairVertical.setting"
+  },
+  {
+   "id": "Glyph_Elegant_WordByWord",
+   "folder": "11. Check New",
+   "root": "Glyph_Elegant_WordByWord",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Words Appear"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.185,
+     "center": null,
+     "font": "Inter",
+     "style": "Medium Italic"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 119.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "73d629f7d1de34638925fd51265d5ba969e21f043a6178fc2bd2e49284a79bdb",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Elegant_WordByWord.setting"
+  },
+  {
+   "id": "Glyph_Flow_BlurStack",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_BlurStack",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Clear as day"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.105,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "e3a760f8425559e34d50bde245898812377b3f89f10e6b42a56c4ba8e4dfbec3",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_BlurStack.setting"
+  },
+  {
+   "id": "Glyph_Flow_BlurZoom",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_BlurZoom",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Rising star"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.114,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "0a1849cea5a9e8250d204828fcc9745f987fc51a8386bfa0728063a50d33966c",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_BlurZoom.setting"
+  },
+  {
+   "id": "Glyph_Flow_BlurZoomSpin",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_BlurZoomSpin",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Turn it up"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.126,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "5c69c3e19009ee3507661b226cd3ff605df9fbe7830a6ab1474dcba60c4a0764",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_BlurZoomSpin.setting"
+  },
+  {
+   "id": "Glyph_Flow_Breathe",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_Breathe",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Breathe"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.16,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "6a625f1ce120dd940a0d4d2037a9702a2ab8f172d22e55065c8fb39ea986def7",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_Breathe.setting"
+  },
+  {
+   "id": "Glyph_Flow_CountUp",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_CountUp",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "$#"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.16,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": true,
+   "reason": "not a text/caption preset",
+   "sha256": "e7b1654aeffaa39dcbafa961f570077f4d424959f492e73df00443c9533a6523",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_CountUp.setting"
+  },
+  {
+   "id": "Glyph_Flow_EchoTrail",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_EchoTrail",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Echo chamber"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.105,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "c90c0f0e3569d7e835dc79d08717c9646d6298931a35ababc63c23e1b1368f2b",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_EchoTrail.setting"
+  },
+  {
+   "id": "Glyph_Flow_FlipIn",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_FlipIn",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Flip side"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.14,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "259bbb8de6a9781bc8a911ce228e6c4b771a103007e20772215041c5c8be9abd",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_FlipIn.setting"
+  },
+  {
+   "id": "Glyph_Flow_FocusPull",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_FocusPull",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Focus"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.16,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "f1fb62aab30c6cbfe7fb483768ef9db5542d3b1e89c1e143517ff5cc44712c90",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_FocusPull.setting"
+  },
+  {
+   "id": "Glyph_Flow_LineByLine",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_LineByLine",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "First line\nSecond line"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.114,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "49791f24127ab658cf099912d75c6b237773e164543a2f162c340757137993a7",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_LineByLine.setting"
+  },
+  {
+   "id": "Glyph_Flow_LivePulse",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_LivePulse",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Pulse"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.16,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "cc100c5538c031b6ab3f1dc82b0bb7c3b366159d560bb1c6a932989f5cd140a6",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_LivePulse.setting"
+  },
+  {
+   "id": "Glyph_Flow_LiveRotate",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_LiveRotate",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Wobble"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.16,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "2e32ba0830508d38af186a98ac44991de38062f6d946d9de6240102ac21784c5",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_LiveRotate.setting"
+  },
+  {
+   "id": "Glyph_Flow_LiveShake",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_LiveShake",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Rumble"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.16,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "d5e04ecb09f79a0e2609cbd2516741e114b2f074dd85e6f60e38d5b41dae11fc",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_LiveShake.setting"
+  },
+  {
+   "id": "Glyph_Flow_LiveSway",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_LiveSway",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Float"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.16,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "b9728d0f39fcb4f94e6a0604ada0f164d9091a860763185c062f2a72cf8b0e4d",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_LiveSway.setting"
+  },
+  {
+   "id": "Glyph_Flow_SlideAqua",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_SlideAqua",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Cool water"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.126,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "f783ecad73f35bbf89ef13ad04a01ddfafa01560fdc7beff471e4ae1d6e315fe",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_SlideAqua.setting"
+  },
+  {
+   "id": "Glyph_Flow_SlideDiagonal",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_SlideDiagonal",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Glide on"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.157,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "9b8a284f7488bf54557a29829bd1e9c9694b2d137cd99b74ef11e53e83d58ad5",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_SlideDiagonal.setting"
+  },
+  {
+   "id": "Glyph_Flow_SlideEmerald",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_SlideEmerald",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Fresh green"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.114,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "e8e74e35924ff79902ad228c6806c4b2d05bba19d9fa986e98d95e6cb5a73e59",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_SlideEmerald.setting"
+  },
+  {
+   "id": "Glyph_Flow_SlideGold",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_SlideGold",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Pure gold"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.14,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "da631e74b9d6568d05bd446eb2aed806307060e5316b880c353d07c250f57b4c",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_SlideGold.setting"
+  },
+  {
+   "id": "Glyph_Flow_SnapBack",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_SnapBack",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Snap back"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.14,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "a3e3666e3343ab86737908f43ccca1ebaffe163b0d267565a5841175fe962ee8",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_SnapBack.setting"
+  },
+  {
+   "id": "Glyph_Flow_SoftSettle",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_SoftSettle",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Settle in"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.14,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "0616acdd5439087e62c69ef2518bdb9499b1eb8e187d3c14724142dcc81c614a",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_SoftSettle.setting"
+  },
+  {
+   "id": "Glyph_Flow_SpringPop",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_SpringPop",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Spring"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.16,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "88949443ab62cde63bdb33d2b53d98cd195aef853a4e092ace894ea9f4597f07",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_SpringPop.setting"
+  },
+  {
+   "id": "Glyph_Flow_StretchSnap",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_StretchSnap",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Stretch it"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.126,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "88dc2f9d7b3a2127134a7443a1d6095d244c336749fc9cbca788b41d1be93ff2",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_StretchSnap.setting"
+  },
+  {
+   "id": "Glyph_Flow_TypeOut",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_TypeOut",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Type it out"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.114,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "f60b84b9505ee261b7a49e6d77839d05faaf4b46d218df4c1b9ac905413add6b",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_TypeOut.setting"
+  },
+  {
+   "id": "Glyph_Flow_WordByWord",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_WordByWord",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "One word at a time"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.07,
+     "center": null,
+     "font": "Inter",
+     "style": "Bold"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "1d065c762fddbba23620ea75c26c4195b839f3b3945630fe13e27243e17d8f2b",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_WordByWord.setting"
+  },
+  {
+   "id": "Glyph_Flow_ZoomPop",
+   "folder": "11. Check New",
+   "root": "Glyph_Flow_ZoomPop",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Text",
+     "default": "Pop up"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "GlyphFlow1",
+     "input": "Size",
+     "value": 0.16,
+     "center": null,
+     "font": "Montserrat",
+     "style": "Black"
+    }
+   ],
+   "timing": "flow",
+   "last_key_frame": null,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "b9476c421ee11c7509c7e628ad44c780ebf1936b0f37bd45af16af5b7aeb8de1",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_Flow_ZoomPop.setting"
+  },
+  {
+   "id": "Glyph_ShineGreen_CircleSlide",
+   "folder": "11. Check New",
+   "root": "Glyph_ShineGreen_CircleSlide",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "SeqFollow",
+     "input": "Text",
+     "default": "Green light on repeat"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "SeqT",
+     "input": "Size",
+     "value": 0.135,
+     "center": [
+      0.5,
+      0.46
+     ],
+     "font": "Inter",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "3a56f3fc35f35848b3e7aa0fe31abc1461153699d875383c94f4aff0de6e7b66",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_ShineGreen_CircleSlide.setting"
+  },
+  {
+   "id": "Glyph_ShineGreen_FedUp",
+   "folder": "11. Check New",
+   "root": "Glyph_ShineGreen_FedUp",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "UpFollow",
+     "input": "Text",
+     "default": "Fed up of flat"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "UpT",
+     "input": "UserSize",
+     "value": 0.135,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Inter",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "6414bd500645b52f65783fb7857154877d943e1ba6fb2dd6a8b21b492c81790e",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_ShineGreen_FedUp.setting"
+  },
+  {
+   "id": "Glyph_ShineGreen_LineDrop",
+   "folder": "11. Check New",
+   "root": "Glyph_ShineGreen_LineDrop",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "LnXFollow",
+     "input": "Text",
+     "default": "Drop the shine"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "LnXT",
+     "input": "UserSize",
+     "value": 0.135,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Inter",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "e498bff3f6a25d9f544a5c2ce2e5abc3a2419bcfbe5e692fa581e5065ca6caff",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_ShineGreen_LineDrop.setting"
+  },
+  {
+   "id": "Glyph_ShineGreen_WordByWord",
+   "folder": "11. Check New",
+   "root": "GlyphWordRise",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "Follower1",
+     "input": "Text",
+     "default": "Let it shine bright"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "Text1",
+     "input": "UserSize",
+     "value": 0.1496,
+     "center": null,
+     "font": "Inter",
+     "style": "Black"
+    }
+   ],
+   "timing": "keyframes",
+   "last_key_frame": 6.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "8452a92a29fd4201200ed19790e7bfc789c600927977fc40ff001c5d8b68d909",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_ShineGreen_WordByWord.setting"
+  },
+  {
+   "id": "Glyph_ShineGreen_WordsThatLand",
+   "folder": "11. Check New",
+   "root": "Glyph_ShineGreen_WordsThatLand",
+   "kind": "word",
+   "slots": [
+    {
+     "node": "WLFollow",
+     "input": "Text",
+     "default": "GLOW RIGHT NOW"
+    }
+   ],
+   "size_knobs": [
+    {
+     "node": "WLT",
+     "input": "UserSize",
+     "value": 0.095,
+     "center": [
+      0.5,
+      0.5
+     ],
+     "font": "Inter",
+     "style": "Black"
+    }
+   ],
+   "timing": "global",
+   "last_key_frame": 1.0,
+   "hindi_safe": true,
+   "excluded": false,
+   "reason": "",
+   "sha256": "55144b9302bae1ca3a88759f83c5de66223dd9d77c5fffe28e17a74d7c641d7a",
+   "folders": [
+    "11. Check New"
+   ],
+   "copy": "presets/Glyph_ShineGreen_WordsThatLand.setting"
+  }
+ ]
+}

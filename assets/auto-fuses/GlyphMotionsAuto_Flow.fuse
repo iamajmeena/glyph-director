@@ -1,0 +1,1132 @@
+-- Auto isolated copy: original motion/shaping preserved; separate registration and safe numeric notifications.
+-- Glyph Flow — word/line text animation engine for Glyph Motions.
+-- Matches the timing, easing and layout measured in research/TYPEFLOW_REBUILD_PLAN.md
+-- (sections 2-3). Indic words (Hindi etc.) are shaped as whole words so matras and
+-- conjuncts join; RTL is not handled yet.
+-- v2 (staged 2026-10-22): Letter scope, ease modes, gradient fills, zoom / blur-in / stretch / 3D flip / spacing / echo,
+-- live motion loops and a counter mode, built from the TypeFlow-full demo measurements (research/plugins/typeflow_full/BUILD_SPEC.md).
+
+FuRegisterClass("GlyphFlowAuto", CT_Tool, {
+	REGS_Name = "Glyph Flow Auto",
+	REGS_Category = "Glyph Motions Auto",
+	REGS_OpIconString = "GFl",
+	REGS_OpDescription = "Glyph Motions word/line text animation engine.",
+	REG_NoObjMatCtrls = true,
+	REG_NoMotionBlurCtrls = true,
+	REG_OpNoMask = true,
+	REG_TimeVariant = true,
+})
+
+-- Slide directions: Up, Right, Down, Left (Custom uses the angle control).
+local DIRECTION_ANGLE = { [0] = 180, [1] = 270, [2] = 0, [3] = 90 }
+local CUSTOM_DIRECTION = 4
+local DEG = math.pi / 180
+
+------------------------------------------------------------------------------
+-- Controls
+------------------------------------------------------------------------------
+
+local function slider(label, id, default, lo, hi, extra)
+	local t = {
+		LINKID_DataType = "Number",
+		INPID_InputControl = "SliderControl",
+		INP_Default = default,
+		INP_MinScale = lo,
+		INP_MaxScale = hi,
+	}
+	for k, v in pairs(extra or {}) do t[k] = v end
+	return self:AddInput(label, id, t)
+end
+
+local function checkbox(label, id, default, extra)
+	local t = {
+		LINKID_DataType = "Number",
+		INPID_InputControl = "CheckboxControl",
+		INP_Integer = true,
+		INP_Default = default,
+	}
+	for k, v in pairs(extra or {}) do t[k] = v end
+	return self:AddInput(label, id, t)
+end
+
+local function buttons(label, id, default, names, extra)
+	local t = {
+		LINKID_DataType = "Number",
+		INPID_InputControl = "MultiButtonControl",
+		INP_Integer = true,
+		INP_Default = default,
+	}
+	for _, n in ipairs(names) do
+		t[#t + 1] = { MBTNC_AddButton = n, MBTNCD_ButtonWidth = 1 / #names }
+	end
+	for k, v in pairs(extra or {}) do t[k] = v end
+	return self:AddInput(label, id, t)
+end
+
+local function combo(label, id, default, names, extra)
+	local t = {
+		LINKID_DataType = "Number",
+		INPID_InputControl = "ComboControl",
+		INP_Integer = true,
+		INP_Default = default,
+	}
+	for _, n in ipairs(names) do t[#t + 1] = { CCS_AddString = n } end
+	for k, v in pairs(extra or {}) do t[k] = v end
+	return self:AddInput(label, id, t)
+end
+
+-- Set Start / Set End write the playhead's comp-relative frame into the anchors.
+local SET_ANCHOR = [[
+local t = tool or (comp and comp.ActiveTool)
+if not t then return end
+local a = comp:GetAttrs()
+local f = math.max(0, math.floor((comp.CurrentTime or 0) - (a.COMPN_GlobalStart or 0) + 0.5))
+if %s then
+	t.AnimationEndFrame = f
+	t.OutTimingMode = 1
+else
+	t.AnimationStartFrame = f
+end
+print("[Glyph Flow] %s frame set to " .. f)
+]]
+
+function Create()
+	local page = { ICS_ControlPage = "Controls" }
+
+	InText = self:AddInput("Text", "Text", {
+		LINKID_DataType = "Text",
+		INPID_InputControl = "TextEditControl",
+		TEC_Lines = 3,
+		INP_External = false,
+		ICS_ControlPage = "Controls",
+	})
+	InCasing = buttons("Casing", "Casing", 0, { "Aa", "AA", "aa" }, page)
+	InFont = self:AddInput("Font", "Font", {
+		LINKID_DataType = "Text",
+		INPID_InputControl = "FontFileControl",
+		IC_ControlGroup = 1,
+		IC_ControlID = 0,
+		INP_DoNotifyChanged = true,
+		ICS_ControlPage = "Controls",
+	})
+	InFontStyle = self:AddInput("Style", "Style", {
+		LINKID_DataType = "Text",
+		INPID_InputControl = "FontFileControl",
+		IC_ControlGroup = 1,
+		IC_ControlID = 1,
+		INP_DoNotifyChanged = true,
+		ICS_ControlPage = "Controls",
+	})
+	InSize = slider("Size", "Size", 0.08, 0.01, 1.0, { INP_MinAllowed = 0, ICS_ControlPage = "Controls" })
+	InPosition = self:AddInput("Position", "Position", {
+		LINKID_DataType = "Point",
+		INPID_InputControl = "OffsetControl",
+		INP_DefaultX = 0.5,
+		INP_DefaultY = 0.5,
+		ICS_ControlPage = "Controls",
+	})
+	InJustify = buttons("Justify", "Justify", 1, { "Left", "Center", "Right" }, page)
+	InTracking = slider("Tracking", "Tracking", 1, 0.1, 5, { INP_MinAllowed = 0, ICS_ControlPage = "Controls" })
+	InLineSpacing = slider("Line Spacing", "LineSpacing", 1, 0.5, 3, { INP_MinAllowed = 0.1, ICS_ControlPage = "Controls" })
+	InAutoFont = checkbox("Adaptive Font", "AutoFont", 1, { ICS_ControlPage = "Controls" })
+
+	self:BeginControlNest("Color", "ColorNest", true, {})
+	InRed = self:AddInput("Red", "Red", {
+		LINKID_DataType = "Number", INPID_InputControl = "ColorControl",
+		INP_Default = 1, INP_MinScale = 0, INP_MaxScale = 1,
+		IC_ControlGroup = 2, IC_ControlID = 0,
+	})
+	InGreen = self:AddInput("Green", "Green", {
+		LINKID_DataType = "Number", INPID_InputControl = "ColorControl",
+		INP_Default = 1, INP_MinScale = 0, INP_MaxScale = 1,
+		IC_ControlGroup = 2, IC_ControlID = 1,
+	})
+	InBlue = self:AddInput("Blue", "Blue", {
+		LINKID_DataType = "Number", INPID_InputControl = "ColorControl",
+		INP_Default = 1, INP_MinScale = 0, INP_MaxScale = 1,
+		IC_ControlGroup = 2, IC_ControlID = 2,
+	})
+	InAlpha = slider("Alpha", "Alpha", 1, 0, 1, { INP_MinAllowed = 0, INP_MaxAllowed = 1 })
+	self:EndControlNest()
+
+	self:BeginControlNest("Gradient", "GradientNest", false, {})
+	InFillMode = buttons("Fill", "FillMode", 0, { "Solid", "Gradient" })
+	InGradStyle = combo("Style", "GradStyle", 0, { "Custom", "Pink Lilac Blue", "Pink White", "Aqua", "Emerald", "Gold" })
+	InGradAngle = slider("Angle", "GradAngle", 0, -180, 180, { INP_MinAllowed = -360, INP_MaxAllowed = 360 })
+	InGradMid = slider("Middle Stop", "GradMid", 0.5, 0.05, 0.95, { INP_MinAllowed = 0.01, INP_MaxAllowed = 0.99 })
+	InGradRed1 = self:AddInput("Start Red", "GradRed1", {
+		LINKID_DataType = "Number", INPID_InputControl = "ColorControl", LINKS_Name = "Start Colour",
+		INP_Default = 0.984, INP_MinScale = 0, INP_MaxScale = 1, IC_ControlGroup = 4, IC_ControlID = 0,
+	})
+	InGradGreen1 = self:AddInput("Start Green", "GradGreen1", {
+		LINKID_DataType = "Number", INPID_InputControl = "ColorControl",
+		INP_Default = 0.455, INP_MinScale = 0, INP_MaxScale = 1, IC_ControlGroup = 4, IC_ControlID = 1,
+	})
+	InGradBlue1 = self:AddInput("Start Blue", "GradBlue1", {
+		LINKID_DataType = "Number", INPID_InputControl = "ColorControl",
+		INP_Default = 0.690, INP_MinScale = 0, INP_MaxScale = 1, IC_ControlGroup = 4, IC_ControlID = 2,
+	})
+	InGradRed2 = self:AddInput("Middle Red", "GradRed2", {
+		LINKID_DataType = "Number", INPID_InputControl = "ColorControl", LINKS_Name = "Middle Colour",
+		INP_Default = 0.824, INP_MinScale = 0, INP_MaxScale = 1, IC_ControlGroup = 5, IC_ControlID = 0,
+	})
+	InGradGreen2 = self:AddInput("Middle Green", "GradGreen2", {
+		LINKID_DataType = "Number", INPID_InputControl = "ColorControl",
+		INP_Default = 0.690, INP_MinScale = 0, INP_MaxScale = 1, IC_ControlGroup = 5, IC_ControlID = 1,
+	})
+	InGradBlue2 = self:AddInput("Middle Blue", "GradBlue2", {
+		LINKID_DataType = "Number", INPID_InputControl = "ColorControl",
+		INP_Default = 0.973, INP_MinScale = 0, INP_MaxScale = 1, IC_ControlGroup = 5, IC_ControlID = 2,
+	})
+	InGradRed3 = self:AddInput("End Red", "GradRed3", {
+		LINKID_DataType = "Number", INPID_InputControl = "ColorControl", LINKS_Name = "End Colour",
+		INP_Default = 0.522, INP_MinScale = 0, INP_MaxScale = 1, IC_ControlGroup = 6, IC_ControlID = 0,
+	})
+	InGradGreen3 = self:AddInput("End Green", "GradGreen3", {
+		LINKID_DataType = "Number", INPID_InputControl = "ColorControl",
+		INP_Default = 0.659, INP_MinScale = 0, INP_MaxScale = 1, IC_ControlGroup = 6, IC_ControlID = 1,
+	})
+	InGradBlue3 = self:AddInput("End Blue", "GradBlue3", {
+		LINKID_DataType = "Number", INPID_InputControl = "ColorControl",
+		INP_Default = 0.953, INP_MinScale = 0, INP_MaxScale = 1, IC_ControlGroup = 6, IC_ControlID = 2,
+	})
+	self:EndControlNest()
+
+	self:BeginControlNest("Outline", "OutlineNest", false, {})
+	InEnableOutline = checkbox("Enable Outline", "EnableOutline", 0)
+	InOutlineThickness = slider("Outline Thickness", "OutlineThickness", 2, 0, 20, { INP_MinAllowed = 0 })
+	InOutlineRed = self:AddInput("Outline Red", "OutlineRed", {
+		LINKID_DataType = "Number", INPID_InputControl = "ColorControl", LINKS_Name = "Outline Color",
+		INP_Default = 0, INP_MinScale = 0, INP_MaxScale = 1,
+		IC_ControlGroup = 3, IC_ControlID = 0,
+	})
+	InOutlineGreen = self:AddInput("Outline Green", "OutlineGreen", {
+		LINKID_DataType = "Number", INPID_InputControl = "ColorControl",
+		INP_Default = 0, INP_MinScale = 0, INP_MaxScale = 1,
+		IC_ControlGroup = 3, IC_ControlID = 1,
+	})
+	InOutlineBlue = self:AddInput("Outline Blue", "OutlineBlue", {
+		LINKID_DataType = "Number", INPID_InputControl = "ColorControl",
+		INP_Default = 0, INP_MinScale = 0, INP_MaxScale = 1,
+		IC_ControlGroup = 3, IC_ControlID = 2,
+	})
+	self:EndControlNest()
+
+	OutImage = self:AddOutput("Output", "Output", {
+		LINKID_DataType = "Image",
+		LINK_Main = 1,
+	})
+
+	self:AddInput("Set Start", "SetStartHere", {
+		LINKID_DataType = "Number",
+		INPID_InputControl = "ButtonControl",
+		INP_Integer = true,
+		INP_External = false,
+		BTNCS_Execute = string.format(SET_ANCHOR, "false", "Start"),
+		ICD_Width = 0.5,
+	})
+	self:AddInput("Set End", "SetEndHere", {
+		LINKID_DataType = "Number",
+		INPID_InputControl = "ButtonControl",
+		INP_Integer = true,
+		INP_External = false,
+		BTNCS_Execute = string.format(SET_ANCHOR, "true", "End"),
+		ICD_Width = 0.5,
+	})
+
+	self:BeginControlNest("Animate", "AnimateNest", true, {})
+	InEnableIn = checkbox("In", "EnableIn", 1, { ICD_Width = 0.5 })
+	InEnableOut = checkbox("Out", "EnableOut", 1, { ICD_Width = 0.5 })
+	InAnimationStartFrame = slider("Animation Start Anchor", "AnimationStartFrame", 0, 0, 300,
+		{ INP_MinAllowed = 0, IC_Visible = false })
+	InAnimationEndFrame = slider("Animation End Anchor", "AnimationEndFrame", -1, -1, 300,
+		{ INP_MinAllowed = -1, IC_Visible = false })
+	InOutTimingMode = slider("Out Timing Mode", "OutTimingMode", 0, 0, 1,
+		{ INP_MinAllowed = 0, INP_MaxAllowed = 1, INP_Integer = true, IC_Visible = false })
+	InOutAnchorSemantics = slider("Out Anchor Semantics", "OutAnchorSemantics", 1, 0, 1,
+		{ INP_MinAllowed = 0, INP_MaxAllowed = 1, INP_Integer = true, IC_Visible = false })
+	InInDuration = slider("Duration", "InDuration", 40, 1, 120, { INP_MinAllowed = 1 })
+	InInDelay = slider("Delay", "InDelay", 0, 0, 300, { INP_MinAllowed = 0 })
+	InStagger = slider("Delay Between", "Stagger", 7, 0, 30, { INP_MinAllowed = 0 })
+	InScope = buttons("Scope", "Scope", 0, { "Word", "Line", "Letter" })
+	InEase = buttons("Ease", "Ease", 0, { "Expo", "Overshoot", "Smooth" })
+	InOvershoot = slider("Overshoot", "Overshoot", 0.044, 0, 0.3, { INP_MinAllowed = 0, INP_MaxAllowed = 1 })
+	self:EndControlNest()
+
+	self:BeginControlNest("Effects", "EffectsNest", true, {})
+	InAnimateOpacity = checkbox("Fade", "AnimateOpacity", 1)
+	InSlideEnabled = checkbox("Slide", "SlideEnabled", 1, { INP_DoNotifyChanged = true })
+	InInDirection = buttons("Slide Direction", "InDirection", 0,
+		{ "Up", "Right", "Down", "Left", "Custom" }, { INP_DoNotifyChanged = true })
+	InInCustomAngle = self:AddInput("Custom Angle", "InCustomAngle", {
+		LINKID_DataType = "Number",
+		INPID_InputControl = "ScrewControl",
+		INP_Default = 180,
+		INP_MinScale = 0,
+		INP_MaxScale = 360,
+	})
+	InInStrength = slider("Slide In Distance", "InStrength", 0.05, 0, 0.6, { INP_MinAllowed = 0 })
+	InCharRotate = checkbox("Rotate", "CharRotate", 0, { INP_DoNotifyChanged = true })
+	InCharRotateAmount = slider("Rotate Amount", "CharRotateAmount", 90, -180, 180,
+		{ INP_MinAllowed = -180, INP_MaxAllowed = 180 })
+	InCharRotatePivotX = slider("Rotate Pivot X", "CharRotatePivotX", 0, -0.3, 0.3,
+		{ INP_MinAllowed = -0.3, INP_MaxAllowed = 0.3 })
+	InCharRotatePivotY = slider("Rotate Pivot Y", "CharRotatePivotY", 0, -0.3, 0.3,
+		{ INP_MinAllowed = -0.3, INP_MaxAllowed = 0.3 })
+	self:EndControlNest()
+
+	self:BeginControlNest("Motion Effects", "MotionFxNest", false, {})
+	InZoomEnabled = checkbox("Zoom", "ZoomEnabled", 0)
+	InZoomStart = slider("Zoom Start Scale", "ZoomStart", 0.3, 0, 2, { INP_MinAllowed = 0 })
+	InBlurEnabled = checkbox("Blur In", "BlurEnabled", 0)
+	InBlurAmount = slider("Blur Amount", "BlurAmount", 0.35, 0, 2, { INP_MinAllowed = 0 })
+	InStretchEnabled = checkbox("Stretch", "StretchEnabled", 0)
+	InStretchY = slider("Stretch Height", "StretchY", 2.4, 0.2, 5, { INP_MinAllowed = 0.1 })
+	InStretchX = slider("Stretch Width", "StretchX", 0.75, 0.2, 3, { INP_MinAllowed = 0.1 })
+	InFlipEnabled = checkbox("3D Flip", "FlipEnabled", 0)
+	InFlipAngle = slider("Flip Angle", "FlipAngle", 90, -180, 180, { INP_MinAllowed = -360, INP_MaxAllowed = 360 })
+	InSpacingEnabled = checkbox("Letter Spacing", "SpacingEnabled", 0)
+	InSpacingAmount = slider("Spacing Amount", "SpacingAmount", 0.6, -1, 1, { INP_MinAllowed = -2, INP_MaxAllowed = 2 })
+	InEchoEnabled = checkbox("Echo", "EchoEnabled", 0)
+	InEchoCount = slider("Echo Copies", "EchoCount", 3, 1, 8,
+		{ INP_Integer = true, INP_MinAllowed = 1, INP_MaxAllowed = 12 })
+	InEchoGap = slider("Echo Gap", "EchoGap", 2, 0.5, 10, { INP_MinAllowed = 0.1 })
+	InEchoFade = slider("Echo Fade", "EchoFade", 0.5, 0.1, 0.95, { INP_MinAllowed = 0.05, INP_MaxAllowed = 0.98 })
+	self:EndControlNest()
+
+	self:BeginControlNest("Live Motion", "LiveNest", false, {})
+	InLiveMode = combo("Motion", "LiveMode", 0, { "Off", "Rotate", "Scale", "Shake", "Sway" })
+	InLiveAmount = slider("Amount", "LiveAmount", 1, 0, 3, { INP_MinAllowed = 0 })
+	InLivePeriod = slider("Period", "LivePeriod", 40, 5, 300, { INP_MinAllowed = 2 })
+	InLivePhase = slider("Letter Offset", "LivePhase", 0.12, 0, 1, { INP_MinAllowed = 0 })
+	self:EndControlNest()
+
+	self:BeginControlNest("Counter", "CounterNest", false, {})
+	InCounterMode = checkbox("Counter", "CounterMode", 0)
+	InCounterFrom = slider("From", "CounterFrom", 0, 0, 100000,
+		{ INP_MinAllowed = -1000000000, INP_MaxAllowed = 1000000000 })
+	InCounterTo = slider("To", "CounterTo", 987, 0, 100000,
+		{ INP_MinAllowed = -1000000000, INP_MaxAllowed = 1000000000 })
+	InCounterFrames = slider("Count Duration", "CounterFrames", 30, 1, 300, { INP_MinAllowed = 1 })
+	InCounterSep = checkbox("Thousands Separator", "CounterSep", 1)
+	InCounterDecimals = slider("Decimals", "CounterDecimals", 0, 0, 4,
+		{ INP_Integer = true, INP_MinAllowed = 0, INP_MaxAllowed = 6 })
+	self:EndControlNest()
+
+	InFastPlayback = checkbox("Fast Playback", "FastPlayback", 1, { ICS_ControlPage = "Render" })
+	InUserMB = checkbox("Motion Blur", "UserMB", 0, { ICS_ControlPage = "Render" })
+	InUserShutter = slider("Strength", "UserShutter", 1.0, 0.0, 2.0,
+		{ INP_MinAllowed = 0.0, INP_MaxAllowed = 4.0, ICS_ControlPage = "Render" })
+	InUserSamples = slider("Quality", "UserSamples", 3, 3, 15,
+		{ INP_MinAllowed = 2, INP_MaxAllowed = 32, INP_Integer = true, ICS_ControlPage = "Render" })
+end
+
+function NotifyChanged(inp, param, time)
+	if not param or type(param.Value) ~= "number" then return end
+	local on = math.floor(param.Value + 0.5)
+	if inp == InSlideEnabled then
+		InInDirection:SetAttrs({ IC_Visible = on == 1 })
+		InInStrength:SetAttrs({ IC_Visible = on == 1 })
+		if on ~= 1 then InInCustomAngle:SetAttrs({ IC_Visible = false }) end
+	elseif inp == InInDirection then
+		InInCustomAngle:SetAttrs({ IC_Visible = on == CUSTOM_DIRECTION })
+	elseif inp == InCharRotate then
+		InCharRotateAmount:SetAttrs({ IC_Visible = on == 1 })
+		InCharRotatePivotX:SetAttrs({ IC_Visible = on == 1 })
+		InCharRotatePivotY:SetAttrs({ IC_Visible = on == 1 })
+	end
+end
+
+------------------------------------------------------------------------------
+-- Text helpers
+------------------------------------------------------------------------------
+
+-- UTF-8 string -> list of codepoints.
+local function codepoints(s)
+	local out, i, n = {}, 1, #s
+	while i <= n do
+		local c = s:byte(i)
+		local cp, len
+		if c < 0x80 then cp, len = c, 1
+		elseif c < 0xE0 then cp, len = (c % 0x20), 2
+		elseif c < 0xF0 then cp, len = (c % 0x10), 3
+		else cp, len = (c % 0x08), 4 end
+		for k = 1, len - 1 do
+			local b = s:byte(i + k) or 0x80
+			cp = cp * 64 + (b % 64)
+		end
+		out[#out + 1] = cp
+		i = i + len
+	end
+	return out
+end
+
+local function utf8_of(cps)
+	local out = {}
+	for _, cp in ipairs(cps) do
+		if cp < 0x80 then
+			out[#out + 1] = string.char(cp)
+		elseif cp < 0x800 then
+			out[#out + 1] = string.char(0xC0 + math.floor(cp / 64), 0x80 + cp % 64)
+		elseif cp < 0x10000 then
+			out[#out + 1] = string.char(0xE0 + math.floor(cp / 4096), 0x80 + math.floor(cp / 64) % 64,
+				0x80 + cp % 64)
+		else
+			out[#out + 1] = string.char(0xF0 + math.floor(cp / 262144), 0x80 + math.floor(cp / 4096) % 64,
+				0x80 + math.floor(cp / 64) % 64, 0x80 + cp % 64)
+		end
+	end
+	return table.concat(out)
+end
+
+-- Indic scripts (Devanagari … Sinhala) need whole-word shaping: matras reorder and
+-- conjuncts join, so drawing them letter by letter breaks the word.
+local function is_indic(cp)
+	return (cp >= 0x0900 and cp <= 0x0DFF) or (cp >= 0xA8E0 and cp <= 0xA8FF)
+		or (cp >= 0x1CD0 and cp <= 0x1CFF)
+end
+
+local function is_space(cp)
+	return cp == 32 or cp == 9 or cp == 0xA0 or cp == 0x3000 or (cp >= 0x2000 and cp <= 0x200A)
+end
+
+-- Casing: 0 as typed, 1 UPPER, 2 lower (Latin letters incl. Latin-1).
+local function apply_case(cps, mode)
+	if mode == 1 then
+		for i, cp in ipairs(cps) do
+			if (cp >= 97 and cp <= 122) or (cp >= 0xE0 and cp <= 0xFE and cp ~= 0xF7) then cps[i] = cp - 32 end
+		end
+	elseif mode == 2 then
+		for i, cp in ipairs(cps) do
+			if (cp >= 65 and cp <= 90) or (cp >= 0xC0 and cp <= 0xDE and cp ~= 0xD7) then cps[i] = cp + 32 end
+		end
+	end
+	return cps
+end
+
+-- Font + metrics, trying the asked style first, then common fallbacks.
+local font_cache = {}
+local function load_font(family, style)
+	local key = family .. "|" .. style
+	if font_cache[key] then return font_cache[key] end
+	for _, st in ipairs({ style, "Regular", "", "Book", "Roman", "Medium", "W3" }) do
+		local ok, tfm = pcall(function()
+			return TextStyleFontMetrics(TextStyleFont(family, st))
+		end)
+		if ok and tfm and tfm.Scale and tfm.Scale ~= 0 then
+			font_cache[key] = { family = family, tfm = tfm, shapes = {}, widths = {}, words = {} }
+			return font_cache[key]
+		end
+	end
+	return nil
+end
+
+local function char_width(font, cp)
+	local w = font.widths[cp]
+	if w == nil then
+		local ok, v = pcall(function() return font.tfm:CharacterWidth(cp) end)
+		w = (ok and type(v) == "number") and v or 0
+		font.widths[cp] = w
+	end
+	return w
+end
+
+local function char_shape(font, cp)
+	local s = font.shapes[cp]
+	if s == nil then
+		s = font.tfm:GetCharacterShape(cp, false) or false
+		font.shapes[cp] = s
+	end
+	return s
+end
+
+local function word_width(font, raw)
+	local ok, w = pcall(function() return font.tfm:WordWidth(raw, 0) end)
+	return (ok and type(w) == "number") and w or 0
+end
+
+-- A whole shaped word, moved so its centre sits on x = 0 like a character shape.
+local function word_shape(font, raw)
+	local s = font.words[raw]
+	if s == nil then
+		local ok, shape = pcall(function() return font.tfm:GetWordShape(raw, 0) end)
+		if not ok or not shape then
+			ok, shape = pcall(function() return font.tfm:GetWordShape(raw) end)
+		end
+		s = (ok and shape) or false
+		if s then
+			local m = Matrix4()
+			m:Move(-word_width(font, raw) * font.tfm.Scale * 5, 0, 0)
+			s = s:TransformOfShape(m)
+		end
+		font.words[raw] = s
+	end
+	return s
+end
+
+-- Fonts that carry Indic scripts, per OS; the first one installed is used.
+local INDIC_FALLBACKS = {
+	{ "Nirmala UI", "Regular" }, { "Kohinoor Devanagari", "Regular" },
+	{ "Devanagari Sangam MN", "Regular" }, { "Noto Sans Devanagari", "Regular" },
+	{ "Mangal", "Regular" },
+}
+local INDIC_PROBE = 0x0915 -- क
+local INDIC_PROBES = { 0x0915, 0x0916, 0x0917, 0x092E, 0x0939 } -- क ख ग म ह
+local NOTDEF = 0x10FFFF -- never a real glyph: its width is the font's "missing" box
+
+local function indic_fallback()
+	for _, f in ipairs(INDIC_FALLBACKS) do
+		local font = load_font(f[1], f[2])
+		if font and char_width(font, INDIC_PROBE) > 0 then return font end
+	end
+	return nil
+end
+
+-- The asked font is kept for Indic words only if it really has the glyphs. A font
+-- without them reports either its "missing" box width or the system fallback's
+-- widths, so every probe must differ from the missing box and at least one from
+-- the fallback font. Shaping a word in a font that lacks the script crashed Resolve
+-- (2026-10-22, Open Sans + Hindi), so any doubt means the fallback font.
+local function has_indic(font, fb)
+	if font.indic ~= nil then return font.indic end
+	local missing = char_width(font, NOTDEF)
+	local differs_from_fb = false
+	font.indic = true
+	for _, cp in ipairs(INDIC_PROBES) do
+		local w = char_width(font, cp)
+		if w <= 0 or math.abs(w - missing) <= 1e-6 or not char_shape(font, cp) then
+			font.indic = false
+			break
+		end
+		if math.abs(w - char_width(fb, cp)) > 1e-6 then differs_from_fb = true end
+	end
+	font.indic = font.indic and differs_from_fb
+	return font.indic
+end
+
+-- Returns the font for an Indic word and whether it can be shaped as a whole word
+-- (false: draw it letter by letter, never crash).
+local function indic_font(primary, adaptive)
+	local fb = indic_fallback()
+	if not fb then return primary, false end
+	if fb.family:lower() == primary.family:lower() or has_indic(primary, fb) then
+		return primary, true
+	end
+	if adaptive then return fb, true end
+	return primary, false
+end
+
+------------------------------------------------------------------------------
+-- Easing
+------------------------------------------------------------------------------
+
+-- >>> PURE-MATH (tested in plain Lua by test_glyphflow_math.py; keep it free of Fusion calls)
+local function expo_out(t)
+	if t <= 0 then return 0 elseif t >= 1 then return 1 end
+	return 1 - 2 ^ (-10 * t)
+end
+
+local function expo_in(t)
+	if t <= 0 then return 0 elseif t >= 1 then return 1 end
+	return 2 ^ (10 * t - 10)
+end
+
+-- Cubic ease-out ("Smooth").
+local function smooth_out(t)
+	if t <= 0 then return 0 elseif t >= 1 then return 1 end
+	local u = 1 - t
+	return 1 - u * u * u
+end
+
+-- Expo-out plus a damped bump that peaks (+s) at t = 0.55 and is exactly 0 at t = 0 and t = 1.
+-- s = 0.044 reproduces the measured TypeFlow Elastic overshoot (ink area +4.5 %, i.e. scale ~ +2.2 % at frames 22-26 of 129).
+local function overshoot_out(t, s)
+	if t <= 0 then return 0 elseif t >= 1 then return 1 end
+	local b = math.sin(math.pi * t ^ 1.16)
+	return expo_out(t) + s * b * b
+end
+
+local function ease_apply(mode, t, s)
+	if mode == 1 then return overshoot_out(t, s)
+	elseif mode == 2 then return smooth_out(t) end
+	return expo_out(t)
+end
+
+-- Three-stop colour ramp, t in 0..1, mid = position of the middle stop.
+local function ramp3(t, c1, c2, c3, mid)
+	if t < 0 then t = 0 elseif t > 1 then t = 1 end
+	local a, b, u
+	if t <= mid then a, b, u = c1, c2, t / mid else a, b, u = c2, c3, (t - mid) / (1 - mid) end
+	return a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, a[3] + (b[3] - a[3]) * u
+end
+
+-- Deterministic value noise (-1..1), smooth between integer positions.
+local function hash01(n)
+	local s = math.sin(n * 12.9898 + 78.233) * 43758.5453
+	return s - math.floor(s)
+end
+
+local function vnoise(x)
+	local i = math.floor(x)
+	local f = x - i
+	local u = f * f * (3 - 2 * f)
+	local a, b = hash01(i) * 2 - 1, hash01(i + 1) * 2 - 1
+	return a + (b - a) * u
+end
+
+-- Live-motion offsets for glyph idx at time t (frames). Returns dx, dy (fractions of the frame width), rotation (degrees), scale factor.
+-- amt already includes the "settled" fade (0 while the letter is still arriving / leaving).
+-- mode: 1 Rotate, 2 Scale, 3 Shake, 4 Sway.  Constants come from the demo clips: shake sigma ~3.5 px of 960 (0.0036), scale pulse +-12 %, sway period ~1.77 s.
+local function live_xform(mode, amt, t, idx, period, phase)
+	if amt <= 0 or mode <= 0 then return 0, 0, 0, 1 end
+	local w = 2 * math.pi * (t / math.max(period, 1) + idx * phase)
+	if mode == 1 then
+		return 0, 0, amt * 8 * math.sin(w), 1
+	elseif mode == 2 then
+		return 0, 0, 0, 1 + amt * 0.12 * math.sin(w)
+	elseif mode == 3 then
+		local k = t / math.max(period * 0.5, 1)
+		return amt * 0.0036 * vnoise(idx * 5.3 + k), amt * 0.0036 * vnoise(idx * 3.7 + 100 + k),
+			amt * 2 * vnoise(idx * 2.1 + 50 + k), 1
+	end
+	return 0, amt * 0.012 * math.sin(w), amt * 3 * math.sin(w + math.pi / 2), 1
+end
+
+-- 12500 -> "12,500" (sep) / "12500", with dec decimals.
+local function format_counter(v, sep, dec)
+	local neg = v < 0
+	v = math.abs(v)
+	local s = string.format("%." .. math.floor(dec) .. "f", v)
+	local ip, fp = s:match("^(%d+)(.*)$")
+	if sep then
+		local r = ip:reverse():gsub("(%d%d%d)", "%1,")
+		r = r:reverse()
+		if r:sub(1, 1) == "," then r = r:sub(2) end
+		ip = r
+	end
+	return (neg and "-" or "") .. ip .. fp
+end
+
+-- Sample i of n on the unit disc (Vogel spiral): equal-area, deterministic, used for the defocus blur.
+local function vogel(i, n)
+	local r = math.sqrt((i + 0.5) / n)
+	local th = i * 2.39996323
+	return r * math.cos(th), r * math.sin(th)
+end
+-- <<< PURE-MATH
+
+-- Compresses a pivot swing longer than r0 so letters do not fly off frame.
+local function soft_limit(dx, dy, r0, k)
+	r0 = math.max(r0, 1e-6)
+	k = math.max(k, 1e-6)
+	local d2 = dx * dx + dy * dy
+	if d2 <= r0 * r0 or d2 < 1e-12 then return dx, dy end
+	local d = math.sqrt(d2)
+	local f = (r0 + k * (1 - math.exp(-(d - r0) / k))) / d
+	return dx * f, dy * f
+end
+
+------------------------------------------------------------------------------
+-- Layout: glyphs with base positions, grouped by word or line
+------------------------------------------------------------------------------
+
+local function layout(p)
+	local font = load_font(p.font, p.style)
+	if not font then
+		print("[Glyph Flow] font not found: " .. tostring(p.font) .. " " .. tostring(p.style))
+		return nil
+	end
+	local tfm = font.tfm
+	local unit = p.size * 10
+	local cw_mul = unit * p.tracking
+
+	local lines = {}
+	for line in (p.text .. "\n"):gmatch("([^\r\n]*)\r?\n") do
+		lines[#lines + 1] = apply_case(codepoints(line), p.casing)
+	end
+	if #lines > 0 and #lines[#lines] == 0 then table.remove(lines) end
+	if #lines == 0 then return nil end
+
+	local line_h = math.max(
+		(tfm.TextAscent + tfm.TextDescent + tfm.TextExternalLeading) * unit * p.line_spacing,
+		p.size * 0.75 * p.line_spacing)
+	local top = p.cy + (#lines - 1) * line_h / 2 - (tfm.TextAscent / 3) * unit
+
+	-- Pieces of a line in order: spaces, single characters, or whole Indic words.
+	local function pieces_of(cps)
+		local words, cur = {}, nil
+		for _, cp in ipairs(cps) do
+			if is_space(cp) then
+				cur = nil
+				words[#words + 1] = { space = cp }
+			else
+				if not cur then
+					cur = { cps = {} }
+					words[#words + 1] = cur
+				end
+				cur.cps[#cur.cps + 1] = cp
+			end
+		end
+		local out = {}
+		for wi, wd in ipairs(words) do
+			if wd.space then
+				out[#out + 1] = { cp = wd.space, font = font, w = char_width(font, wd.space) * cw_mul }
+			else
+				local indic = false
+				for _, cp in ipairs(wd.cps) do indic = indic or is_indic(cp) end
+				local f, shapeable = font, false
+				if indic then f, shapeable = indic_font(font, p.auto_font) end
+				if shapeable then
+					local raw = utf8_of(wd.cps)
+					out[#out + 1] = { raw = raw, font = f, w = word_width(f, raw) * cw_mul, word = wi }
+				else
+					for _, cp in ipairs(wd.cps) do
+						out[#out + 1] = { cp = cp, font = font, w = char_width(font, cp) * cw_mul, word = wi }
+					end
+				end
+			end
+		end
+		return out
+	end
+
+	local glyphs, word_id = {}, 0
+	for li, cps in ipairs(lines) do
+		local pieces = pieces_of(cps)
+		local total = 0
+		for _, pc in ipairs(pieces) do total = total + pc.w end
+		local x = 0
+		if p.justify == 1 then x = -total / 2 elseif p.justify == 2 then x = -total end
+		local y = top - (li - 1) * line_h
+		word_id = word_id + 1
+		local last_word = nil
+		for _, pc in ipairs(pieces) do
+			if pc.word then
+				if pc.word ~= last_word then
+					word_id = word_id + 1
+					last_word = pc.word
+				end
+				glyphs[#glyphs + 1] = {
+					cp = pc.cp,
+					raw = pc.raw,
+					font = pc.font,
+					x = p.cx + x + pc.w / 2,
+					y = y,
+					line = li,
+					word = word_id,
+				}
+			end
+			x = x + pc.w
+		end
+	end
+	if #glyphs == 0 then return nil end
+
+	local gx0, gx1, gy0, gy1
+	for i, g in ipairs(glyphs) do
+		g.idx = i
+		gx0 = gx0 and math.min(gx0, g.x) or g.x
+		gx1 = gx1 and math.max(gx1, g.x) or g.x
+		gy0 = gy0 and math.min(gy0, g.y) or g.y
+		gy1 = gy1 and math.max(gy1, g.y) or g.y
+	end
+
+	-- Groups in reading order.
+	local groups, last = {}, nil
+	for _, g in ipairs(glyphs) do
+		local key = g.word
+		if p.scope == 1 then key = g.line elseif p.scope == 2 then key = g.idx end
+		if key ~= last then
+			groups[#groups + 1] = { glyphs = {} }
+			last = key
+		end
+		local grp = groups[#groups]
+		grp.glyphs[#grp.glyphs + 1] = g
+	end
+	local max_order = #groups - 1
+
+	local out_anchor
+	if p.end_frame >= 0 then
+		out_anchor = math.max(p.start_frame, p.end_frame)
+	else
+		out_anchor = p.clip_len - p.dur - p.delay
+	end
+
+	for i, grp in ipairs(groups) do
+		local order = i - 1
+		grp.in_start = p.start_frame + p.delay + order * p.stagger
+		grp.out_start = out_anchor - (max_order - order) * p.stagger
+		local sx, sy, x0, x1, y0, y1 = 0, 0, nil, nil, nil, nil
+		for _, g in ipairs(grp.glyphs) do
+			sx, sy = sx + g.x, sy + g.y
+			x0 = x0 and math.min(x0, g.x) or g.x
+			x1 = x1 and math.max(x1, g.x) or g.x
+			y0 = y0 and math.min(y0, g.y) or g.y
+			y1 = y1 and math.max(y1, g.y) or g.y
+		end
+		local n = #grp.glyphs
+		local cx, cy = sx / n, sy / n
+		grp.pivot_x = cx + p.pivot_x * math.max(line_h, x1 - x0) * 10
+		grp.pivot_y = cy + p.pivot_y * math.max(line_h * 1.5, y1 - y0) * 10
+	end
+
+	-- Manual out timing (Set End): line the last out up with the End anchor.
+	if p.out_mode == 1 and p.end_frame >= 0 then
+		local use_end = p.out_semantics >= 1
+		local edge = use_end and -math.huge or math.huge
+		for _, grp in ipairs(groups) do
+			local v = use_end and (grp.out_start + p.dur) or grp.out_start
+			if (use_end and v > edge) or (not use_end and v < edge) then edge = v end
+		end
+		local shift = out_anchor - edge
+		for _, grp in ipairs(groups) do grp.out_start = grp.out_start + shift end
+	end
+
+	return {
+		groups = groups,
+		x0 = gx0, x1 = gx1, y0 = gy0, y1 = gy1,
+		line_h = line_h,
+		pivot_base = tfm.TextAscent * 0.75 * unit,
+	}
+end
+
+------------------------------------------------------------------------------
+-- Drawing
+------------------------------------------------------------------------------
+
+-- Returns opacity, in-progress (0..1), out-progress (0..1) for one group.
+local function progress(p, grp, now)
+	local alpha, inp, outp = 1, 1, 0
+	if p.enable_in then
+		if now < grp.in_start then return 0, 0, 0 end
+		if now < grp.in_start + p.dur then
+			local t = (now - grp.in_start) / math.max(p.dur, 1)
+			inp = ease_apply(p.ease, t, p.overshoot)
+			if p.fade then alpha = expo_out(t) end
+		end
+	end
+	if p.enable_out and now >= grp.out_start then
+		if now < grp.out_start + p.dur then
+			local t = (now - grp.out_start) / math.max(p.dur, 1)
+			outp = expo_in(t)
+			if p.fade then alpha = math.min(alpha, 1 - expo_in(t)) end
+		else
+			return 0, inp, 1
+		end
+	end
+	return alpha, inp, outp
+end
+
+local function paint(img, shape, color, quality)
+	local ch = ImageChannel(img, quality)
+	ch:SetStyleFill(FillStyle())
+	ch:ShapeFill(shape)
+	local cs = ChannelStyle()
+	cs.Color = color
+	ch:PutToImage("CM_Paint", cs)
+end
+
+-- A glyph scale of exactly 0 (or NaN) would make a singular matrix.
+local function nz(v)
+	if v ~= v then return 1 end
+	if math.abs(v) < 1e-4 then return v < 0 and -1e-4 or 1e-4 end
+	return v
+end
+
+-- One pass over all groups. alpha_mul / moving_only serve the echo copies; vx, vy = disc sample for the defocus blur.
+local function draw_pass(img, p, lay, now, alpha_mul, moving_only, vx, vy)
+	local swing_r = lay.line_h * (6.0 + p.dur * 0.25)
+	local swing_k = lay.line_h * (6.0 + p.dur * 0.08)
+	local span_x = math.max(lay.x1 - lay.x0, 1e-6)
+	local span_y = math.max(lay.y1 - lay.y0, 1e-6)
+	local gax, gay = math.cos(p.grad_rad), -math.sin(p.grad_rad)
+	local extent = math.max(math.abs(gax) * span_x + math.abs(gay) * span_y, 1e-6)
+	local mid_x, mid_y = (lay.x0 + lay.x1) / 2, (lay.y0 + lay.y1) / 2
+	for _, grp in ipairs(lay.groups) do
+		local alpha, inp, outp = progress(p, grp, now)
+		alpha = alpha * alpha_mul
+		local moving = inp < 0.999 or outp > 0.001
+		if alpha > 0.001 and (moving or not moving_only) then
+			local away = (1 - inp) + outp
+			local ox = p.in_x * (1 - inp) + p.out_x * outp
+			local oy = p.in_y * (1 - inp) + p.out_y * outp
+			local ang = 0
+			if p.rotate then ang = ((1 - inp) - outp) * p.rotate_rad end
+			local ca, sa = math.cos(ang), math.sin(ang)
+			local smooth = math.max(1 - inp, outp) > 0.0001
+			local zs = 1
+			if p.zoom then zs = 1 + (p.zoom_start - 1) * away end
+			local bx, by = 0, 0
+			if p.blur_on and (vx ~= 0 or vy ~= 0) then
+				local br = p.blur_r * math.max(0, away)
+				bx, by = vx * br, vy * br
+			end
+			local calm = math.max(0, math.min(1, inp)) * (1 - outp)
+			local fill = Pixel { R = p.r * alpha, G = p.g * alpha, B = p.b * alpha, A = p.a * alpha }
+			local line = p.outline and Pixel {
+				R = p.or_ * p.a * alpha, G = p.og * p.a * alpha, B = p.ob * p.a * alpha, A = p.a * alpha,
+			} or nil
+			for _, g in ipairs(grp.glyphs) do
+				local x, y = g.x, g.y
+				if p.spacing then x = p.cx + (x - p.cx) * (1 - p.spacing_amt * away) end
+				if ang ~= 0 then
+					local dx, dy = g.x - grp.pivot_x, g.y - grp.pivot_y
+					local mx = grp.pivot_x + dx * ca - dy * sa - g.x
+					local my = grp.pivot_y + dx * sa + dy * ca - g.y
+					if smooth then mx, my = soft_limit(mx, my, swing_r, swing_k) end
+					x, y = x + mx, y + my
+				end
+				if zs ~= 1 and #grp.glyphs > 1 then
+					x = grp.pivot_x + (x - grp.pivot_x) * zs
+					y = grp.pivot_y + (y - grp.pivot_y) * zs
+				end
+				x, y = x + ox + bx, y + oy + by
+				local lrot, lsc = 0, 1
+				if p.live > 0 then
+					local ldx, ldy, lr, ls = live_xform(p.live, p.live_amt * calm, now, g.idx, p.live_period, p.live_phase)
+					x, y, lrot, lsc = x + ldx, y + ldy, lr, ls
+				end
+				local gsx, gsy = zs * lsc, zs * lsc
+				if p.stretch then
+					gsx = gsx * (1 + (p.stretch_x - 1) * away)
+					gsy = gsy * (1 + (p.stretch_y - 1) * away)
+				end
+				if p.flip then gsx = gsx * math.cos(p.flip_rad * away) end
+				gsx, gsy = nz(gsx), nz(gsy)
+				local tot = ang + lrot * DEG
+				local gfill = fill
+				if p.gradient then
+					local t = ((g.x - mid_x) * gax + (g.y - mid_y) * gay) / extent + 0.5
+					local cr, cg, cb = ramp3(t, p.gc1, p.gc2, p.gc3, p.grad_mid)
+					gfill = Pixel { R = cr * p.a * alpha, G = cg * p.a * alpha, B = cb * p.a * alpha, A = p.a * alpha }
+				end
+				local shape
+				if g.raw then shape = word_shape(g.font, g.raw) else shape = char_shape(g.font, g.cp) end
+				if shape then
+					local scale = p.size / g.font.tfm.Scale
+					local m = Matrix4()
+					m:Scale(scale, scale, 1)
+					m:Move(0, -lay.pivot_base, 0)
+					if gsx ~= 1 or gsy ~= 1 then m:Scale(gsx, gsy, 1) end
+					if tot ~= 0 then m:RotZ(tot / DEG) end
+					m:Move(0, lay.pivot_base, 0)
+					m:Move(x, y, 0)
+					local placed = shape:TransformOfShape(m)
+					if line then
+						local ok, ring = pcall(function()
+							return placed:OutlineOfShape(p.outline_r, "OLT_Solid", "OJT_Round", p.quality)
+						end)
+						if ok and ring then paint(img, ring, line, p.quality) end
+					end
+					paint(img, placed, gfill, p.quality)
+				end
+			end
+		end
+	end
+end
+
+local function draw(img, p, lay, now, vx, vy)
+	if p.echo then
+		for j = p.echo_count, 1, -1 do
+			draw_pass(img, p, lay, now - j * p.echo_gap, p.echo_fade ^ j, true, vx, vy)
+		end
+	end
+	draw_pass(img, p, lay, now, 1, false, vx, vy)
+end
+
+------------------------------------------------------------------------------
+-- Process
+------------------------------------------------------------------------------
+
+local function num(inp, req, default)
+	local ok, v = pcall(function() return inp:GetValue(req).Value end)
+	if ok and type(v) == "number" then return v end
+	return default
+end
+
+local function flag(inp, req, default)
+	return math.floor(num(inp, req, default) + 0.5) == 1
+end
+
+-- One-click gradient styles (Fill = Gradient, Style != Custom). Colours sampled from the TypeFlow demo clips (hold frames).
+local GRAD_PRESETS = {
+	[1] = { { 0.984, 0.455, 0.690 }, { 0.824, 0.690, 0.973 }, { 0.522, 0.659, 0.953 }, 0.5 }, -- #FB74B0 #D2B0F8 #85A8F3
+	[2] = { { 0.961, 0.694, 0.824 }, { 0.988, 0.976, 0.980 }, { 0.973, 0.682, 0.824 }, 0.5 }, -- #F5B1D2 #FCF9FA #F8AED2
+	[3] = { { 0.451, 0.906, 0.988 }, { 0.451, 0.906, 0.988 }, { 0.451, 0.906, 0.988 }, 0.5 }, -- Aqua #73E7FC
+	[4] = { { 0.686, 0.973, 0.784 }, { 0.686, 0.973, 0.784 }, { 0.686, 0.973, 0.784 }, 0.5 }, -- Emerald #AFF8C8
+	[5] = { { 0.984, 0.733, 0.416 }, { 0.984, 0.733, 0.416 }, { 0.984, 0.733, 0.416 }, 0.5 }, -- Gold #FBBB6A
+}
+
+local function render(req)
+	local comp = self.Comp
+	local width = comp:GetPrefs("Comp.FrameFormat.Width")
+	local height = comp:GetPrefs("Comp.FrameFormat.Height")
+	local gstart = comp.GlobalStart or 0
+	local clip_len = (comp.GlobalEnd or gstart) - gstart
+	if clip_len < 1 then clip_len = 240 end
+
+	local text = InText:GetValue(req).Value
+	if not text or #text == 0 then text = "Glyph Motions" end
+	local font = InFont:GetValue(req).Value
+	local style = InFontStyle:GetValue(req).Value
+	local pos = InPosition:GetValue(req)
+
+	local direction = math.floor(num(InInDirection, req, 0) + 0.5)
+	local angle = DIRECTION_ANGLE[direction]
+	if direction == CUSTOM_DIRECTION or not angle then angle = num(InInCustomAngle, req, 180) end
+	local dist = flag(InSlideEnabled, req, 1) and num(InInStrength, req, 0.05) or 0
+	local in_x, in_y = dist * math.sin(angle * DEG), dist * math.cos(angle * DEG)
+
+	local alpha = num(InAlpha, req, 1)
+	local thickness = num(InOutlineThickness, req, 2)
+	local p = {
+		text = text,
+		font = (font and font ~= "") and font or "Open Sans",
+		style = (style and style ~= "") and style or "Regular",
+		casing = math.floor(num(InCasing, req, 0) + 0.5),
+		size = num(InSize, req, 0.08),
+		tracking = num(InTracking, req, 1),
+		line_spacing = num(InLineSpacing, req, 1),
+		auto_font = flag(InAutoFont, req, 1),
+		justify = math.floor(num(InJustify, req, 1) + 0.5),
+		cx = pos.X,
+		cy = pos.Y * height / width,
+		scope = math.floor(num(InScope, req, 0) + 0.5),
+		enable_in = flag(InEnableIn, req, 1),
+		enable_out = flag(InEnableOut, req, 1),
+		start_frame = math.max(0, num(InAnimationStartFrame, req, 0)),
+		out_mode = math.floor(num(InOutTimingMode, req, 0) + 0.5),
+		out_semantics = math.floor(num(InOutAnchorSemantics, req, 1) + 0.5),
+		dur = num(InInDuration, req, 40),
+		delay = num(InInDelay, req, 0),
+		stagger = num(InStagger, req, 7),
+		fade = flag(InAnimateOpacity, req, 1),
+		in_x = in_x, in_y = in_y, out_x = -in_x, out_y = -in_y,
+		rotate = flag(InCharRotate, req, 0),
+		rotate_rad = math.max(-180, math.min(180, num(InCharRotateAmount, req, 90))) * DEG,
+		pivot_x = math.max(-0.3, math.min(0.3, num(InCharRotatePivotX, req, 0))),
+		pivot_y = math.max(-0.3, math.min(0.3, num(InCharRotatePivotY, req, 0))),
+		r = num(InRed, req, 1) * alpha, g = num(InGreen, req, 1) * alpha, b = num(InBlue, req, 1) * alpha,
+		a = alpha,
+		outline = flag(InEnableOutline, req, 0) and thickness > 0,
+		outline_r = math.max(0, thickness) / math.max(width, 1),
+		or_ = num(InOutlineRed, req, 0), og = num(InOutlineGreen, req, 0), ob = num(InOutlineBlue, req, 0),
+		clip_len = clip_len,
+		quality = req:IsQuick() and 1 or (req:IsStampOnly() and 4 or 16),
+	}
+	-- v2 parameters
+	p.ease = math.floor(num(InEase, req, 0) + 0.5)
+	p.overshoot = math.max(0, num(InOvershoot, req, 0.044))
+	p.zoom = flag(InZoomEnabled, req, 0)
+	p.zoom_start = math.max(0, num(InZoomStart, req, 0.3))
+	p.blur_on = flag(InBlurEnabled, req, 0) and num(InBlurAmount, req, 0.35) > 0
+	p.blur_r = num(InBlurAmount, req, 0.35) * p.size * 0.5
+	p.stretch = flag(InStretchEnabled, req, 0)
+	p.stretch_x = num(InStretchX, req, 0.75)
+	p.stretch_y = num(InStretchY, req, 2.4)
+	p.flip = flag(InFlipEnabled, req, 0)
+	p.flip_rad = num(InFlipAngle, req, 90) * DEG
+	p.spacing = flag(InSpacingEnabled, req, 0)
+	p.spacing_amt = num(InSpacingAmount, req, 0.6)
+	p.echo = flag(InEchoEnabled, req, 0)
+	p.echo_count = math.max(1, math.min(12, math.floor(num(InEchoCount, req, 3) + 0.5)))
+	p.echo_gap = math.max(0.1, num(InEchoGap, req, 2))
+	p.echo_fade = math.max(0.05, math.min(0.98, num(InEchoFade, req, 0.5)))
+	p.live = math.floor(num(InLiveMode, req, 0) + 0.5)
+	p.live_amt = num(InLiveAmount, req, 1)
+	p.live_period = math.max(2, num(InLivePeriod, req, 40))
+	p.live_phase = num(InLivePhase, req, 0.12)
+	p.gradient = math.floor(num(InFillMode, req, 0) + 0.5) == 1
+	p.grad_rad = num(InGradAngle, req, 0) * DEG
+	local gstyle = math.floor(num(InGradStyle, req, 0) + 0.5)
+	if GRAD_PRESETS[gstyle] then
+		local gp = GRAD_PRESETS[gstyle]
+		p.gc1, p.gc2, p.gc3, p.grad_mid = gp[1], gp[2], gp[3], gp[4]
+	else
+		p.gc1 = { num(InGradRed1, req, 0.984), num(InGradGreen1, req, 0.455), num(InGradBlue1, req, 0.690) }
+		p.gc2 = { num(InGradRed2, req, 0.824), num(InGradGreen2, req, 0.690), num(InGradBlue2, req, 0.973) }
+		p.gc3 = { num(InGradRed3, req, 0.522), num(InGradGreen3, req, 0.659), num(InGradBlue3, req, 0.953) }
+		p.grad_mid = math.max(0.01, math.min(0.99, num(InGradMid, req, 0.5)))
+	end
+	if flag(InCounterMode, req, 0) then
+		local k = (req:GetTime() - gstart - p.start_frame - p.delay) / math.max(num(InCounterFrames, req, 30), 1)
+		k = math.max(0, math.min(1, k))
+		local v = num(InCounterFrom, req, 0) + (num(InCounterTo, req, 987) - num(InCounterFrom, req, 0)) * expo_out(k)
+		local s = format_counter(v, flag(InCounterSep, req, 1), num(InCounterDecimals, req, 0))
+		local a, b = p.text:find("#", 1, true)
+		if a then p.text = p.text:sub(1, a - 1) .. s .. p.text:sub(b + 1) else p.text = s end
+	end
+	-- The End anchor only counts once Set End switched Out Timing to manual.
+	local raw_end = num(InAnimationEndFrame, req, -1)
+	p.end_frame = (p.out_mode == 1 and raw_end >= 0) and math.max(p.start_frame, raw_end) or -1
+
+	local attrs = {
+		IMG_Document = comp,
+		{ IMG_Channel = "Red" }, { IMG_Channel = "Green" }, { IMG_Channel = "Blue" }, { IMG_Channel = "Alpha" },
+		IMG_Width = width,
+		IMG_Height = height,
+		IMG_XScale = 1,
+		IMG_YScale = 1,
+		IMAT_OriginalWidth = width,
+		IMAT_OriginalHeight = height,
+		IMG_Quality = not req:IsQuick(),
+		IMG_MotionBlurQuality = not req:IsNoMotionBlur(),
+		IMG_NoData = req:IsPreCalc(),
+	}
+	if not req:IsStampOnly() then attrs.IMG_ProxyScale = 1 end
+	if SourceDepth ~= 0 then attrs.IMG_Depth = SourceDepth end
+
+	local out = Image(attrs)
+	out:Clear()
+	if req:IsPreCalc() then
+		OutImage:Set(req, out)
+		return
+	end
+
+	local lay = layout(p)
+	local now = req:GetTime() - gstart
+	local want_mb = flag(InUserMB, req, 0)
+	local want_blur = p.blur_on
+	local multi = (want_mb or want_blur) and not req:IsStampOnly()
+		and not (req:IsQuick() and flag(InFastPlayback, req, 1))
+	if lay and not multi then
+		draw(out, p, lay, now, 0, 0)
+	elseif lay then
+		local samples = math.max(3, math.min(15, math.floor(num(InUserSamples, req, 3) + 0.5)))
+		if want_blur then samples = math.max(samples, 10) end
+		local shutter = math.max(0.1, num(InUserShutter, req, 1.0))
+		local fattrs = {}
+		for k, v in pairs(attrs) do fattrs[k] = v end
+		fattrs.IMG_Depth = IMDP_128bitFloat
+		fattrs.IMG_CopyChannels = false
+		fattrs.IMG_NoData = false
+		fattrs.IMG_MotionBlurQuality = false
+		local acc = Image(fattrs)
+		acc:Clear()
+		local pass = Image(fattrs)
+		local w = 1.0 / samples
+		local merge = {
+			MO_ApplyMode = "Merge", MO_BurnIn = 1,
+			MO_XOffset = 0.5, MO_YOffset = 0.5, MO_XSize = 1.0, MO_YSize = 1.0,
+			MO_XAxis = 0.5, MO_YAxis = 0.5, MO_Angle = 0.0,
+		}
+		for i = 0, samples - 1 do
+			pass:Clear()
+			local tt = now
+			if want_mb then tt = now - shutter * 0.5 + (i + 0.5) * (shutter / samples) end
+			local vx, vy = 0, 0
+			if want_blur then vx, vy = vogel(i, samples) end
+			draw(pass, p, lay, tt, vx, vy)
+			pass:Gain(w, w, w, w)
+			acc:Merge(pass, merge)
+		end
+		acc:Crop(out, {})
+	end
+	OutImage:Set(req, out)
+end
+
+function Process(req)
+	local ok, err = pcall(render, req)
+	if not ok then
+		print("[Glyph Flow] render failed: " .. tostring(err))
+		pcall(function() OutImage:Set(req, nil) end)
+	end
+end

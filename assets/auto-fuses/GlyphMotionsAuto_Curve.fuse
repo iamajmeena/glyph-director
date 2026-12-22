@@ -1,0 +1,253 @@
+-- Glyph Motions Auto curve text: Auto's own copy of the Glyph curve engine (class GlyphCurveAuto). Generated; do not edit.
+-- Glyph Motions: editable Bezier-path text, source-derived bounce and slide.
+FuRegisterClass("GlyphCurveAuto", CT_Tool, {
+    REGS_Name="Glyph Motion Auto Curve Text", REGS_Category="Glyph Motions Auto", REGS_OpIconString="GAr",
+    REG_NoObjMatCtrls=true, REG_NoMotionBlurCtrls=true, REG_OpNoMask=true, REG_TimeVariant=true,
+})
+local M=(function()
+-- Glyph Curve: source-derived maths, independent of Fusion.
+-- Evidence: itsbhavya_curve_text/aep_full.json, Pre-comp 1.
+local M = {}
+local pi = math.pi
+function M.clamp(x,a,b) return math.max(a,math.min(b,x)) end
+-- Animation Composer 4WS selector: Delay 40, Frequency 100, Decay 50.
+function M.bounce(frame,index,count,duration,delay)
+    local d=delay/math.max(1,count)
+    local span=math.max(.001,1-d*(count-1))
+    local u=(frame/duration-(index-1)*d)/span
+    if u<=0 then return 1 end
+    if u>=1 then return 0 end
+    local r=math.cos(2*pi*u)*math.exp(-5*u)
+    if u>=.8 then r=r*(1-(u-.8)/.2) end
+    return r
+end
+-- create: linear last margin -3259 -> 0 in six frames, velocity elastic.
+function M.slide(frame,fps)
+    local duration=6/30
+    local t=frame/fps
+    if t<=0 then return -3259 end
+    if t<duration then return -3259*(1-t/duration) end
+    t=t-duration
+    return (3259/duration)*.1*math.sin((40/30)*t*2*pi)/math.exp(6*t)
+end
+M.paths={
+    -- {x,y,inX,inY,outX,outY}, verbatim source geometry.
+    {
+        {-672.116394,-205.390213,0,0,0,0},
+        {777.180475,-55.110921,-590.002508,70.429494,590.002387,-70.429487},
+    },
+    {
+        {-1325.353149,-233.750367,0,0,0,0},
+        {-33.508422,45.756664,-648.896137,-31.857392,680.324652,33.400624},
+        {1380.082460,-131.247402,-247.740839,151.461552,312.538024,-191.076572},
+    },
+    {
+        {-660.715820,-31.669126,0,0,0,0},
+        {-53.169731,-130.525619,-199.757713,-3.485825,199.758206,3.485825},
+        {617.116232,1.271607,-257.802942,-82.858705,226.327616,72.742462},
+    },
+}
+local function cubic(a,b,u)
+    local v=1-u
+    local x=v*v*v*a[1]+3*v*v*u*(a[1]+a[5])+3*v*u*u*(b[1]+b[3])+u*u*u*b[1]
+    local y=v*v*v*a[2]+3*v*v*u*(a[2]+a[6])+3*v*u*u*(b[2]+b[4])+u*u*u*b[2]
+    return x,y
+end
+-- Arc-length table; continuous extension makes off-path slide travel valid.
+function M.path(which,curve)
+    local src=M.paths[which] or M.paths[1]
+    local tab,total={},0
+    local scale=src[#src][1]-src[1][1]
+    for seg=1,#src-1 do
+        for k=(seg==1 and 0 or 1),80 do
+            local x,y=cubic(src[seg],src[seg+1],k/80)
+            x=x/scale; y=-y/scale*curve
+            local prev=tab[#tab]
+            if prev then total=total+math.sqrt((x-prev.x)^2+(y-prev.y)^2) end
+            tab[#tab+1]={x=x,y=y,s=total}
+        end
+    end
+    tab.length=total
+    return tab
+end
+function M.at(tab,s)
+    local i=2
+    if s>=tab.length then i=#tab
+    elseif s>0 then
+        local lo,hi=2,#tab
+        while lo<hi do
+            local mid=math.floor((lo+hi)/2)
+            if tab[mid].s<s then lo=mid+1 else hi=mid end
+        end
+        i=lo
+    end
+    local a,b=tab[i-1],tab[i]
+    local t=(s-a.s)/math.max(.0000001,b.s-a.s)
+    return a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t,math.atan2(b.y-a.y,b.x-a.x)
+end
+return M
+
+end)()
+local DEG=math.pi/180
+local function slider(label,id,default,lo,hi)
+    return self:AddInput(label,id,{LINKID_DataType="Number",INPID_InputControl="SliderControl",
+        INP_Default=default,INP_MinScale=lo,INP_MaxScale=hi,ICS_ControlPage="Controls"})
+end
+local function combo(label,id,names,default)
+    local t={LINKID_DataType="Number",INPID_InputControl="ComboControl",INP_Default=default or 0,INP_Integer=true,ICS_ControlPage="Controls"}
+    for _,name in ipairs(names) do t[#t+1]={CCS_AddString=name} end
+    return self:AddInput(label,id,t)
+end
+function Create()
+    InText=self:AddInput("Text","Text",{LINKID_DataType="Text",INPID_InputControl="TextEditControl",TEC_Lines=2,ICS_ControlPage="Controls"})
+    InFont=self:AddInput("Font","Font",{LINKID_DataType="Text",INPID_InputControl="FontFileControl",IC_ControlGroup=1,IC_ControlID=0,ICS_ControlPage="Controls"})
+    InStyle=self:AddInput("Style","Style",{LINKID_DataType="Text",INPID_InputControl="FontFileControl",IC_ControlGroup=1,IC_ControlID=1,ICS_ControlPage="Controls"})
+    InSize=slider("Size","Size",.11,.02,.25)
+    InTracking=slider("Letter spacing","Tracking",.97,.6,1.4)
+    InPosition=self:AddInput("Position","Position",{LINKID_DataType="Point",INPID_InputControl="OffsetControl",INP_DefaultX=.5,INP_DefaultY=.5,ICS_ControlPage="Controls"})
+    InCurve=slider("Curve","Curve",100,-100,100)
+    InPath=combo("Curve shape","PathShape",{"Soft arc","Flow arc","Crown arc"})
+    InEntry=combo("Entry","Entry",{"Character bounce","Slide on curve","Whole-word bounce"})
+    InSpeed=slider("Speed","Speed",1,.25,3)
+    InStagger=slider("Character stagger","Stagger",.4,0,.9)
+    InDelay=slider("Start delay (seconds)","StartDelay",0,0,4)
+    InOut=slider("Animate out","AnimateOut",0,0,1)
+    InMB=slider("Motion blur","MotionBlur",.5,0,1)
+    InSpatial=slider("3D appearance","Spatial",0,0,1)
+    InDepth=slider("Depth","Depth",0,-3,2)
+    InWorldX=slider("Horizontal position","WorldX",0,-2,2)
+    InWorldY=slider("Vertical position","WorldY",0,-3,3)
+    InYaw=slider("Yaw","Yaw",-14,-60,60)
+    InPitch=slider("Pitch","Pitch",7,-60,60)
+    InCameraPush=slider("Camera push","CameraPush",.6,0,1.5)
+    InCameraDrift=slider("Camera drift","CameraDrift",.08,0,.5)
+    InDepthBlur=slider("Depth blur","DepthBlur",.5,0,2)
+    for n=1,2 do
+        for i,k in ipairs({"Red","Green","Blue"}) do
+            local id=k..n
+            _G["In"..id]=self:AddInput(k.." "..n,id,{LINKID_DataType="Number",INPID_InputControl="ColorControl",IC_ControlGroup=n+1,IC_ControlID=i-1,INP_Default=(n==1 and 1 or ({1,.74,.48})[i]),ICS_ControlPage="Controls"})
+        end
+    end
+    OutImage=self:AddOutput("Output","Output",{LINKID_DataType="Image",LINK_Main=1})
+end
+local function num(inp,req,default)
+    local ok,v=pcall(function() return inp:GetValue(req).Value end)
+    return ok and type(v)=="number" and v or default
+end
+local fontcache={}
+local function fontget(family,style)
+    local key=family.."|"..style
+    if fontcache[key] then return fontcache[key] end
+    for _,pair in ipairs({{family,style},{family,"Regular"},{"Arial","Bold"}}) do
+        local ok,tfm=pcall(function() return TextStyleFontMetrics(TextStyleFont(pair[1],pair[2])) end)
+        if ok and tfm and tfm.Scale and tfm.Scale~=0 then
+            local f={tfm=tfm,shapes={}};fontcache[key]=f;return f
+        end
+    end
+end
+local function codepoints(s)
+    local out={}
+    local i=1
+    while i<=#s do
+        local a=s:byte(i);local cp,n=a,1
+        if a>=240 then n=4;cp=a-240 elseif a>=224 then n=3;cp=a-224 elseif a>=192 then n=2;cp=a-192 end
+        for j=1,n-1 do cp=cp*64+((s:byte(i+j) or 128)-128) end
+        if cp~=10 and cp~=13 then out[#out+1]=cp end
+        i=i+n
+    end
+    return out
+end
+local function paint(img,shape,r,g,b,a)
+    if a<=.001 then return end
+    local ch=ImageChannel(img,8);ch:SetStyleFill(FillStyle());ch:ShapeFill(shape)
+    local cs=ChannelStyle();cs.Color=Pixel{R=r*a,G=g*a,B=b*a,A=a};ch:PutToImage("CM_Paint",cs)
+end
+local function render(req)
+    local comp=self.Comp;local w=comp:GetPrefs("Comp.FrameFormat.Width");local h=comp:GetPrefs("Comp.FrameFormat.Height")
+    local attrs={IMG_Width=w,IMG_Height=h,IMG_Depth=IMDP_128bitFloat,IMG_XScale=1,IMG_YScale=1,IMG_Quality=true,IMG_MotionBlurQuality=false}
+    local out=Image(attrs);out:Clear()
+    local f=fontget(InFont:GetValue(req).Value,InStyle:GetValue(req).Value)
+    if not f then OutImage:Set(req,out);return end
+    local cps=codepoints(InText:GetValue(req).Value or "")
+    if #cps==0 then OutImage:Set(req,out);return end
+    local size=num(InSize,req,.11);local track=num(InTracking,req,.97)
+    local widths,total={},0
+    for i,cp in ipairs(cps) do
+        widths[i]=math.max(0,f.tfm:CharacterWidth(cp))*size*10*track
+        total=total+widths[i]
+    end
+    -- Avoid touching the frame in the settled state, including long pasted lines.
+    local fit=math.min(1,.74/math.max(.001,total));size=size*fit;total=total*fit
+    for i=1,#widths do widths[i]=widths[i]*fit end
+    local which=math.floor(num(InPath,req,0))+1
+    local path=M.path(which,num(InCurve,req,100)/100)
+    local mx,my=M.at(path,path.length*.5)
+    local span=math.max(total*1.32,size*3)
+    local pos=InPosition:GetValue(req);local cx=pos.X;local cy=pos.Y*h/w
+    local speed=math.max(.01,num(InSpeed,req,1))
+    local fps=comp:GetPrefs("Comp.FrameFormat.Rate") or 30
+    local now=(req.Time-(comp.GlobalStart or 0))/fps-num(InDelay,req,0)
+    local entry=math.floor(num(InEntry,req,0));local stagger=M.clamp(num(InStagger,req,.4),0,.95)
+    local ending=((comp.GlobalEnd or 149)-(comp.GlobalStart or 0)+1)/fps
+    local tail=1
+    if num(InOut,req,0)>.5 then tail=M.clamp((ending-1/fps-(req.Time-(comp.GlobalStart or 0))/fps)/.25,0,1) end
+    local colors={{num(InRed1,req,1),num(InGreen1,req,1),num(InBlue1,req,1)},{num(InRed2,req,1),num(InGreen2,req,.74),num(InBlue2,req,.48)}}
+    local mb=num(InMB,req,.5);local samples=mb>.001 and 6 or 1
+    local spatial=num(InSpatial,req,0)>.5
+    local yaw=num(InYaw,req,-14)*DEG;local pitch=num(InPitch,req,7)*DEG
+    local progress=M.clamp((req.Time-(comp.GlobalStart or 0))/fps/math.max(.001,ending),0,1)
+    local cameraZ=4.8-num(InCameraPush,req,.6)*progress
+    local cameraX=num(InCameraDrift,req,.08)*progress
+    local acc=samples>1 and Image(attrs) or out
+    acc:Clear()
+    for sample=1,samples do
+        local img=samples>1 and Image(attrs) or out;img:Clear()
+        local t=now+(sample-(samples+1)/2)/samples*mb/fps
+        local cursor=-total/2
+        for i,cp in ipairs(cps) do
+            local r=entry==1 and 0 or M.bounce(t*30*speed,entry==2 and 1 or i,entry==2 and 1 or #cps,39,stagger)
+            local alpha=(t<0 and 0 or M.clamp(1-r,0,1))*tail
+            local sz=entry==1 and 1 or math.max(.001,1-r)
+            local slide=entry==1 and M.slide(t*30*speed,30)/389.10001*size or 0
+            local arc=path.length/2+(cursor+widths[i]/2+slide)/span
+            local x,y,angle=M.at(path,arc)
+            local px=cx+(x-mx)*span;local py=cy+(y-my)*span
+            if entry==2 then px=cx+(px-cx)*sz;py=cy+(py-cy)*sz end
+            py=py-r*100/389.10001*size
+            local projection,sx,sy=1,1,1
+            if spatial then
+                local lx=(px-.5)*4.1;local ly=(py-.5*h/w)*4.1
+                local wx=lx*math.cos(yaw)+num(InWorldX,req,0)
+                local wy=ly*math.cos(pitch)+num(InWorldY,req,0)
+                local wz=num(InDepth,req,0)-lx*math.sin(yaw)+ly*math.sin(pitch)
+                local distance=math.max(.4,cameraZ-wz)
+                projection=4.1*1.657/distance
+                px=.5+(wx-cameraX)*1.657/distance
+                py=.5*h/w+(wy-cameraX*.25)*1.657/distance
+                sx=math.cos(yaw);sy=math.cos(pitch)
+            end
+            local shape=f.shapes[cp]
+            if shape==nil then shape=f.tfm:GetCharacterShape(cp,false) or false;f.shapes[cp]=shape end
+            if shape then
+                local m=Matrix4();m:Scale(size/f.tfm.Scale*sz*projection*sx,size/f.tfm.Scale*sz*projection*sy,1)
+                m:RotZ(angle/DEG-(entry==2 and 0 or r*120));m:Move(px,py,0)
+                local u=M.clamp((cursor+total/2)/math.max(total,.001),0,1)
+                paint(img,shape:TransformOfShape(m),colors[1][1]*(1-u)+colors[2][1]*u,colors[1][2]*(1-u)+colors[2][2]*u,colors[1][3]*(1-u)+colors[2][3]*u,alpha)
+            end
+            cursor=cursor+widths[i]
+        end
+        if samples>1 then
+            img:Gain(1/samples,1/samples,1/samples,1/samples)
+            acc:Merge(img,{MO_ApplyMode="Merge",MO_BurnIn=1,MO_XOffset=.5,MO_YOffset=.5,MO_XSize=1,MO_YSize=1,MO_XAxis=.5,MO_YAxis=.5,MO_Angle=0})
+        end
+    end
+    OutImage:Set(req,acc)
+end
+function Process(req)
+    local ok,err=pcall(render,req)
+    if not ok then
+        local file=io.open((os.getenv("TEMP") or ".").."/glyphcurve_error.log","a")
+        if file then file:write(tostring(err).."\n");file:close() end
+        OutImage:Set(req,nil)
+    end
+end

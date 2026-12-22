@@ -1,0 +1,2441 @@
+-- Glyph Caption Style — styled word-by-word captions for Glyph Motions ("13. Caption Styles").
+-- Entrances: engine/glyph_entrance.lua (22 presets + timing, REA of Kalakar 2.2.0, see
+-- research/plugins/kalakar/SPEC.md). Looks (fill, gradient, stroke, CSS-style chained
+-- drop-shadows, glow stages, hero word, second-line face, boxes, page motion) follow the
+-- same source's style data. Text helpers are shared with GlyphCaption.src.fuse.
+-- Do not edit GlyphStyle.fuse by hand: edit this file and run build_glyphstyle.py.
+
+FuRegisterClass("GlyphStyleAuto", CT_Tool, {
+	REGS_Name = "Glyph Motion Auto Caption Style",
+	REGS_Category = "Glyph Motions Auto",
+	REGS_OpIconString = "GSt",
+	REGS_OpDescription = "Glyph Motions styled caption engine.",
+	REG_NoObjMatCtrls = true,
+	REG_NoMotionBlurCtrls = true,
+	REG_OpNoMask = true,
+	REG_TimeVariant = true,
+})
+
+local E = (function()
+-- Glyph Entrance: word-entrance presets for Glyph Caption Style (GlyphStyle.fuse).
+-- Source (REA, 2026-12-03): Kalakar 2.2.0 renderer, split from its source map:
+--   remotion/engine/transition-presets.ts  (22 presets, every key, value and bezier)
+--   remotion/engine/transitions.ts         (natural lengths, DEFAULT_PRESET_MS 300)
+--   remotion/engine/word-entrance.ts       (fit-to-word timing, 60 ms stagger, floors)
+--   remotion/engine/fit.ts, outs.ts        (compress-to-budget, 150 ms exit)
+--   lib/utils.ts valueAt                   (segment / hold / bezier interpolation)
+-- Numbers are copied 1:1; only the language changed. Frames are composition
+-- frames; "px" are caption pixels on a 1080 short edge (the caller scales them).
+-- No Fusion dependencies, so it can be unit-tested with plain Lua.
+local E = {}
+
+E.ids = { "fade", "pop", "zoom", "scale", "slide-left", "slide-up", "rise", "blur-rise", "hook",
+	"glide", "punch", "slam", "wobble", "flicker", "drop", "bounce", "spin", "soft-focus",
+	"expand", "typewriter", "glitch", "ink" }
+
+local NATURAL_MS = { pop = 375, slam = 290, rise = 420, ["blur-rise"] = 450, bounce = 500, spin = 670 }
+E.DEFAULT_PRESET_MS = 300
+function E.natural_ms(id) return NATURAL_MS[id] or E.DEFAULT_PRESET_MS end
+
+local GLIDE_CURVE = { 0.16, 0.9, 0.3, 1 }
+local SWING_CURVE = { 0.2, 0.85, 0.3, 1 }
+local PENDULUM_CURVE = { 0.37, 0, 0.63, 1 }
+local RISE_CURVE = { 0, 0.55, 0.45, 1 }
+local SETTLE_CURVE = { 0.45, 0, 0.55, 1 }
+local FALL_CURVE = { 0.55, 0, 1, 0.45 }
+local DROP_FALL_CURVE = { 0.11, 0, 0.5, 0 }
+local DROP_LANDS_AT, DROP_REBOUND, DROP_REBOUND_FRAMES = 0.6, 0.15, 5
+local LETTER_FADE_MS = 45
+local BLUR_RISE_CURVE = { 0.25, 0.46, 0.45, 0.94 }
+local BLUR_RISE_BLUR_EM = 0.06
+local ANCHOR_EM = 0.36
+
+local POP_SCALE = { from = 0.2, pieces = { { at = 0.6667, to = 1.08, ease = { 0.264, 0.229, 0.327, 1 } },
+	{ at = 1, to = 1, ease = { 0.213, 0, 0.947, 1 } } } }
+local POP_FADE = { from = 0, pieces = { { at = 0.4444, to = 1, ease = { 0.141, 0.394, 0.679, 1 } } } }
+local SLAM_SCALE = { from = 1.6, pieces = { { at = 1, to = 1, ease = { 0.585, 0.797, 0.73, 1 } } } }
+local SLAM_FADE = { from = 0, pieces = { { at = 0.7143, to = 1, ease = { 0, 0.273, 0.01, 0.395 } } } }
+local SLAM_BLUR = { from = 10, pieces = { { at = 0.7143, to = 0, ease = { 0.288, 0.485, 0.69, 0.903 } } } }
+local RISE_EM = { from = 2.4, pieces = { { at = 1, to = 0, ease = { 0.447, 0.516, 0.33, 1 } } } }
+local RISE_FADE = { from = 0, pieces = { { at = 0.7, to = 1, ease = { 0, 0.452, 0.878, 1 } } } }
+local RISE_BLUR = { from = 6, pieces = { { at = 0.2, to = 0, ease = "linear" } } }
+local BOUNCE_EM = { from = 1.5, pieces = { { at = 0.42, to = -0.32, ease = { 0.104, 3e-3, 0.298, 1 } },
+	{ at = 0.72, to = 0.07, ease = SETTLE_CURVE }, { at = 1, to = 0, ease = SETTLE_CURVE } } }
+local BOUNCE_SCALE = { from = 0.78, pieces = { { at = 0.42, to = 1.06, ease = { 0.259, 0.208, 0.434, 1 } },
+	{ at = 0.72, to = 0.99, ease = SETTLE_CURVE }, { at = 1, to = 1, ease = SETTLE_CURVE } } }
+local BOUNCE_FADE = { from = 0, pieces = { { at = 0.3, to = 1, ease = { 0, 0.42, 0.744, 1 } } } }
+local SPIN_TURN = { from = 90, pieces = { { at = 1, to = 0, ease = { 0.326, 0.998, 0.614, 1 } } } }
+local SPIN_SCALE = { from = 0.54, pieces = { { at = 1, to = 1, ease = { 0.08, 5e-3, 0.632, 1 } } } }
+local SPIN_FADE = { from = 0, pieces = { { at = 0.625, to = 1, ease = { 0, 0.404, 0.506, 0.817 } } } }
+
+local function round(v) return math.floor(v * 1e4 + 0.5) / 1e4 end
+local function ident(v) return v end
+
+local function curved(name, curve, frames, map, extra)
+	map = map or ident
+	local steps, values, segs = { 0 }, { round(map(curve.from)) }, {}
+	for i, piece in ipairs(curve.pieces) do
+		steps[i + 1] = round(piece.at * frames)
+		values[i + 1] = round(map(piece.to))
+		segs[i] = piece.ease
+	end
+	local part = { name = name, steps = steps, values = values, segments = segs }
+	for k, v in pairs(extra or {}) do part[k] = v end
+	return part
+end
+
+local function around(centre, by) return function(v) return centre + (v - centre) * by end end
+local function anchored_low(scales, frames, map)
+	return curved("translateY", scales, frames, function(s) return (1 - map(s)) * ANCHOR_EM end, { unit = "em" })
+end
+local function scaled(values, by)
+	local out = {}
+	for i, v in ipairs(values) do out[i] = (v == 0) and 0 or v * by end
+	return out
+end
+local function holds(n) local t = {} for i = 1, n do t[i] = "hold" end return t end
+local function fill(n, c) local t = {} for i = 1, n do t[i] = c end return t end
+
+-- presetKeyframes(id, { direction, frames }) with the default shape (no params).
+function E.keyframes(id, frames, direction)
+	local f = frames
+	local sign = (direction == "down") and -1 or 1
+	local function at(x) return f * x end
+	if id == "glide" then
+		-- glideKeyframes({}, frames): from below, 12 px, quick fade, 7 own frames.
+		local own = 7
+		local function g(fr) return fr * f / own end
+		return {
+			{ name = "fade", steps = { 0, g(3) }, values = { 0, 1 } },
+			{ name = "translateY", steps = { 0, f }, values = { 12, 0 }, bezier = GLIDE_CURVE },
+		}
+	elseif id == "slam" then
+		local scale = around(1, 1)
+		return {
+			anchored_low(SLAM_SCALE, f, scale),
+			curved("scaleEffect", SLAM_SCALE, f, scale),
+			curved("fade", SLAM_FADE, f),
+			curved("blurEffect", SLAM_BLUR, f, function(px) return px * math.max(0.5, 1) end),
+		}
+	elseif id == "punch" then
+		return {
+			{ name = "scaleEffect", steps = { 0, f * 0.4 }, values = { 1.6, 1 } },
+			{ name = "fade", steps = { 0, f * 0.4 }, values = { 0, 1 } },
+		}
+	elseif id == "wobble" then
+		return {
+			{ name = "fade", steps = { 0, 0.01, f }, values = { 0, 1, 1 }, segments = holds(2) },
+			{ name = "rotate", steps = { 0, at(0.3), at(0.62), f }, values = { -8, 6, -3, 0 },
+				segments = fill(3, PENDULUM_CURVE) },
+		}
+	elseif id == "flicker" then
+		return { { name = "fade", steps = { 0, at(0.06), at(0.14), at(0.22), at(0.3), at(0.38), f },
+			values = { 0, 1, 0.15, 1, 0.2, 1, 1 }, segments = holds(6) } }
+	elseif id == "drop" then
+		local rebound = DROP_REBOUND * math.min(1, f * (1 - DROP_LANDS_AT) / DROP_REBOUND_FRAMES)
+		return {
+			{ name = "translateY", steps = { 0, at(DROP_LANDS_AT), at(0.78), f },
+				values = scaled({ -1, 0, -rebound, 0 }, 40), shortens = true,
+				segments = { DROP_FALL_CURVE, RISE_CURVE, FALL_CURVE } },
+			{ name = "fade", steps = { 0, at(0.15) }, values = { 0, 1 } },
+		}
+	elseif id == "bounce" then
+		local reach = math.min(2.25, 40 / 40)
+		return {
+			curved("translateY", BOUNCE_EM, f, function(em) return em * reach end, { unit = "em", shortens = true }),
+			curved("scaleEffect", BOUNCE_SCALE, f, around(1, math.min(1.5, reach)), { shortens = true }),
+			curved("fade", BOUNCE_FADE, f),
+		}
+	elseif id == "spin" then
+		local turn = 75 / 75
+		local scale = around(1, math.min(1.6, math.max(0.4, turn)))
+		return {
+			anchored_low(SPIN_SCALE, f, scale),
+			curved("rotate", SPIN_TURN, f, function(d) return sign * d * turn end),
+			curved("scaleEffect", SPIN_SCALE, f, scale),
+			curved("fade", SPIN_FADE, f),
+		}
+	elseif id == "soft-focus" then
+		return {
+			{ name = "blurEffect", steps = { 0, f }, values = { 10, 0 } },
+			{ name = "fade", steps = { 0, f }, values = { 0, 1 } },
+		}
+	elseif id == "expand" then
+		return {
+			{ name = "spreadX", steps = { 0, f }, values = { 0.4 - 1, 0 } },
+			{ name = "fade", steps = { 0, f * 0.6 }, values = { 0, 1 } },
+		}
+	elseif id == "typewriter" then
+		return { { name = "fade", steps = { 0, math.min(f, LETTER_FADE_MS / 300 * f), f }, values = { 0, 1, 1 } } }
+	elseif id == "glitch" then
+		local st = { 0, at(0.12), at(0.24), at(0.36), at(0.5), at(0.62), f }
+		return {
+			{ name = "fade", steps = st, values = { 0, 1, 0.1, 0.9, 0.3, 1, 1 }, segments = holds(6) },
+			{ name = "translateX", steps = st, values = scaled({ -1, 0.7, -0.5, 0.8, -0.3, 0, 0 }, 6), segments = holds(6) },
+			{ name = "colourSplit", steps = st, values = scaled({ 0.8, 0, -0.6, 0.5, 0, 0, 0 }, 6), segments = holds(6) },
+		}
+	elseif id == "ink" then
+		return {
+			{ name = "clipReveal", steps = { 0, f }, values = { 0, 100 }, edge = (direction == "down") and "right" or "left" },
+			{ name = "fade", steps = { 0, f * 0.15 }, values = { 0, 1 } },
+		}
+	elseif id == "fade" then
+		return { { name = "fade", steps = { 0, f }, values = { 0, 1 } } }
+	elseif id == "pop" then
+		local by = (1 - 0.5) / 0.5
+		local scale = function(v)
+			if v < 1 then return math.max(0.05, 1 + (v - 1) * by) end
+			return 1 + (v - 1) * ((direction == "down") and 0.4 or 1)
+		end
+		return {
+			anchored_low(POP_SCALE, f, scale),
+			curved("scaleEffect", POP_SCALE, f, scale),
+			curved("fade", POP_FADE, f),
+		}
+	elseif id == "zoom" then
+		return {
+			{ name = "scaleEffect", steps = { 0, f }, values = { (direction == "down") and 0.7 or 1.5, 1 } },
+			{ name = "blurEffect", steps = { 0, f * 0.7 }, values = { 5, 0 } },
+			{ name = "fade", steps = { 0, f * 0.6 }, values = { 0, 1 } },
+		}
+	elseif id == "scale" then
+		return {
+			{ name = "scaleEffect", steps = { 0, f }, values = { (direction == "down") and 1.5 or 0, 1 } },
+			{ name = "fade", steps = { 0, f * 0.8 }, values = { 0, 1 } },
+		}
+	elseif id == "slide-left" then
+		return {
+			{ name = "translateX", steps = { 0, f }, values = { sign * 100, 0 } },
+			{ name = "fade", steps = { 0, f * 0.7 }, values = { 0, 1 } },
+		}
+	elseif id == "slide-up" then
+		return {
+			{ name = "translateY", steps = { 0, f }, values = { sign * 100, 0 } },
+			{ name = "fade", steps = { 0, f * 0.7 }, values = { 0, 1 } },
+		}
+	elseif id == "rise" then
+		local reach = math.sqrt(12 / 12)
+		return {
+			curved("translateY", RISE_EM, f, function(em) return sign * em * reach end, { unit = "em" }),
+			curved("fade", RISE_FADE, f),
+			curved("blurEffect", RISE_BLUR, f, function(px) return px * reach end),
+		}
+	elseif id == "blur-rise" then
+		return {
+			{ name = "translateY", steps = { 0, f }, values = { sign * 1.2, 0 }, unit = "em", segments = { BLUR_RISE_CURVE } },
+			{ name = "fade", steps = { 0, f }, values = { 0, 1 } },
+			{ name = "blurEffect", steps = { 0, f * 0.4 }, values = { BLUR_RISE_BLUR_EM, 0 }, unit = "em" },
+		}
+	elseif id == "hook" then
+		local reach = 24 / 24
+		return {
+			{ name = "fade", steps = { 0, at(0.22) }, values = { 0, 1 } },
+			{ name = "translateX", steps = { 0, at(0.22), at(0.33), at(0.44), at(0.67), f },
+				values = scaled({ 3, 20, 24, 15, 4, 0 }, sign * reach) },
+			{ name = "translateY", steps = { 0, at(0.22), at(0.44), at(0.67), f },
+				values = scaled({ -17, 1, 11, 6, 0 }, reach) },
+			{ name = "rotate", steps = { 0, at(0.33), at(0.44), f }, values = scaled({ -4, -1.2, 1.4, 0 }, sign * reach) },
+		}
+	end
+	return {}
+end
+
+------------------------------------------------------------------------------
+-- Interpolation (Remotion interpolate + Easing.bezier, as lib/utils.ts valueAt)
+------------------------------------------------------------------------------
+
+local function bezier_fn(x1, y1, x2, y2)
+	return function(u)
+		if u <= 0 then return 0 end
+		if u >= 1 then return 1 end
+		local lo, hi = 0, 1
+		local t = u
+		for _ = 1, 40 do
+			t = (lo + hi) / 2
+			local x = 3 * (1 - t) * (1 - t) * t * x1 + 3 * (1 - t) * t * t * x2 + t * t * t
+			if x < u then lo = t else hi = t end
+		end
+		t = (lo + hi) / 2
+		return 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t
+	end
+end
+local bez_cache = {}
+local function ease_of(b)
+	if not b or b == "linear" then return nil end
+	local key = table.concat(b, ",")
+	if not bez_cache[key] then bez_cache[key] = bezier_fn(b[1], b[2], b[3], b[4]) end
+	return bez_cache[key]
+end
+E.bezier = bezier_fn
+
+local function interp(frame, steps, values, ease, clamp_left)
+	local n = #steps
+	if n == 1 then return values[1] end
+	if frame <= steps[1] then
+		if clamp_left then return values[1] end
+		local span = (steps[2] - steps[1]); if span == 0 then span = 1 end
+		local u = (frame - steps[1]) / span
+		if ease then u = ease(u) end
+		return values[1] + (values[2] - values[1]) * u
+	end
+	if frame >= steps[n] then return values[n] end
+	local i = 1
+	while i < n - 1 and frame >= steps[i + 1] do i = i + 1 end
+	local span = steps[i + 1] - steps[i]; if span == 0 then span = 1 end
+	local u = (frame - steps[i]) / span
+	if ease then u = ease(u) end
+	return values[i] + (values[i + 1] - values[i]) * u
+end
+
+-- One channel at a (non-negative) frame. Blur ignores a channel-wide bezier (as the source).
+function E.value(part, frame)
+	if frame < 0 then frame = 0 end
+	local segs = part.segments
+	local ease = (part.name ~= "blurEffect") and ease_of(part.bezier) or nil
+	if not segs or #part.steps < 2 then
+		return interp(frame, part.steps, part.values, ease, true)
+	end
+	local s, v = part.steps, part.values
+	local i = 1
+	while i < #s - 1 and frame >= s[i + 1] do i = i + 1 end
+	local seg = segs[i]
+	if seg == "hold" then return (frame >= s[i + 1]) and v[i + 1] or v[i] end
+	local e = (seg == "linear") and nil or (type(seg) == "table" and ease_of(seg) or ease)
+	return interp(frame, { s[i], s[i + 1] }, { v[i], v[i + 1] }, e, i ~= 1)
+end
+
+local function last_step(variants)
+	local m = 0
+	for _, p in ipairs(variants) do m = math.max(m, p.steps[#p.steps] or 0) end
+	return m
+end
+E.last_step = last_step
+
+------------------------------------------------------------------------------
+-- Timing (word-entrance.ts / fit.ts)
+------------------------------------------------------------------------------
+
+E.STAGGER_MS = 60
+local SHORTEST_PICKED_MOTION_MS, SHORTEST_SPRING_MS, FASTEST_TURN_DEG_PER_MS = 150, 270, 0.5
+E.LANDING_REST_MS = 100
+E.OUT_REST_MS = 150
+E.TYPEWRITER_LETTER_MS = 83
+
+local function settled_frame(variants)
+	local latest = 0
+	for _, part in ipairs(variants) do
+		local last = part.values[#part.values]
+		local idx = #part.values
+		while idx > 1 and part.values[idx - 1] == last do idx = idx - 1 end
+		latest = math.max(latest, part.steps[idx] or 0)
+	end
+	return latest
+end
+
+local function swings(part)
+	local segs = part.segments
+	if segs and #segs > 0 then
+		local all = true
+		for _, s in ipairs(segs) do if s ~= "hold" then all = false end end
+		if all then return false end
+	end
+	local turns, heading = 0, 0
+	for i = 2, #part.values do
+		local d = part.values[i] - part.values[i - 1]
+		local st = (d > 0) and 1 or ((d < 0) and -1 or 0)
+		if st ~= 0 and heading ~= 0 and st ~= heading then turns = turns + 1 end
+		if st ~= 0 then heading = st end
+	end
+	if part.shortens then return turns > 2 end
+	return turns >= 2
+end
+
+local function turn_ms(variants)
+	local longest = 0
+	for _, p in ipairs(variants) do
+		if p.name == "rotate" and #p.values > 0 then
+			local lo, hi = math.huge, -math.huge
+			for _, v in ipairs(p.values) do lo = math.min(lo, v); hi = math.max(hi, v) end
+			longest = math.max(longest, (hi - lo) / FASTEST_TURN_DEG_PER_MS)
+		end
+	end
+	return longest
+end
+
+local function shortest_picked_ms(variants, fps)
+	local authored = last_step(variants)
+	local authored_ms = authored / fps * 1e3
+	local settled = settled_frame(variants)
+	local stretch = settled > 0 and authored / settled or 1
+	local turn_floor = turn_ms(variants) * stretch
+	for _, p in ipairs(variants) do
+		if swings(p) then return math.max(authored_ms, turn_floor) end
+	end
+	local floor = SHORTEST_PICKED_MOTION_MS
+	for _, p in ipairs(variants) do if p.shortens then floor = SHORTEST_SPRING_MS end end
+	return math.max(floor * stretch, turn_floor)
+end
+
+local function fit_to_budget(preferred, min_ms, budget)
+	local d = math.max(min_ms, math.min(preferred, math.max(budget, min_ms)))
+	return { duration = d, compressed = d < preferred, scale = d / math.max(preferred, 1) }
+end
+
+-- fitWordTiming: returns lead (ms the entrance starts early) and the fitted duration.
+function E.fit_word(preferred, t, min_ms)
+	local budget = math.max(0, t.word_end - t.word_start)
+	local prev = t.prev_start or -math.huge
+	local headroom = math.max(0, math.min(t.word_start - prev - E.STAGGER_MS, t.word_start - 0))
+	local lead = math.min(math.max(0, preferred - budget), headroom)
+	local page_end = t.page_end or t.word_end
+	local room = math.max(budget, page_end - t.word_start) + lead
+	local floor = math.min(min_ms or 0, preferred, room)
+	local quiet = math.max(0, page_end - t.word_end)
+	local rest = math.min(math.max(0, (t.landing_rest or 0) - quiet), math.max(0, budget + lead - floor))
+	local fitted = fit_to_budget(preferred, floor, budget + lead - rest)
+	fitted.lead = lead
+	return fitted
+end
+
+local function scale_steps(steps, duration)
+	local original = steps[#steps]; if not original or original == 0 then original = 1 end
+	local out = {}
+	for i, s in ipairs(steps) do out[i] = s / original * math.max(0, duration) end
+	for i = 2, #out do if out[i] <= out[i - 1] then out[i] = out[i - 1] + 1e-3 end end
+	return out
+end
+
+-- fitWordEntrance: compress the authored entrance into the time the word owns.
+-- Returns the variants to play and the lead in ms.
+function E.fit_entrance(variants, t, fps)
+	local authored = last_step(variants)
+	if authored <= 0 then return {}, 0 end
+	local preferred = authored / fps * 1e3
+	local fitted = E.fit_word(preferred, t, shortest_picked_ms(variants, fps))
+	if not fitted.compressed then return variants, fitted.lead end
+	local out = {}
+	for i, p in ipairs(variants) do
+		local q = {}
+		for k, v in pairs(p) do q[k] = v end
+		q.steps = scale_steps(p.steps, (p.steps[#p.steps] or 0) * fitted.scale)
+		out[i] = q
+	end
+	return out, fitted.lead
+end
+
+-- Evaluate every channel at a frame into one pose.
+-- em: word em in output pixels; px: output pixels per caption pixel.
+function E.pose(variants, frame, em, px)
+	local s = { alpha = 1, dx = 0, dy = 0, scale = 1, rot = 0, blur = 0, spread = 0, clip = 100, split = 0 }
+	for _, p in ipairs(variants) do
+		local v = E.value(p, frame)
+		local unit = (p.unit == "em") and em or px
+		if p.name == "fade" then s.alpha = s.alpha * math.max(0, math.min(1, v))
+		elseif p.name == "translateX" then s.dx = s.dx + v * unit
+		elseif p.name == "translateY" then s.dy = s.dy + v * unit
+		elseif p.name == "scaleEffect" then s.scale = s.scale * v
+		elseif p.name == "rotate" then s.rot = s.rot + v
+		elseif p.name == "blurEffect" then s.blur = s.blur + math.max(0, v) * unit
+		elseif p.name == "spreadX" then s.spread = v
+		elseif p.name == "clipReveal" then s.clip = v; s.edge = p.edge
+		elseif p.name == "colourSplit" then s.split = v * px
+		end
+	end
+	return s
+end
+
+return E
+end)()
+
+local function slider(label, id, default, lo, hi, extra)
+	local t = {
+		LINKID_DataType = "Number",
+		INPID_InputControl = "SliderControl",
+		INP_Default = default,
+		INP_MinScale = lo,
+		INP_MaxScale = hi,
+	}
+	for k, v in pairs(extra or {}) do t[k] = v end
+	return self:AddInput(label, id, t)
+end
+
+local function checkbox(label, id, default, extra)
+	local t = {
+		LINKID_DataType = "Number",
+		INPID_InputControl = "CheckboxControl",
+		INP_Integer = true,
+		INP_Default = default,
+	}
+	for k, v in pairs(extra or {}) do t[k] = v end
+	return self:AddInput(label, id, t)
+end
+
+local function buttons(label, id, default, names, extra)
+	local t = {
+		LINKID_DataType = "Number",
+		INPID_InputControl = "MultiButtonControl",
+		INP_Integer = true,
+		INP_Default = default,
+	}
+	for _, n in ipairs(names) do
+		t[#t + 1] = { MBTNC_AddButton = n, MBTNCD_ButtonWidth = 1 / #names }
+	end
+	for k, v in pairs(extra or {}) do t[k] = v end
+	return self:AddInput(label, id, t)
+end
+
+local function colour(label, prefix, group, r, g, b)
+	local function one(ch, id, v)
+		return self:AddInput(label .. " " .. ch, prefix .. ch, {
+			LINKID_DataType = "Number", INPID_InputControl = "ColorControl",
+			LINKS_Name = (id == 0) and label or nil,
+			INP_Default = v, INP_MinScale = 0, INP_MaxScale = 1,
+			IC_ControlGroup = group, IC_ControlID = id,
+		})
+	end
+	return one("Red", 0, r), one("Green", 1, g), one("Blue", 2, b)
+end
+
+local function font_pair(label, id, style_id, group)
+	local f = self:AddInput(label, id, {
+		LINKID_DataType = "Text", INPID_InputControl = "FontFileControl",
+		IC_ControlGroup = group, IC_ControlID = 0, INP_DoNotifyChanged = true,
+	})
+	local s = self:AddInput(label .. " Style", style_id, {
+		LINKID_DataType = "Text", INPID_InputControl = "FontFileControl",
+		IC_ControlGroup = group, IC_ControlID = 1, INP_DoNotifyChanged = true,
+	})
+	return f, s
+end
+
+local ENTRANCE_NAMES = { "None", "Fade", "Pop", "Zoom", "Scale", "Slide Side", "Slide Up", "Rise", "Blur Rise",
+	"Hook", "Glide", "Punch", "Slam", "Wobble", "Flicker", "Drop", "Bounce", "Spin", "Soft Focus", "Expand",
+	"Typewriter", "Glitch", "Ink" }
+
+function Create()
+	InBackdrop = self:AddInput("Backdrop", "Backdrop", {
+		-- Resolve must evaluate this caption as a generator with no backdrop.
+		LINKID_DataType = "Image", INP_Required = false,
+	})
+	InText = self:AddInput("Text", "Text", {
+		LINKID_DataType = "Text", INPID_InputControl = "TextEditControl", TEC_Lines = 3, INP_External = false,
+	})
+	local ent = { LINKID_DataType = "Number", INPID_InputControl = "ComboControl", INP_Default = 1, INP_Integer = true }
+	for _, n in ipairs(ENTRANCE_NAMES) do ent[#ent + 1] = { CCS_AddString = n } end
+	InEntrance = self:AddInput("Entrance", "Entrance", ent)
+	InDirection = buttons("Direction", "Direction", 0, { "Up", "Down" })
+	InExit = checkbox("Exit At End", "Exit", 1)
+	InSpeed = slider("Speed", "Speed", 1, 0.25, 3, { INP_MinAllowed = 0.05 })
+	InWordPace = slider("Word Pace", "WordPace", 0.3, 0, 1.5, { INP_MinAllowed = 0 })
+	InStartDelay = slider("Start Delay", "StartDelay", 0, 0, 5, { INP_MinAllowed = 0 })
+	InSpeechClock = self:AddInput("Speech Clock", "SpeechClock", {
+		LINKID_DataType = "Text", INP_External = false, IC_Visible = false,
+	})
+	InCaptionFrames = slider("Caption Frames", "CaptionFrames", 0, 0, 360, { IC_Visible = false, INP_MinAllowed = 0 })
+	InHeroIndex = slider("Speech Hero Index", "HeroIndex", -1, -1, 12, { IC_Visible = false, INP_MinAllowed = -1 })
+	InFitWidth = slider("Fit Width", "FitWidth", 0.68, 0.04, 1, { IC_Visible = false, INP_MinAllowed = 0.04 })
+	InFitHeight = slider("Fit Height", "FitHeight", 1, 0.04, 1, { IC_Visible = false, INP_MinAllowed = 0.04 })
+	InKaraoke = checkbox("Dim Upcoming Words", "Karaoke", 0)
+	InTypeCursor = checkbox("Typewriter Cursor", "TypeCursor", 0)
+
+	InFont, InFontStyle = font_pair("Font", "Font", "Style", 1)
+	InSize = slider("Size", "Size", 0.0375, 0.005, 0.2, { INP_MinAllowed = 0.001 })
+	InCasing = buttons("Casing", "Casing", 0, { "Aa", "AA", "aa" })
+	InTracking = slider("Tracking", "Tracking", 0, -150, 600)
+	InLineSpacing = slider("Line Spacing", "LineSpacing", 1, 0.3, 3, { INP_MinAllowed = 0.1 })
+	InHeroGap = slider("Hero Line Gap", "HeroGap", 0, -0.4, 0.6, { INP_MinAllowed = -1 })
+	InAutoLines = buttons("Auto Lines", "AutoLines", 0, { "As typed", "2", "3" })
+	InPosition = self:AddInput("Position", "Position", {
+		LINKID_DataType = "Point", INPID_InputControl = "OffsetControl", INP_DefaultX = 0.5, INP_DefaultY = 0.46,
+	})
+	InAutoFont = checkbox("Adaptive Font", "AutoFont", 1)
+
+	InRed, InGreen, InBlue = colour("Color", "", 2, 1, 1, 1)
+	InAlpha = slider("Opacity", "Alpha", 1, 0, 1, { INP_MinAllowed = 0, INP_MaxAllowed = 1 })
+	InUpOpacity = slider("Upcoming Opacity", "UpOpacity", 0, 0, 1, { INP_MinAllowed = 0, INP_MaxAllowed = 1 })
+	InUpRed, InUpGreen, InUpBlue = colour("Upcoming", "Up", 3, 1, 1, 1)
+	InActiveOn = checkbox("Active Word Colour", "ActiveOn", 0)
+	InActRed, InActGreen, InActBlue = colour("Active", "Act", 4, 1, 0.88, 0)
+	InGradOn = checkbox("Gradient", "GradOn", 0)
+	InG1Red, InG1Green, InG1Blue = colour("Gradient A", "G1", 5, 1, 1, 1)
+	InG2Red, InG2Green, InG2Blue = colour("Gradient B", "G2", 6, 0.33, 0.33, 0.33)
+	InGradAngle = slider("Gradient Angle", "GradAngle", 180, 0, 360)
+	InGradMid = slider("Gradient Start", "GradMid", 0.45, 0, 1)
+
+	InStroke = slider("Stroke Width", "Stroke", 0, 0, 0.3, { INP_MinAllowed = 0 })
+	InStRed, InStGreen, InStBlue = colour("Stroke", "St", 7, 0, 0, 0)
+	InShOpacity = slider("Shadow Opacity", "ShOpacity", 0, 0, 1, { INP_MinAllowed = 0, INP_MaxAllowed = 1 })
+	InShRed, InShGreen, InShBlue = colour("Shadow", "Sh", 8, 0, 0, 0)
+	InShX = slider("Shadow X", "ShX", 0, -40, 40)
+	InShY = slider("Shadow Y", "ShY", 4, -40, 40)
+	InShBlur = slider("Shadow Blur", "ShBlur", 12, 0, 60, { INP_MinAllowed = 0 })
+	InGlowOpacity = slider("Glow Opacity", "GlowOpacity", 0, 0, 1, { INP_MinAllowed = 0 })
+	InGlRed, InGlGreen, InGlBlue = colour("Glow", "Gl", 9, 1, 1, 1)
+	InGlowSize = slider("Glow Size", "GlowSize", 24, 0, 60, { INP_MinAllowed = 0 })
+	InGlowStages = buttons("Glow Layers", "GlowStages", 1, { "1", "2" })
+	InEngrave = slider("Engrave", "Engrave", 0, 0, 1, { INP_MinAllowed = 0 })
+	InEnRed, InEnGreen, InEnBlue = colour("Engrave", "En", 10, 1, 1, 1)
+	InEngraveHero = checkbox("Engrave Hero Only", "EngraveHero", 0)
+	InJiggle = checkbox("Jiggle Letters", "Jiggle", 0)
+
+	InHeroScale = slider("Hero Size", "HeroScale", 2, 0.5, 6, { INP_MinAllowed = 0.1 })
+	InHeroFont, InHeroStyle = font_pair("Hero Font", "HeroFont", "HeroStyle", 11)
+	InHeroCasing = buttons("Hero Casing", "HeroCasing", 0, { "Same", "AA", "aa" })
+	InHeRed, InHeGreen, InHeBlue = colour("Hero", "He", 12, 1, 0.88, 0)
+	InHeroGradOn = checkbox("Hero Gradient", "HeroGradOn", 0)
+	InH1Red, InH1Green, InH1Blue = colour("Hero Gradient A", "H1", 13, 1, 0.6, 0)
+	InH2Red, InH2Green, InH2Blue = colour("Hero Gradient B", "H2", 14, 0.33, 0.33, 0.33)
+	InHeroGradAngle = slider("Hero Gradient Angle", "HeroGradAngle", 180, 0, 360)
+	InHeroGradMid = slider("Hero Gradient Start", "HeroGradMid", 0.45, 0, 1)
+	InHeroGlow = slider("Hero Glow", "HeroGlow", 0, 0, 1, { INP_MinAllowed = 0 })
+	InHgRed, InHgGreen, InHgBlue = colour("Hero Glow", "Hg", 15, 1, 1, 1)
+	InHeroGlowSize = slider("Hero Glow Size", "HeroGlowSize", 20, 0, 60, { INP_MinAllowed = 0 })
+	InHeroStroke = slider("Hero Stroke", "HeroStroke", -1, -1, 0.3)
+	InHeroTracking = slider("Hero Tracking", "HeroTracking", 0, -150, 600)
+
+	InL2On = checkbox("Second Line Style", "L2On", 0)
+	InL2Font, InL2Style = font_pair("Line 2 Font", "L2Font", "L2Style", 16)
+	InL2Scale = slider("Line 2 Size", "L2Scale", 1, 0.2, 4, { INP_MinAllowed = 0.05 })
+	InL2Red, InL2Green, InL2Blue = colour("Line 2", "L2", 17, 1, 1, 1)
+	InL2Casing = buttons("Line 2 Casing", "L2Casing", 0, { "Same", "AA", "aa", "Aa" })
+	InL2GradOn = checkbox("Line 2 Gradient", "L2GradOn", 0)
+	InL21Red, InL21Green, InL21Blue = colour("Line 2 Gradient A", "L21", 18, 1, 0, 0.13)
+	InL22Red, InL22Green, InL22Blue = colour("Line 2 Gradient B", "L22", 19, 0.4, 0, 0)
+	InL2Glow = slider("Line 2 Glow", "L2Glow", 0, 0, 1, { INP_MinAllowed = 0 })
+	InL2gRed, InL2gGreen, InL2gBlue = colour("Line 2 Glow", "L2g", 20, 1, 1, 1)
+	InL2Tracking = slider("Line 2 Tracking", "L2Tracking", 0, -150, 600)
+
+	InBoxMode = buttons("Box", "BoxMode", 0, { "None", "Caption", "Line", "Word" })
+	InBxRed, InBxGreen, InBxBlue = colour("Box", "Bx", 21, 0, 0, 0)
+	InBoxOpacity = slider("Box Opacity", "BoxOpacity", 1, 0, 1, { INP_MinAllowed = 0, INP_MaxAllowed = 1 })
+	InBoxRadius = slider("Box Roundness", "BoxRadius", 0.25, 0, 2, { INP_MinAllowed = 0 })
+	InBoxPadX = slider("Box Padding X", "BoxPadX", 0.4, 0, 3, { INP_MinAllowed = 0 })
+	InBoxPadY = slider("Box Padding Y", "BoxPadY", 0.25, 0, 3, { INP_MinAllowed = 0 })
+	InGlassBlur = slider("Backdrop Blur", "GlassBlur", 0, 0, 30, { INP_MinAllowed = 0, INP_MaxAllowed = 60 })
+
+	InDecoration = buttons("Decoration", "Decoration", 0, { "Off", "Underline", "Doodle", "Scribble", "Glide Bar" })
+	InDkRed, InDkGreen, InDkBlue = colour("Ink", "Dk", 22, 1, 0.35, 0.25)
+	InInkWeight = slider("Ink Weight", "InkWeight", 0.08, 0.02, 0.42, { INP_MinAllowed = 0.01, INP_MaxAllowed = 0.5 })
+
+	-- 2026-12-22, own additions for the caption batch 1 looks.
+	InGlide = slider("Highlight Glide", "HighlightGlide", 0, 0, 0.4, { INP_MinAllowed = 0, INP_MaxAllowed = 1 })
+	InSpeechFill = checkbox("Fill With Speech", "SpeechFill", 0)
+	InHeroInline = checkbox("Hero Inside Line", "HeroInline", 0)
+	InGapOn = checkbox("Key Word In A Gap", "GapOn", 0)
+	InGapSize = slider("Gap Width", "GapSize", 0.08, 0, 0.6, { INP_MinAllowed = 0 })
+	InGapOverlap = slider("Gap Overlap", "GapOverlap", 0.3, 0, 0.8, { INP_MinAllowed = 0 })
+
+	-- 2026-12-22, highlights: a mark behind the key word, the spoken word, every spoken word or the whole line.
+	InMark = buttons("Highlight", "Mark", 0, { "Off", "Key", "Spoken", "Words", "Line" })
+	InMarkShape = buttons("Highlight Shape", "MarkShape", 0, { "Box", "Marker", "Half", "Frame", "Circle", "Corners" })
+	InMkRed, InMkGreen, InMkBlue = colour("Highlight", "Mk", 23, 0.72, 1, 0.2)
+	InMarkOpacity = slider("Highlight Opacity", "MarkOpacity", 1, 0, 1, { INP_MinAllowed = 0, INP_MaxAllowed = 1 })
+	InMarkWipe = slider("Highlight Draw Time", "MarkWipe", 0.16, 0, 1, { INP_MinAllowed = 0 })
+	InMarkPad = slider("Highlight Padding", "MarkPad", 0.14, 0, 0.6, { INP_MinAllowed = 0 })
+	InMarkRadius = slider("Highlight Roundness", "MarkRadius", 0.12, 0, 1, { INP_MinAllowed = 0 })
+	InMarkTextOn = checkbox("Highlighted Text Colour", "MarkTextOn", 0)
+	InMtRed, InMtGreen, InMtBlue = colour("Highlighted Text", "Mt", 24, 0.04, 0.04, 0.04)
+	InActGrad = checkbox("Spoken Word Gradient", "ActGradOn", 0)
+	InActLift = slider("Spoken Word Lift", "ActLift", 0, 0, 0.4, { INP_MinAllowed = 0 })
+	InActScale = slider("Spoken Word Size", "ActScale", 1, 0.8, 1.6, { INP_MinAllowed = 0.3 })
+	InPastOpacity = slider("Earlier Words Opacity", "PastOpacity", 1, 0, 1, { INP_MinAllowed = 0, INP_MaxAllowed = 1 })
+	InFocusBlur = slider("Blur Other Words", "FocusBlur", 0, 0, 20, { INP_MinAllowed = 0 })
+	InAltBy = buttons("Alternate Colours", "AltBy", 0, { "Off", "Words", "Lines" })
+	InAlRed, InAlGreen, InAlBlue = colour("Second Colour", "Al", 25, 1, 0.84, 0)
+	InA3Red, InA3Green, InA3Blue = colour("Third Colour", "A3", 26, 0.72, 1, 0.2)
+	-- effects
+	InLetters = buttons("Letters", "LetterMotion", 0, { "Off", "Rise", "Gather", "Scramble" })
+	InSquash = slider("Squash Landing", "Squash", 0, 0, 1, { INP_MinAllowed = 0 })
+	InWordTilt = slider("Random Tilt", "WordTilt", 0, 0, 15, { INP_MinAllowed = 0 })
+	InSplitBurst = slider("Colour Split Burst", "SplitBurst", 0, 0, 30, { INP_MinAllowed = 0 })
+	InCountUp = checkbox("Count Numbers Up", "CountUp", 0)
+	InShine = slider("Shine", "Shine", 0, 0, 1, { INP_MinAllowed = 0 })
+	InDepth = slider("3D Depth", "Depth", 0, 0, 0.4, { INP_MinAllowed = 0 })
+	InDpRed, InDpGreen, InDpBlue = colour("Depth", "Dp", 27, 0.1, 0.3, 0.9)
+	InGlowPulse = slider("Glow Pulse", "GlowPulse", 0, 0, 2, { INP_MinAllowed = 0 })
+	InGlowShift = checkbox("Glow Colour Shift", "GlowShift", 0)
+	InPixelate = slider("Pixels", "Pixelate", 0, 0, 1, { INP_MinAllowed = 0 })
+	InPixelTime = slider("Pixel Time", "PixelTime", 0.3, 0.05, 1, { INP_MinAllowed = 0.02 })
+	InLightPass = slider("Light Reveal", "LightPass", 0, 0, 1, { INP_MinAllowed = 0 })
+	InLightTime = slider("Light Time", "LightTime", 0.9, 0.1, 3, { INP_MinAllowed = 0.05 })
+	InRays = slider("Light Rays", "Rays", 0, 0, 1, { INP_MinAllowed = 0 })
+	InRayLength = slider("Ray Length", "RayLength", 0.5, 0.1, 1, { INP_MinAllowed = 0 })
+	InTall = slider("Tall Letters", "Tall", 1, 0.5, 3, { INP_MinAllowed = 0.3 })
+	InHeroTall = slider("Tall Key Word", "HeroTall", 1, 0.5, 3, { INP_MinAllowed = 0.3 })
+	InArc = slider("Curve", "Arc", 0, -180, 180, {})
+	InArcRadius = slider("Curve Radius", "ArcRadius", 0, 0, 1, { INP_MinAllowed = 0 })
+	InLineStep = slider("Line Growth", "LineStep", 1, 0.5, 2, { INP_MinAllowed = 0.3 })
+	InLineShift = slider("Line Steps", "LineShift", 0, -2, 2, {})
+	InSpread = checkbox("Spread Small Words", "Spread", 0)
+	InStreak = slider("Light Streak", "LightStreak", 0, 0, 1, { INP_MinAllowed = 0 })
+	InLineFill = slider("Fill Lines", "LineFill", 1, 1, 3, { INP_MinAllowed = 1 })
+	InSticker = checkbox("Last Word Sticker", "Sticker", 0)
+	InStickerTilt = slider("Sticker Tilt", "StickerTilt", 8, -20, 20, {})
+	InSkRed, InSkGreen, InSkBlue = colour("Sticker", "Sk", 30, 1, 1, 1)
+	InAltShade = slider("Second Colour Shade", "AltShade", 0, 0, 1, { INP_MinAllowed = 0 })
+	InLtRed, InLtGreen, InLtBlue = colour("Light", "Lt", 29, 1, 0.95, 0.8)
+	InBoxWipe = slider("Box Wipe Time", "BoxWipe", 0, 0, 1, { INP_MinAllowed = 0 })
+	local extra = { LINKID_DataType = "Number", INPID_InputControl = "ComboControl", INP_Default = 0, INP_Integer = true }
+	for _, n in ipairs({ "Off", "Bouncing Ball", "Corner Frame", "Bubble Tail", "Edge Bar", "Speed Lines", "Ground Shadow", "Box Rim", "Typing Dots" }) do
+		extra[#extra + 1] = { CCS_AddString = n }
+	end
+	InExtra = self:AddInput("Extra", "Extra", extra)
+	InExRed, InExGreen, InExBlue = colour("Extra", "Ex", 28, 0.72, 1, 0.2)
+
+	InPageScale = slider("Page Scale From", "PageScale", 1, 0.3, 2)
+	InPageScaleTime = slider("Page Scale Time", "PageScaleTime", 0.5, 0, 3, { INP_MinAllowed = 0 })
+	InPageBlur = slider("Page Blur From", "PageBlur", 0, 0, 30, { INP_MinAllowed = 0 })
+	InPageBlurTime = slider("Page Blur Time", "PageBlurTime", 0.3, 0, 3, { INP_MinAllowed = 0 })
+	InPageFade = slider("Page Fade From", "PageFade", 1, 0, 1, { INP_MinAllowed = 0, INP_MaxAllowed = 1 })
+	InPageFadeTime = slider("Page Fade Time", "PageFadeTime", 0.33, 0, 3, { INP_MinAllowed = 0 })
+	InPageSpacing = slider("Page Spacing Grow", "PageSpacing", 0, -20, 40)
+	InFloat = slider("Float", "Float", 0, 0, 80, { INP_MinAllowed = 0 })
+	InFloatPeriod = slider("Float Period", "FloatPeriod", 6, 0.5, 20, { INP_MinAllowed = 0.1 })
+	InTilt = slider("Tilt", "Tilt", 0, -45, 45)
+
+	InCalBlur = slider("Cal Blur", "CalBlur", 2.0, 0, 8, { IC_Visible = false })
+
+	OutImage = self:AddOutput("Output", "Output", { LINKID_DataType = "Image", LINK_Main = 1 })
+end
+
+local function codepoints(s)
+	local out, i, n = {}, 1, #s
+	while i <= n do
+		local c = s:byte(i)
+		local cp, len
+		if c < 0x80 then cp, len = c, 1
+		elseif c < 0xE0 then cp, len = (c % 0x20), 2
+		elseif c < 0xF0 then cp, len = (c % 0x10), 3
+		else cp, len = (c % 0x08), 4 end
+		for k = 1, len - 1 do
+			local b = s:byte(i + k) or 0x80
+			cp = cp * 64 + (b % 64)
+		end
+		out[#out + 1] = cp
+		i = i + len
+	end
+	return out
+end
+
+local function utf8_of(cps)
+	local out = {}
+	for _, cp in ipairs(cps) do
+		if cp < 0x80 then
+			out[#out + 1] = string.char(cp)
+		elseif cp < 0x800 then
+			out[#out + 1] = string.char(0xC0 + math.floor(cp / 64), 0x80 + cp % 64)
+		elseif cp < 0x10000 then
+			out[#out + 1] = string.char(0xE0 + math.floor(cp / 4096), 0x80 + math.floor(cp / 64) % 64,
+				0x80 + cp % 64)
+		else
+			out[#out + 1] = string.char(0xF0 + math.floor(cp / 262144), 0x80 + math.floor(cp / 4096) % 64,
+				0x80 + math.floor(cp / 64) % 64, 0x80 + cp % 64)
+		end
+	end
+	return table.concat(out)
+end
+
+local function is_indic(cp)
+	return (cp >= 0x0900 and cp <= 0x0DFF) or (cp >= 0xA8E0 and cp <= 0xA8FF)
+		or (cp >= 0x1CD0 and cp <= 0x1CFF)
+end
+
+local function apply_case(cps, mode)
+	if mode == 1 then
+		for i, cp in ipairs(cps) do
+			if (cp >= 97 and cp <= 122) or (cp >= 0xE0 and cp <= 0xFE and cp ~= 0xF7) then cps[i] = cp - 32 end
+		end
+	elseif mode == 2 then
+		for i, cp in ipairs(cps) do
+			if (cp >= 65 and cp <= 90) or (cp >= 0xC0 and cp <= 0xDE and cp ~= 0xD7) then cps[i] = cp + 32 end
+		end
+	end
+	return cps
+end
+
+local font_cache = {}
+local function load_font(family, style)
+	if not family or family == "" then return nil end
+	local key = family .. "|" .. tostring(style)
+	if font_cache[key] ~= nil then return font_cache[key] or nil end
+	for _, st in ipairs({ style or "Regular", "Regular", "", "Book", "Roman", "Medium", "Bold" }) do
+		local ok, tfm = pcall(function()
+			return TextStyleFontMetrics(TextStyleFont(family, st))
+		end)
+		if ok and tfm and tfm.Scale and tfm.Scale ~= 0 then
+			-- Fusion normalises a font by its line height (ascent + descent = 0.08), not by its em.
+			-- Measured 2026-11-16: em = ascent + descent - internal leading; units per em = em * Scale * 10.
+			local em_tfm = (tfm.TextAscent or 0.065) + (tfm.TextDescent or 0.015) - (tfm.TextInternalLeading or 0)
+			if em_tfm <= 0 then em_tfm = 0.0716 end
+			font_cache[key] = { family = family, tfm = tfm, shapes = {}, widths = {}, words = {},
+				em_tfm = em_tfm, upm = em_tfm * tfm.Scale * 10 }
+			return font_cache[key]
+		end
+	end
+	font_cache[key] = false
+	return nil
+end
+
+local function char_width(font, cp)
+	local w = font.widths[cp]
+	if w == nil then
+		local ok, v = pcall(function() return font.tfm:CharacterWidth(cp) end)
+		w = (ok and type(v) == "number") and v or 0
+		font.widths[cp] = w
+	end
+	return w
+end
+
+local function char_shape(font, cp)
+	if cp == nil then return false end   -- a word that could not be shaped must not blank the whole caption
+	local s = font.shapes[cp]
+	if s == nil then
+		local ok, v = pcall(function() return font.tfm:GetCharacterShape(cp, false) end)
+		s = (ok and v) or false
+		font.shapes[cp] = s
+	end
+	return s
+end
+
+local function word_width(font, raw)
+	local ok, w = pcall(function() return font.tfm:WordWidth(raw, 0) end)
+	return (ok and type(w) == "number") and w or 0
+end
+
+local function word_shape(font, raw)
+	local s = font.words[raw]
+	if s == nil then
+		local ok, shape = pcall(function() return font.tfm:GetWordShape(raw, 0) end)
+		if not ok or not shape then
+			ok, shape = pcall(function() return font.tfm:GetWordShape(raw) end)
+		end
+		s = (ok and shape) or false
+		if s then
+			local m = Matrix4()
+			m:Move(-word_width(font, raw) * font.tfm.Scale * 5, 0, 0)
+			s = s:TransformOfShape(m)
+		end
+		font.words[raw] = s
+	end
+	return s
+end
+
+local INDIC_FALLBACKS = {
+	{ "Nirmala UI", "Regular" }, { "Kohinoor Devanagari", "Regular" },
+	{ "Devanagari Sangam MN", "Regular" }, { "Noto Sans Devanagari", "Regular" },
+	{ "Mangal", "Regular" },
+}
+local INDIC_PROBE = 0x0915
+local INDIC_PROBES = { 0x0915, 0x0916, 0x0917, 0x092E, 0x0939 }
+local NOTDEF = 0x10FFFF
+
+local function indic_fallback()
+	for _, f in ipairs(INDIC_FALLBACKS) do
+		local font = load_font(f[1], f[2])
+		if font and char_width(font, INDIC_PROBE) > 0 then return font end
+	end
+	return nil
+end
+
+-- Shaping a word in a font that lacks the script crashed Resolve (2026-10-22),
+-- so any doubt means the fallback font.
+local function has_indic(font, fb)
+	if font.indic ~= nil then return font.indic end
+	local missing = char_width(font, NOTDEF)
+	local differs_from_fb = false
+	font.indic = true
+	for _, cp in ipairs(INDIC_PROBES) do
+		local w = char_width(font, cp)
+		if w <= 0 or math.abs(w - missing) <= 1e-6 or not char_shape(font, cp) then
+			font.indic = false
+			break
+		end
+		if math.abs(w - char_width(fb, cp)) > 1e-6 then differs_from_fb = true end
+	end
+	font.indic = font.indic and differs_from_fb
+	return font.indic
+end
+
+local function indic_font(primary, adaptive)
+	local fb = indic_fallback()
+	if not fb then return primary, false end
+	if fb.family:lower() == primary.family:lower() or has_indic(primary, fb) then
+		return primary, true
+	end
+	if adaptive then return fb, true end
+	return primary, false
+end
+
+------------------------------------------------------------------------------
+-- Line breaking (source: _ckTwoLines / _ckLines / _placeTwoLineCaption)
+------------------------------------------------------------------------------
+
+local function cp_len(s) return #codepoints(s) end
+
+local function two_lines(words)
+	if #words < 3 then return { words } end
+	local total = #words - 1
+	for _, w in ipairs(words) do total = total + cp_len(w) end
+	local best, best_diff, left = -1, 1e9, 0
+	for i = 1, #words - 1 do
+		left = left + cp_len(words[i]) + ((i > 1) and 1 or 0)
+		local d = math.abs(left - (total - left - 1))
+		if d < best_diff then best_diff = d; best = i end
+	end
+	if best < 0 then return { words } end
+	local a, b = {}, {}
+	for i, w in ipairs(words) do
+		if i <= best then a[#a + 1] = w else b[#b + 1] = w end
+	end
+	return { a, b }
+end
+
+local function n_lines(words, n)
+	if n <= 2 or #words < n + 1 then return two_lines(words) end
+	local total = #words - 1
+	for _, w in ipairs(words) do total = total + cp_len(w) end
+	local target = total / n
+	local out, line, line_len = {}, {}, 0
+	for i, w in ipairs(words) do
+		local next_len = (#line > 0) and (line_len + 1 + cp_len(w)) or cp_len(w)
+		local remaining = #words - (i - 1)
+		local lines_left = n - #out
+		if #line > 0 and #out < n - 1 and next_len > target * 1.15 and remaining >= lines_left - 1 then
+			out[#out + 1] = line
+			line, line_len = { w }, cp_len(w)
+		else
+			line[#line + 1] = w
+			line_len = next_len
+		end
+	end
+	out[#out + 1] = line
+	return out
+end
+
+------------------------------------------------------------------------------
+-- Layout: lines of words; a *starred* word is the hero and gets its own line.
+------------------------------------------------------------------------------
+
+local ASC, DESC = 0.72, 0.20
+
+local function case_cps(cps, mode)
+	if mode == 3 then -- Title case
+		local up = true
+		for i, cp in ipairs(cps) do
+			if up and cp >= 97 and cp <= 122 then cps[i] = cp - 32 end
+			up = false
+		end
+		return cps
+	end
+	return apply_case(cps, mode)
+end
+
+local function layout(p)
+	local main = load_font(p.font, p.style) or load_font("Arial", "Bold")
+	if not main then return nil end
+	local faces = {
+		main = { font = main, mul = 1, casing = p.casing, track = p.tracking, kind = "main" },
+		l2 = { font = load_font(p.l2_font, p.l2_style) or main, mul = p.l2_scale,
+			casing = (p.l2_casing == 0) and p.casing or p.l2_casing, track = p.l2_tracking, kind = "l2" },
+		hero = { font = load_font(p.hero_font, p.hero_style) or main, mul = p.hero_scale,
+			casing = (p.hero_casing == 0) and p.casing or p.hero_casing, track = p.hero_tracking, kind = "hero" },
+	}
+
+	local raw = p.text:gsub("\r\n", "\n"):gsub("\r", "\n")
+	local typed = {}
+	for line in (raw .. "\n"):gmatch("([^\n]*)\n") do
+		local words = {}
+		for w in line:gmatch("%S+") do words[#words + 1] = w end
+		if #words > 0 then typed[#typed + 1] = words end
+	end
+	if #typed == 0 then return nil end
+
+	-- Pull the hero word (*word*) onto its own line.
+	local lines, hero_found, spoken_index, inline_hero = {}, false, 0, nil
+	for _, words in ipairs(typed) do
+		local cur = {}
+		for _, w in ipairs(words) do
+			spoken_index = spoken_index + 1
+			local h
+			if p.hero_index < 0 then h = w:match("^%*(.+)%*$")
+			elseif spoken_index == p.hero_index then h = w end
+			if h and not hero_found and p.hero_inline then
+				hero_found, inline_hero = true, spoken_index
+				cur[#cur + 1] = h
+			elseif h and not hero_found then
+				hero_found = true
+				if #cur > 0 then lines[#lines + 1] = { words = cur } end
+				lines[#lines + 1] = { words = { h }, hero = true }
+				cur = {}
+			else
+				cur[#cur + 1] = w
+			end
+		end
+		if #cur > 0 then lines[#lines + 1] = { words = cur } end
+	end
+	if #typed == 1 and (inline_hero or not hero_found) and p.auto_lines >= 2 then
+		local words = lines[1].words
+		local want = p.auto_lines
+		local total = #words - 1
+		for _, w in ipairs(words) do total = total + cp_len(w) end
+		if want == 3 and total < 26 then want = 2 end
+		lines = {}
+		for _, l in ipairs(n_lines(words, want)) do lines[#lines + 1] = { words = l } end
+	end
+	if p.sticker and not hero_found and #lines > 0 then
+		-- the last spoken word leaves the block and is stuck on its corner
+		local last, count = lines[#lines], 0
+		for _, l in ipairs(lines) do count = count + #l.words end
+		if count >= 2 then
+			local w = table.remove(last.words)
+			if #last.words == 0 then table.remove(lines) end
+			lines[#lines + 1] = { words = { w }, sticker = true }
+		end
+	end
+	local seen = 0
+	for _, l in ipairs(lines) do
+		l.mul = 0
+		for _ = 1, #l.words do
+			seen = seen + 1
+			if seen == inline_hero then l.mul = p.hero_scale end
+		end
+	end
+	local plain = 0
+	for _, l in ipairs(lines) do
+		if l.hero then l.face = faces.hero
+		elseif l.sticker then l.face = faces.l2
+		else
+			plain = plain + 1
+			l.face = (p.l2_on and plain == 2) and faces.l2 or faces.main
+		end
+		l.mul = math.max(l.mul, l.face.mul)
+	end
+
+	local em = p.em
+	local words_out, word_id, glyph_count = {}, 0, 0
+	local widths = {}
+	for li, line in ipairs(lines) do
+		local x = 0
+		for _, w in ipairs(line.words) do
+			word_id = word_id + 1
+			local is_hero = line.hero or word_id == inline_hero
+			local f = is_hero and faces.hero or line.face
+			local lem = em * f.mul
+			local track = f.track / 1000 * lem
+			local cps = case_cps(codepoints(w), f.casing)
+			local indic = false
+			for _, cp in ipairs(cps) do indic = indic or is_indic(cp) end
+			local font, shapeable = f.font, false
+			if indic then font, shapeable = indic_font(f.font, p.auto_font) end
+			local word = { id = word_id, line = li, face = f, em = lem, x0 = x, glyphs = {}, hero = is_hero, sticker = line.sticker }
+			if shapeable then
+				local rw = utf8_of(cps)
+				local ww = word_width(font, rw) / font.em_tfm * lem
+				word.glyphs[1] = { raw = rw, font = font, lx = x + ww / 2, advance = ww }
+				x = x + ww + track
+			else
+				for _, cp in ipairs(cps) do
+					local cw = char_width(font, cp) / font.em_tfm * lem
+					word.glyphs[#word.glyphs + 1] = { cp = cp, font = font, lx = x + cw / 2, advance = cw }
+					x = x + cw + track
+				end
+			end
+			word.x1 = x - track
+			glyph_count = glyph_count + #word.glyphs
+			words_out[#words_out + 1] = word
+			local lf = line.face
+			x = x + char_width(lf.font, 32) / lf.font.em_tfm * em * lf.mul + lf.track / 1000 * em * lf.mul
+		end
+		widths[li] = 0
+		for _, wd in ipairs(words_out) do if wd.line == li then widths[li] = math.max(widths[li], wd.x1) end end
+	end
+	if #words_out == 0 then return nil end
+
+	local maxw = 0
+	for li, w in ipairs(widths) do if not lines[li].sticker then maxw = math.max(maxw, w) end end
+	if p.line_fill > 1 then
+		-- short lines grow towards the width of the longest one
+		for li, line in ipairs(lines) do
+			local k = line.sticker and 1 or math.min(p.line_fill, maxw / math.max(0.001, widths[li]))
+			if k > 1.001 then
+				line.mul, widths[li] = line.mul * k, widths[li] * k
+				for _, wd in ipairs(words_out) do
+					if wd.line == li then
+						wd.em, wd.x0, wd.x1 = wd.em * k, wd.x0 * k, wd.x1 * k
+						for _, g in ipairs(wd.glyphs) do g.lx, g.advance = g.lx * k, g.advance * k end
+					end
+				end
+			end
+		end
+	end
+	local rows = #lines - (lines[#lines].sticker and 1 or 0)
+	if p.spread and #lines > 1 then
+		-- small words stand apart, as wide as the key word under them
+		for li, line in ipairs(lines) do
+			local count = #line.words
+			if not line.hero and count > 1 and widths[li] < maxw then
+				local gap, at = (maxw - widths[li]) / (count - 1), 0
+				for _, wd in ipairs(words_out) do
+					if wd.line == li then
+						wd.x0, wd.x1 = wd.x0 + gap * at, wd.x1 + gap * at
+						for _, g in ipairs(wd.glyphs) do g.lx = g.lx + gap * at end
+						at = at + 1
+					end
+				end
+				widths[li] = maxw
+			end
+		end
+	end
+	if p.line_step ~= 1 or p.line_shift ~= 0 then
+		maxw = 0
+		for li, line in ipairs(lines) do
+			local k = p.line_step ^ (li - 1)
+			line.mul, widths[li] = line.mul * k, widths[li] * k
+			for _, wd in ipairs(words_out) do
+				if wd.line == li then
+					wd.em, wd.x0, wd.x1 = wd.em * k, wd.x0 * k, wd.x1 * k
+					for _, g in ipairs(wd.glyphs) do g.lx, g.advance = g.lx * k, g.advance * k end
+				end
+			end
+			line.shift = (li - 1 - (rows - 1) / 2) * p.line_shift * em
+			maxw = math.max(maxw, widths[li] + 2 * math.abs(line.shift))
+		end
+	end
+	local box_x = p.box_mode > 0 and 2 * p.box_padx * em or 0
+	local box_y = p.box_mode > 0 and 2 * p.box_pady * em or 0
+	for _, line in ipairs(lines) do line.tall = line.hero and p.hero_tall or p.tall end
+	local base, y = {}, 0
+	for li = 1, rows do
+		local lem = em * lines[li].mul
+		if li > 1 then
+			local prev = em * lines[li - 1].mul
+			y = y - (DESC * prev + ASC * lem * lines[li].tall + 0.1 * math.min(prev, lem)) * p.line_spacing
+			if lines[li].hero or lines[li - 1].hero then
+				y = y - p.hero_gap * math.max(prev, lem)
+				-- the key word sits on the seam and bites into the lines around it
+				if p.gap then y = y + p.gap_overlap * math.min(prev, lem) end
+			end
+		end
+		base[li] = y
+	end
+	local top = base[1] + ASC * em * lines[1].mul * lines[1].tall
+	local bottom = base[rows] - DESC * em * lines[rows].mul
+	if rows < #lines then bottom = bottom - 0.45 * em * lines[#lines].mul; base[#lines] = base[rows] - 0.42 * em * lines[#lines].mul end
+	local fit = math.min(1, p.fit_w / math.max(0.001, maxw + box_x),
+		p.fit_h / math.max(0.001, top - bottom + box_y))
+	local radius, turn = nil, p.arc < 0 and -1 or 1
+	if p.arc ~= 0 then
+		if p.arc_radius > 0 then       -- round a given circle (a head): the letters keep their size
+			radius = p.arc_radius
+			fit = math.min(1, 2.7 * radius / math.max(0.001, maxw))
+		else
+			local span = math.rad(math.abs(p.arc))
+			radius = maxw / span
+			local wide = 2 * radius * math.sin(math.min(span / 2, math.pi / 2)) + em
+			local tall = radius * (1 - math.cos(span / 2)) + em
+			fit = math.min(1, p.fit_w / wide, p.fit_h / tall)
+			radius = radius * fit
+		end
+	end
+	top, bottom = top * fit, bottom * fit
+	local shift = p.cy - (top + bottom) / 2
+
+	for _, wd in ipairs(words_out) do
+		local lw = widths[wd.line] * fit
+		local x0 = p.cx - lw / 2
+		if p.line_fill > 1 then x0 = p.cx - maxw * fit / 2 end
+		if lines[wd.line].shift then x0 = x0 + lines[wd.line].shift * fit end
+		if wd.sticker then x0 = p.cx + maxw * fit / 2 - lw end
+		wd.em = wd.em * fit
+		wd.y = base[wd.line] * fit + shift
+		wd.left = x0 + wd.x0 * fit
+		wd.right = x0 + wd.x1 * fit
+		wd.cx = (wd.left + wd.right) / 2
+		wd.tall = lines[wd.line].tall
+		wd.cy = wd.y + 0.26 * wd.em * wd.tall
+		local n = #wd.glyphs
+		for gi, g in ipairs(wd.glyphs) do
+			g.x = x0 + g.lx * fit
+			g.advance = g.advance * fit
+			g.y = wd.y
+			g.mid = gi - 1 - (n - 1) / 2
+		end
+	end
+	if radius then
+		local mid = p.arc_radius > 0 and p.cy or nil
+		if not mid then
+			local sag = radius * (1 - math.cos(math.min(math.pi, maxw * fit / radius) / 2))
+			mid = turn > 0 and p.cy + (sag - 0.7 * em * fit) / 2 - radius or p.cy - (sag + 0.7 * em * fit) / 2 + radius
+		end
+		top, bottom = -1e9, 1e9
+		for _, wd in ipairs(words_out) do
+			local l, r, lo, hi = 1e9, -1e9, 1e9, -1e9
+			local reach = turn > 0 and radius or radius + 0.72 * wd.em * 0.5
+			for _, g in ipairs(wd.glyphs) do
+				local a = (g.x - p.cx) / reach
+				g.x, g.y = p.cx + reach * math.sin(a), mid + turn * reach * math.cos(a)
+				g.rot = -turn * math.deg(a)
+				l, r = math.min(l, g.x - g.advance / 2), math.max(r, g.x + g.advance / 2)
+				lo, hi = math.min(lo, g.y), math.max(hi, g.y)
+			end
+			wd.left, wd.right, wd.y = l, r, lo
+			wd.cx, wd.cy = (l + r) / 2, (lo + hi) / 2 + 0.26 * wd.em
+			top, bottom = math.max(top, hi + 0.8 * wd.em), math.min(bottom, lo - 0.25 * wd.em)
+		end
+		shift = 0
+	end
+	return { words = words_out, lines = #lines, cx = p.cx, cy = p.cy, top = top + shift, bottom = bottom + shift, em = em * fit }
+end
+
+------------------------------------------------------------------------------
+-- Image helpers
+------------------------------------------------------------------------------
+
+local function paint(img, shape, color, quality)
+	local ch = ImageChannel(img, quality)
+	ch:SetStyleFill(FillStyle())
+	ch:ShapeFill(shape)
+	local cs = ChannelStyle()
+	cs.Color = color
+	ch:PutToImage("CM_Paint", cs)
+end
+
+local function merge_opts(dx, dy)
+	return {
+		MO_ApplyMode = "Merge", MO_ApplyOperator = "Over",
+		MO_XOffset = 0.5 + (dx or 0), MO_YOffset = 0.5 + (dy or 0), MO_XSize = 1.0, MO_YSize = 1.0,
+		MO_XAxis = 0.5, MO_YAxis = 0.5, MO_Angle = 0.0,
+		MO_FgAddSub = 1.0, MO_BgAddSub = 1.0, MO_BurnIn = 0.0,
+		MO_FgRedGain = 1.0, MO_FgGreenGain = 1.0, MO_FgBlueGain = 1.0, MO_FgAlphaGain = 1.0,
+	}
+end
+local OVER = merge_opts(0, 0)
+
+local function blank(like)
+	local img = Image({ IMG_Like = like })
+	img:Clear()
+	return img
+end
+
+local function blur_img(src, size_px, width)
+	if size_px <= 0.3 then return src end
+	local dst = Image({ IMG_Like = src })
+	local s = size_px / width
+	src:Blur(dst, {
+		BLUR_Type = 5, BLUR_Red = true, BLUR_Green = true, BLUR_Blue = true, BLUR_Alpha = true,
+		BLUR_XSize = s, BLUR_YSize = s, BLUR_Blend = 1.0, BLUR_Normalize = 1.0, BLUR_Passes = 0.0,
+		BLUR_RedScale = 1.0, BLUR_GreenScale = 1.0, BLUR_BlueScale = 1.0, BLUR_AlphaScale = 1.0,
+	})
+	return dst
+end
+
+-- Solid colour silhouette of an image's alpha.
+local function tint(src, r, g, b, a)
+	local t = src:ChannelOpOf("Copy", nil, { R = "bg.a", G = "bg.a", B = "bg.a", A = "bg.a" })
+	t:Gain(r * a, g * a, b * a, a)
+	return t
+end
+
+-- CSS drop-shadow (chained like a filter list): result = src over shadow(src).
+local function drop_shadow(src, sh, P)
+	if sh.a <= 0.001 then return src end
+	local s = tint(src, sh.r, sh.g, sh.b, sh.a)
+	-- drop-shadow blur is 2 sigma; Fusion blur size ~ 2 sigma (CalBlur 2 for CSS blur sigma)
+	s = blur_img(s, sh.blur * P.px * P.blur_k * 0.5, P.width)
+	local out = blank(src)
+	out:Merge(s, merge_opts(sh.dx * P.px / P.width, -sh.dy * P.px / P.height))
+	out:Merge(src, OVER)
+	return out
+end
+
+-- Linear gradient patch over a box (pixels, bottom-left origin), CSS angle (0 = to top, 90 = to right).
+local function gradient_full(like, x0, y0, w, h, c1, c2, angle, mid)
+	local N = 32
+	local small = Image({ IMG_Like = like, IMG_Width = N, IMG_Height = N })
+	local rad = math.rad(angle)
+	local dx, dy = math.sin(rad), math.cos(rad)
+	local half = 0.5 * (math.abs(dx) + math.abs(dy))
+	for j = 0, N - 1 do
+		for i = 0, N - 1 do
+			local u = (i + 0.5) / N - 0.5
+			local v = (j + 0.5) / N - 0.5
+			local t = (u * dx + v * dy) / (2 * half) + 0.5
+			t = (t - mid) / math.max(1e-3, 1 - mid)
+			t = math.max(0, math.min(1, t))
+			local px = Pixel({ R = c1[1] + (c2[1] - c1[1]) * t, G = c1[2] + (c2[2] - c1[2]) * t,
+				B = c1[3] + (c2[3] - c1[3]) * t, A = 1 })
+			small:SetPixel(i, j, px)
+		end
+	end
+	local bw, bh = math.max(1, math.floor(w + 0.5)), math.max(1, math.floor(h + 0.5))
+	local patch = Image({ IMG_Like = like, IMG_Width = bw, IMG_Height = bh })
+	small:Resize(patch, { RSZ_Filter = "BiLinear", RSZ_Width = bw, RSZ_Height = bh })
+	local full = blank(like)
+	full:OMerge(patch, math.floor(x0 + 0.5), math.floor(y0 + 0.5))
+	return full
+end
+
+-- Horizontal reveal ramp (ink): shown 0..100 with a 25 % soft edge.
+local function reveal_full(like, x0, y0, w, h, shown, edge)
+	local N = 64
+	local small = Image({ IMG_Like = like, IMG_Width = N, IMG_Height = 2 })
+	local solid = math.max(0, shown) / 100 * 125 - 25
+	for i = 0, N - 1 do
+		local pc = (i + 0.5) / N * 100
+		if edge == "right" then pc = 100 - pc end
+		local a = 1 - (pc - solid) / 25
+		a = math.max(0, math.min(1, a))
+		for j = 0, 1 do small:SetPixel(i, j, Pixel({ R = a, G = a, B = a, A = a })) end
+	end
+	local bw, bh = math.max(1, math.floor(w + 0.5)), math.max(1, math.floor(h + 0.5))
+	local patch = Image({ IMG_Like = like, IMG_Width = bw, IMG_Height = bh })
+	small:Resize(patch, { RSZ_Filter = "BiLinear", RSZ_Width = bw, RSZ_Height = bh })
+	local full = blank(like)
+	full:OMerge(patch, math.floor(x0 + 0.5), math.floor(y0 + 0.5))
+	return full
+end
+
+-- Coarse square pixels: average down, then grow back with hard edges.
+local function pixelated(src, cell, W, H)
+	local sw, sh = math.max(2, math.floor(W / cell + 0.5)), math.max(2, math.floor(H / cell + 0.5))
+	local small, big = Image({ IMG_Like = src, IMG_Width = sw, IMG_Height = sh }), Image({ IMG_Like = src })
+	src:Resize(small, { RSZ_Filter = "Box", RSZ_Width = sw, RSZ_Height = sh })
+	small:Resize(big, { RSZ_Filter = "Nearest", RSZ_Width = W, RSZ_Height = H })
+	return big
+end
+
+-- Light streaming away from a point (cx, cy: 0..1, y up): the picture is grown about it and laid over itself, five times doubled.
+local function light_rays(src, cx, cy, length)
+	local rays, step = src, 1 + 0.02 * length
+	for _ = 1, 5 do
+		local o = merge_opts((cx - 0.5) * (1 - step), (cy - 0.5) * (1 - step))
+		o.MO_XSize, o.MO_YSize = step, step
+		local grown = blank(src)
+		grown:Merge(rays, o)
+		grown:Gain(0.86, 0.86, 0.86, 0.86)
+		grown:Merge(rays, OVER)
+		rays, step = grown, step * step
+	end
+	return rays
+end
+
+local function masked(colour_img, mask)
+	return colour_img:ChannelOpOf("Multiply", mask, { R = "fg.a", G = "fg.a", B = "fg.a", A = "fg.a" })
+end
+
+local function hash(a, b, c)
+	local v = math.sin(a * 12.9898 + b * 78.233 + c * 37.719) * 43758.5453
+	return (v - math.floor(v)) * 2 - 1
+end
+
+------------------------------------------------------------------------------
+-- Drawing
+------------------------------------------------------------------------------
+
+local function word_shapes(wd, pose, P, page, now)
+	local shapes = {}
+	for gi, g in ipairs(wd.glyphs) do
+		local cp = pose.swap and pose.swap[gi] or g.cp
+		local shape = g.raw and word_shape(g.font, g.raw) or char_shape(g.font, cp)
+		if shape then
+			local scale = wd.em / g.font.upm
+			local m = Matrix4()
+			m:Scale(scale, scale * (wd.tall or 1), 1)
+			if P.jiggle then
+				local n = math.floor(now * 8 + 1e-9)
+				m:RotZ(hash(wd.id * 31 + gi, n, 3) * 4)
+			end
+			local gx = g.x + pose.spread * g.mid * 0.6 * wd.em
+			if P.jiggle then
+				local n = math.floor(now * 8 + 1e-9)
+				gx = gx + hash(wd.id * 31 + gi, n, 1) * 0.02 * wd.em
+			end
+			if g.rot then m:RotZ(g.rot) end
+			if pose.moves then
+				local mv = pose.moves[gi]
+				if mv[3] ~= 0 then m:RotZ(mv[3]) end
+				gx = gx + mv[1] * wd.em
+				m:Move(0, mv[2] * wd.em, 0)
+			end
+			if pose.sy then   -- squash on the ground line, not around the middle
+				m:Move(gx - wd.cx, 0, 0)
+				m:Scale(2 - pose.sy, pose.sy, 1)
+				m:Move(0, g.y - wd.cy, 0)
+			else
+				m:Move(gx - wd.cx, g.y - wd.cy, 0)
+			end
+			if pose.scale ~= 1 then m:Scale(pose.scale, pose.scale, 1) end
+			if pose.rot ~= 0 then m:RotZ(-pose.rot) end
+			m:Move(wd.cx + pose.dx, wd.cy - pose.dy, 0)
+			-- page transform around the caption centre
+			m:Move(-page.cx, -page.cy, 0)
+			if page.scale ~= 1 then m:Scale(page.scale, page.scale, 1) end
+			if page.rot ~= 0 then m:RotZ(page.rot) end
+			m:Move(page.cx + page.dx, page.cy + page.dy, 0)
+			shapes[#shapes + 1] = { shape = shape:TransformOfShape(m), glyph = gi }
+		end
+	end
+	return shapes
+end
+
+local function rgbof(t) return t[1], t[2], t[3] end
+
+local function page_shape(shape, page, x, y, angle)
+	local m = Matrix4()
+	if angle and angle ~= 0 then m:RotZ(angle) end
+	m:Move(x - page.cx, y - page.cy, 0)
+	if page.scale ~= 1 then m:Scale(page.scale, page.scale, 1) end
+	if page.rot ~= 0 then m:RotZ(page.rot) end
+	m:Move(page.cx + page.dx, page.cy + page.dy, 0)
+	return shape:TransformOfShape(m)
+end
+
+local function stroke_segment(out, page, x, y, dx, dy, radius, colour, quality)
+	local half = math.sqrt(dx * dx + dy * dy) / 2
+	if half <= 0 then return end
+	local sh = Shape()
+	sh:AddRectangle(-half - radius, half + radius, -radius, radius, radius, 8)
+	local angle = math.deg(math.atan2(dy, dx))
+	paint(out, page_shape(sh, page, x + dx / 2, y + dy / 2, angle), colour, quality)
+end
+
+-- Original Glyph pen paths. U is the word width, V is measured in em.
+local DOODLE = { {0, 0}, {0.12, -0.08}, {0.31, -0.03}, {0.55, 0.08}, {0.76, 0.12},
+	{0.93, 0.07}, {1, -0.03}, {0.96, -0.12}, {0.85, -0.14} }
+local SCRIBBLE = { {0, 0}, {0.16, 0.05}, {0.37, 0.09}, {0.65, 0.11}, {1, 0.04},
+	{0.76, -0.07}, {0.49, -0.16}, {0.26, -0.24}, {0.59, -0.19}, {0.92, -0.13} }
+local UNDERLINE = { {0, 0}, {0.27, 0.016}, {0.54, -0.006}, {0.77, 0.012}, {1, 0} }
+
+local function pen_path(out, page, path, left, y, width, em, radius, progress, ink, quality)
+	local lengths, total = {}, 0
+	for i = 1, #path - 1 do
+		local dx = (path[i + 1][1] - path[i][1]) * width
+		local dy = (path[i + 1][2] - path[i][2]) * em
+		local length = math.sqrt(dx * dx + dy * dy)
+		lengths[i] = length
+		total = total + length
+	end
+	local remaining = progress * total
+	for i = 1, #path - 1 do
+		if remaining <= 0 then break end
+		local amount = math.min(1, remaining / lengths[i])
+		local a, b = path[i], path[i + 1]
+		stroke_segment(out, page, left + a[1] * width, y + a[2] * em,
+			(b[1] - a[1]) * width * amount, (b[2] - a[2]) * em * amount, radius, ink, quality)
+		remaining = remaining - lengths[i]
+	end
+end
+
+-- Where the highlight is now: it moves from the word before to the word being spoken.
+local function highlight(P, lay, t, ease)
+	local at = P.focus
+	local wd = at and lay.words[at]
+	if not wd then return nil end
+	local l, r, y, em = wd.left + wd.pose.dx, wd.right + wd.pose.dx, wd.y, wd.em
+	local before = lay.words[at - 1]
+	if before and before.line == wd.line and P.glide > 0 then
+		local u = math.max(0, math.min(1, (t - wd.spoken_start) / (P.glide * 1000)))
+		if u < 1 then
+			local k = ease(u)
+			l, r = before.left + (l - before.left) * k, before.right + (r - before.right) * k
+		end
+	end
+	return l, r, y, em, wd
+end
+local function ease_back(u) return 1 + 2.4 * (u - 1) ^ 3 + 1.4 * (u - 1) ^ 2 end
+local function ease_in_out(u) return u < 0.5 and 4 * u ^ 3 or 1 - (-2 * u + 2) ^ 3 / 2 end
+
+local function draw_decoration(out, P, lay, page, t)
+	local a = P.a * page.alpha
+	if P.decoration == 0 or a <= 0 then return end
+	local ink = Pixel({ R = P.ink[1] * a, G = P.ink[2] * a, B = P.ink[3] * a, A = a })
+	if P.decoration == 4 then
+		local l, r_, y, em = highlight(P, lay, t, ease_in_out)
+		if l and r_ > l then
+			local half, thick = (r_ - l) / 2, P.ink_weight * em / 2
+			local bar = Shape()
+			bar:AddRectangle(-half, half, -thick, thick, thick, 8)
+			paint(out, page_shape(bar, page, (l + r_) / 2, y - 0.3 * em), ink, P.quality)
+		end
+	elseif P.decoration == 1 then
+		local first, progress_x
+		for i, wd in ipairs(lay.words) do
+			first = first or wd
+			local next_word = lay.words[i + 1]
+			local start, finish = wd.spoken_start, wd.spoken_end
+			local edge = next_word and next_word.line == wd.line and next_word.left or wd.right
+			if t >= start then
+				local progress = math.min(1, (t - start) / math.max(1, finish - start))
+				progress_x = wd.left + (edge - wd.left) * progress
+			end
+			if not next_word or next_word.line ~= wd.line then
+				local width = wd.right - first.left
+				if progress_x and progress_x > first.left and width > 0 then
+					pen_path(out, page, UNDERLINE, first.left, first.y - 0.26 * first.em, width, first.em,
+						P.ink_weight * first.em / 2, (progress_x - first.left) / width, ink, P.quality)
+				end
+				first, progress_x = nil, nil
+			end
+		end
+	else
+		for i, wd in ipairs(lay.words) do
+			if wd.hero then
+				local path = P.decoration == 2 and DOODLE or SCRIBBLE
+				local start = wd.spoken_start
+				local draw_ms = P.decoration == 2 and 900 or 292
+				local progress = math.max(0, math.min(1, (t - start) / math.max(1, math.min(draw_ms, P.duration * 1000 - start))))
+				local pose = wd.pose
+				local width = (wd.right - wd.left) * pose.scale
+				local x = wd.cx + pose.dx - width / 2
+				local y = wd.cy + (wd.y - wd.cy - 0.32 * wd.em) * pose.scale - pose.dy
+				pen_path(out, page, path, x, y, width, wd.em * pose.scale,
+					P.ink_weight * wd.em * pose.scale / 2, progress, ink, P.quality)
+				break
+			end
+		end
+	end
+end
+
+local function draw_type_cursor(out, P, wd, page, t)
+	if not wd or not wd.pose.letters then return end
+	local pose = wd.pose
+	local idle = t - pose.typed_ms
+	if idle >= 400 and math.floor((idle - 400) / 167) % 2 == 0 then return end
+	local x = wd.left
+	for i, glyph in ipairs(wd.glyphs) do
+		if pose.letters[i] > 0.001 then x = glyph.x + glyph.advance / 2 end
+	end
+	local em = wd.em
+	local sh = Shape()
+	sh:AddRectangle(0.05 * em, 0.13 * em, 0.85 * em, -0.15 * em, 0, 4)
+	local a = P.a * page.alpha * pose.alpha
+	local r, g, b = rgbof(wd.col)
+	paint(out, page_shape(sh, page, x, wd.y), Pixel({ R = r * a, G = g * a, B = b * a, A = a }), P.quality)
+end
+
+local function clamp01(v) return math.max(0, math.min(1, v)) end
+local function ease_out(u) return 1 - (1 - u) ^ 3 end
+local function mix(a, b, u) return { a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, a[3] + (b[3] - a[3]) * u } end
+local function solid(c, a) return Pixel({ R = c[1] * a, G = c[2] * a, B = c[3] * a, A = a }) end
+
+local function polygon(points)
+	local sh = Shape()
+	sh:MoveTo(points[1][1], points[1][2])
+	for i = 2, #points do sh:LineTo(points[i][1], points[i][2]) end
+	sh:Close()
+	return sh
+end
+local function ellipse(rx, ry)
+	local pts = {}
+	for i = 0, 31 do local a = i / 32 * 2 * math.pi; pts[#pts + 1] = { math.cos(a) * rx, math.sin(a) * ry } end
+	return polygon(pts)
+end
+
+-- Four L-shaped corners around a box.
+local function corners(out, page, l, r, b, t, arm, radius, ink, quality)
+	for _, c in ipairs({ { l, b, 1, 1 }, { r, b, -1, 1 }, { l, t, 1, -1 }, { r, t, -1, -1 } }) do
+		stroke_segment(out, page, c[1], c[2], c[3] * arm, 0, radius, ink, quality)
+		stroke_segment(out, page, c[1], c[2], 0, c[4] * arm, radius, ink, quality)
+	end
+end
+
+-- One highlight from l to r; u (0..1) is how much of it is drawn.
+local function draw_mark(out, P, page, l, r, y, em, u, alpha, seed)
+	if u <= 0 or alpha <= 0 then return end
+	local a = P.mark_a * alpha * P.a * page.alpha
+	local ink = solid(P.mark_col, a)
+	local pad = P.mark_pad * em
+	l, r = l - pad, r + pad
+	local b, t = y - 0.13 * em - pad * 0.5, y + 0.76 * em + pad * 0.5
+	local kind = P.mark_shape
+	if kind <= 2 then
+		local right = l + (r - l) * u
+		if kind == 1 then   -- a marker pen: slanted ends, edges that are not quite straight
+			local pts, n = {}, 9
+			local lean = 0.07 * em
+			for i = 0, n do local k = i / n; pts[#pts + 1] = { l + (right - l) * k + lean, t - 0.03 * em + hash(seed, i, 1) * 0.022 * em } end
+			for i = n, 0, -1 do local k = i / n; pts[#pts + 1] = { l + (right - l) * k - lean, b + 0.03 * em + hash(seed, i, 2) * 0.022 * em } end
+			paint(out, page_shape(polygon(pts), page, 0, 0), ink, P.quality)
+		else
+			if kind == 2 then b, t = y - 0.12 * em, y + 0.24 * em end
+			local sh, hw, hh = Shape(), (right - l) / 2, (t - b) / 2
+			sh:AddRectangle(-hw, hw, -hh, hh, math.min(P.mark_radius * em, hh, hw), 16)
+			paint(out, page_shape(sh, page, (l + right) / 2, (b + t) / 2), ink, P.quality)
+		end
+	elseif kind == 3 then
+		local sh, hw, hh = Shape(), (r - l) / 2, (t - b) / 2
+		sh:AddRectangle(-hw, hw, -hh, hh, math.min(P.mark_radius * em, hh, hw), 16)
+		local grow = 1.12 - 0.12 * ease_out(u)
+		local m = Matrix4()
+		m:Scale(grow, grow, 1)
+		local ok, ring = pcall(function()
+			return page_shape(sh:TransformOfShape(m), page, (l + r) / 2, (b + t) / 2):OutlineOfShape(P.ink_weight * em * page.scale, "OLT_Solid", "OJT_Round", P.quality)
+		end)
+		if ok and ring then paint(out, ring, solid(P.mark_col, a * u), P.quality) end
+	elseif kind == 4 then   -- a hand-drawn circle, a little more than one turn
+		local cx, cy, rx, ry = (l + r) / 2, y + 0.3 * em, (r - l) / 2 + 0.16 * em, 0.62 * em + pad
+		local n, turn, px, py = 34, 2 * math.pi * 1.1, nil, nil
+		for i = 0, math.ceil(n * u) do
+			local k = math.min(i / n, u)
+			local ang = 2.3 - k * turn
+			local rr = 1 + 0.05 * math.sin(k * 7 + seed) - 0.06 * k
+			local x, yy = cx + math.cos(ang) * rx * rr, cy + math.sin(ang) * ry * rr
+			if px then stroke_segment(out, page, px, py, x - px, yy - py, P.ink_weight * em / 2, ink, P.quality) end
+			px, py = x, yy
+		end
+	else
+		local out_by = (1 - ease_out(u)) * 0.22 * em
+		corners(out, page, l - out_by, r + out_by, b - out_by, t + out_by, 0.2 * em, P.ink_weight * em / 2, solid(P.mark_col, a * u), P.quality)
+	end
+end
+
+-- A thin crescent of light runs once around the block after the last word has arrived.
+local function draw_streak(out, P, lay, page, t, d)
+	local l, r, last = 1e9, -1e9, 0
+	for _, wd in ipairs(lay.words) do l = math.min(l, wd.left); r = math.max(r, wd.right); last = math.max(last, wd.spoken_start) end
+	local u = (t - math.min(last + 60, d * 0.55)) / 620
+	if u <= 0 or u >= 1 then return end
+	local rx, ry = (r - l) / 2 * 0.92, (lay.top - lay.bottom) / 2 * 1.02
+	local cx, cy = (l + r) / 2, (lay.top + lay.bottom) / 2
+	local head, tail = 3.6 - 6.4 * ease_in_out(u), 2.1 * math.sin(math.pi * u)
+	local outer, inner, n, thick = {}, {}, 28, 0.085 * lay.em * math.sin(math.pi * u)
+	for i = 0, n do
+		local k = i / n
+		local ang, half = head + tail * (1 - k), thick * math.sin(math.pi * k)
+		local x, y, nx, ny = cx + math.cos(ang) * rx, cy + math.sin(ang) * ry, math.cos(ang), math.sin(ang)
+		outer[#outer + 1] = { x + nx * half, y + ny * half }
+		table.insert(inner, 1, { x - nx * half, y - ny * half })
+	end
+	for _, p in ipairs(inner) do outer[#outer + 1] = p end
+	local core = blank(out)
+	paint(core, page_shape(polygon(outer), page, 0, 0), solid({ 1, 1, 1 }, P.streak * page.alpha * P.a), P.quality)
+	local halo = blur_img(tint(core, P.light_col[1], P.light_col[2], P.light_col[3], 1), 0.22 * lay.em * P.width, P.width)
+	halo:Gain(1.5, 1.5, 1.5, 1.5)
+	halo = halo:ChannelOpOf("Min", nil, { R = 1, G = 1, B = 1, A = 1 })
+	out:Merge(halo, OVER)
+	out:Merge(blur_img(core, 0.02 * lay.em * P.width, P.width), OVER)
+end
+
+local function draw_marks(out, P, lay, page, t)
+	if P.mark == 0 then return end
+	if P.mark == 2 and P.glide > 0 then
+		local l, r, y, em = highlight(P, lay, t, ease_back)
+		if l then draw_mark(out, P, page, l, r, y, em, 1, 1, 1) end
+		return
+	end
+	local runs = {}
+	for _, wd in ipairs(lay.words) do
+		local u = wd.marked or 0
+		if u > 0 then
+			if P.mark == 4 then
+				local run = runs[wd.line] or { l = wd.left, y = wd.y, em = wd.em }
+				run.r = wd.left + (wd.right - wd.left) * u
+				runs[wd.line] = run
+			else
+				local lift = -wd.pose.dy
+				draw_mark(out, P, page, wd.left + wd.pose.dx, wd.right + wd.pose.dx, wd.y + lift, wd.em, u, math.min(1, wd.pose.alpha * 2), wd.id)
+			end
+		end
+	end
+	for line, run in pairs(runs) do draw_mark(out, P, page, run.l, run.r, run.y, run.em, 1, 1, line) end
+end
+
+local function draw_extra(out, P, lay, page, t)
+	local kind = P.extra
+	if kind == 0 then return end
+	local a, em = P.a * page.alpha, lay.em
+	local ink = solid(P.extra_col, a)
+	local l, r = 1e9, -1e9
+	for _, wd in ipairs(lay.words) do l = math.min(l, wd.left); r = math.max(r, wd.right) end
+	local px_, py_ = P.box_padx * em, P.box_pady * em
+	if P.box_mode == 0 then px_, py_ = 0.35 * em, 0.25 * em end
+	local bl, br, bt, bb = l - px_, r + px_, lay.top + py_, lay.bottom - py_
+	if kind == 1 then
+		local at = 1
+		for i, wd in ipairs(lay.words) do if t >= wd.spoken_start then at = i end end
+		local w0, w1 = lay.words[at], lay.words[at + 1]
+		local rad = 0.2 * em
+		local x, y, u = w0.cx, w0.y + 0.92 * w0.em, clamp01((t - w0.spoken_start) / 420)
+		local high = 0.45
+		if w1 then
+			u = clamp01((t - w0.spoken_start) / math.max(1, w1.spoken_start - w0.spoken_start))
+			x = x + (w1.cx - x) * u
+			y = y + (w1.y + 0.92 * w1.em - y) * u
+			high = 0.75
+		end
+		local flat = math.max(0, 1 - math.min(u, 1 - u) / 0.1) * 0.3
+		if at == 1 and t < w0.spoken_start then flat = 0 end
+		y = y + rad * (1 - flat) + 4 * high * em * u * (1 - u)
+		paint(out, page_shape(ellipse(rad * (1 + flat), rad * (1 - flat)), page, x, y), ink, P.quality)
+	elseif kind == 2 then
+		local u = ease_out(clamp01(t / 220))
+		local by = (1 - u) * 0.5 * em
+		corners(out, page, bl - by, br + by, bb - by, bt + by, 0.32 * em, 0.03 * em, solid(P.extra_col, a * u), P.quality)
+	elseif kind == 3 then
+		local x, w = bl + (br - bl) * 0.24, 0.5 * em
+		local tail = polygon({ { x, bb + 0.06 * em }, { x + w, bb + 0.06 * em }, { x - 0.16 * em, bb - 0.46 * em } })
+		paint(out, page_shape(tail, page, 0, 0), solid(P.box_col, P.box_a * a), P.quality)
+	elseif kind == 4 then
+		local u = ease_out(clamp01(t / 180))
+		local sh, hh = Shape(), (bt - bb) / 2 * u
+		sh:AddRectangle(-0.07 * em, 0.07 * em, -hh, hh, 0, 4)
+		paint(out, page_shape(sh, page, bl + 0.07 * em, (bt + bb) / 2), ink, P.quality)
+	elseif kind == 5 then
+		local u = clamp01(t / 320)
+		if u < 1 then
+			for i = 1, 3 do
+				local len = (br - bl) * (0.5 + 0.18 * hash(i, 3, 1)) * (1 - u)
+				local x = bl + (br - bl) * ease_out(u) * (0.9 + 0.08 * i) - len
+				stroke_segment(out, page, x, bb + (bt - bb) * (0.18 + 0.32 * (i - 1)), len, 0, 0.035 * em, solid(P.extra_col, a * (1 - u)), P.quality)
+			end
+		end
+	elseif kind == 6 then
+		for _, wd in ipairs(lay.words) do
+			if wd.pose.alpha > 0 then
+				local near = clamp01(1 + wd.pose.dy / wd.em)
+				local L = blank(out)
+				paint(L, page_shape(ellipse((wd.right - wd.left) * 0.5 * (0.6 + 0.4 * near), 0.09 * wd.em), page, wd.cx, wd.y - 0.17 * wd.em), solid(P.extra_col, 0.6 * a * near * wd.pose.alpha), P.quality)
+				out:Merge(blur_img(L, 0.05 * wd.em * P.width, P.width), OVER)
+			end
+		end
+	elseif kind == 7 then
+		local sh, hw, hh = Shape(), (br - bl) / 2, (bt - bb) / 2
+		sh:AddRectangle(-hw, hw, -hh, hh, math.min(P.box_radius * em, hh), 16)
+		local ok, ring = pcall(function()
+			return page_shape(sh, page, (bl + br) / 2, (bt + bb) / 2):OutlineOfShape(0.035 * em * page.scale, "OLT_Solid", "OJT_Round", P.quality)
+		end)
+		if ok and ring then paint(out, ring, solid(P.extra_col, 0.5 * a), P.quality) end
+	elseif kind == 8 and t < P.dots_ms then
+		for i = -1, 1 do
+			local hop = math.max(0, math.sin((t / 260 - (i + 1) * 0.16) * 2 * math.pi)) * 0.16 * em
+			paint(out, page_shape(ellipse(0.11 * em, 0.11 * em), page, lay.cx + i * 0.36 * em, lay.cy + hop), ink, P.quality)
+		end
+	end
+end
+
+-- How far the highlight behind this word is drawn at time t.
+local function marked(P, wd, t, start, finish)
+	if P.mark == 0 or t < start then return 0 end
+	if P.mark == 1 and not wd.hero then return 0 end
+	if P.mark == 2 and (P.glide > 0 or not wd.active) then return 0 end
+	if P.mark == 4 then return clamp01((t - start) / math.max(1, finish - start)) end
+	return P.mark_wipe > 0 and ease_out(clamp01((t - start) / P.mark_wipe)) or 1
+end
+
+-- Landing with a squash, letters that rise, gather or scramble, colour split, tilt and the lift of the spoken word.
+local function word_effects(P, wd, pose, t, start, finish)
+	local since = t - start
+	if P.squash > 0 then
+		pose.alpha, pose.scale = since < 0 and 0 or clamp01(since / 40), 1
+		if since < 110 then
+			pose.dy = -(1 - clamp01(since / 110) ^ 2) * 0.55 * wd.em * P.width
+		else
+			local k = since - 110
+			pose.dy = 0
+			pose.sy = 1 - 0.34 * P.squash * math.exp(-k / 90) * math.cos(k / 42)
+		end
+	end
+	if P.word_tilt > 0 then
+		local side = wd.id % 2 == 0 and -1 or 1
+		pose.rot = pose.rot + side * P.word_tilt * (0.55 + 0.45 * math.abs(hash(wd.id, 5, 2)))
+	end
+	if P.letters > 0 then
+		local n = #wd.glyphs
+		local step = math.min(P.letters == 3 and 45 or 28, 260 / math.max(1, n))
+		pose.letters, pose.moves, pose.swap = {}, {}, {}
+		if since >= 0 then pose.alpha = 1 end
+		for gi, g in ipairs(wd.glyphs) do
+			local u = clamp01((since - (gi - 1) * step) / (P.letters == 2 and 340 or 230))
+			local e = ease_out(u)
+			if P.letters == 1 then
+				pose.letters[gi], pose.moves[gi] = clamp01(u * 2.5), { 0, -0.5 * (1 - e), 0 }
+			elseif P.letters == 2 then
+				pose.letters[gi] = clamp01(u * 2)
+				pose.moves[gi] = { hash(gi, wd.id, 1) * 0.9 * (1 - e), hash(gi, wd.id, 2) * 0.7 * (1 - e), hash(gi, wd.id, 3) * 70 * (1 - e) }
+			else
+				pose.letters[gi], pose.moves[gi] = since >= 0 and 1 or 0, { 0, 0, 0 }
+				local cp = g.cp or 0
+				local first = cp >= 65 and cp <= 90 and 65 or cp >= 97 and cp <= 122 and 97
+				if first and since >= 0 and since < 90 + gi * step then
+					pose.swap[gi] = first + math.floor((hash(gi, math.floor(since / 45), wd.id) * 0.5 + 0.5) * 25.99)
+				end
+			end
+		end
+	end
+	if P.split_burst > 0 and (wd.hero or not P.has_hero) and since >= 0 and since < 170 then
+		local n = math.floor(since / 34)
+		pose.split = hash(n, wd.id, 4) * P.split_burst * P.px
+		pose.dx = pose.dx + hash(n, wd.id, 6) * P.split_burst * 0.5 * P.px
+	end
+	if (P.act_lift > 0 or P.act_scale ~= 1) and since >= 0 then
+		local e = ease_out(clamp01(since / 110)) * (1 - ease_out(clamp01((t - finish) / 140)))
+		pose.scale = pose.scale * (1 + (P.act_scale - 1) * e)
+		pose.dy = pose.dy - P.act_lift * wd.em * P.width * e
+	end
+end
+
+local function draw(out, P, lay, now)
+	local W, H = P.width, P.height
+	local fps = P.fps
+	local n = #lay.words
+	local d_ms = P.duration * 1000
+	local t_ms = now * 1000
+
+	-- Page motion (pageStyles.animationVariants: scaleEffect / fade / blur / floatY / spacing).
+	local page = { cx = lay.cx, cy = lay.cy, scale = 1, rot = P.tilt, dx = 0, dy = 0, alpha = 1, blur = 0 }
+	if P.page_scale ~= 1 and P.page_scale_t > 0 then
+		local u = math.max(0, math.min(1, now / P.page_scale_t))
+		page.scale = P.page_scale + (1 - P.page_scale) * E.bezier(0.22, 1, 0.36, 1)(u)
+	end
+	if P.page_fade < 1 and P.page_fade_t > 0 then
+		page.alpha = P.page_fade + (1 - P.page_fade) * math.max(0, math.min(1, now / P.page_fade_t))
+	end
+	if P.page_blur > 0 and P.page_blur_t > 0 then
+		page.blur = P.page_blur * (1 - math.max(0, math.min(1, now / P.page_blur_t)))
+	end
+	if P.float > 0 then
+		page.dy = -math.sin((P.abs_time % P.float_period) / P.float_period * 2 * math.pi) * P.float * P.px / W
+	end
+	if now < 0 then return end
+
+	-- Word times (synthetic, like Glyph Caption's Word Pace).
+	local pace = P.word_pace * 1000
+	if n > 1 then pace = math.min(pace, 0.8 * d_ms / (n - 1)) end
+	local reveal = P.up_opacity <= 0.001
+	local stagger = reveal and pace or E.STAGGER_MS
+	local clock = #P.speech_clock == n and P.speech_clock or nil
+	local function onset(i)
+		return clock and clock[i][1] or (i - 1) * stagger
+	end
+	local entrance = P.entrance
+	local base = nil
+	if entrance then
+		base = E.keyframes(entrance, E.natural_ms(entrance) / P.speed / 1000 * fps, P.direction)
+	end
+	local out_len = 0
+	if P.exit and base then out_len = math.min(E.last_step(base), E.OUT_REST_MS / 1000 * fps) end
+
+	-- The highlighted word. With glide the highlight waits on the last spoken word during a pause.
+	P.focus = nil
+	if P.glide > 0 then
+		for i = 1, n do
+			if t_ms >= (clock and clock[i][1] or (i - 1) * pace) then P.focus = i end
+		end
+	end
+
+	-- The colour follows the highlight: it changes hands while the highlight is on its way, never before.
+	P.lit = P.focus
+	if P.focus and P.focus > 1 and lay.words[P.focus].line == lay.words[P.focus - 1].line
+		and t_ms - (clock and clock[P.focus][1] or (P.focus - 1) * pace) < P.glide * (P.decoration == 4 and 400 or 130) then P.lit = P.focus - 1 end
+
+	P.has_hero = false
+	for _, wd in ipairs(lay.words) do P.has_hero = P.has_hero or wd.hero end
+	P.dots_ms = P.extra == 8 and math.min(420, d_ms * 0.3) or 0
+	local text_in = P.dots_ms > 0 and clamp01((t_ms - P.dots_ms) / 80) or P.box_wipe > 0 and clamp01((now / P.box_wipe - 0.55) / 0.45) or 1
+
+	-- Per word pose and colour.
+	local cursor_word
+	for i, wd in ipairs(lay.words) do
+		local spoken = clock and clock[i][1] or (i - 1) * pace
+		local next_spoken = clock and clock[i][2] or ((i < n) and i * pace or d_ms)
+		wd.spoken_start = spoken
+		wd.spoken_end = next_spoken
+		wd.active = t_ms >= spoken and t_ms < next_spoken
+		if P.glide > 0 then wd.active = i == P.lit end
+		wd.spoken = t_ms >= spoken
+		local start = onset(i)
+		local pose = { alpha = 1, dx = 0, dy = 0, scale = 1, rot = 0, blur = 0, spread = 0, clip = 100, split = 0 }
+		if P.karaoke and not wd.spoken then
+			pose.alpha = 0.42
+		elseif base then
+			local ending = i < n and onset(i + 1) or d_ms
+			if clock then ending = math.min(ending, next_spoken) end
+			local timing = { word_start = start, word_end = ending,
+				prev_start = (not clock and i > 1) and onset(i - 1) or nil, page_end = d_ms, landing_rest = E.LANDING_REST_MS }
+			if entrance == "typewriter" then
+				pose.letters = {}
+				local room = math.max(0, timing.word_end - start)
+				local cnt = #wd.glyphs
+				local st = (cnt > 1) and math.min(E.TYPEWRITER_LETTER_MS, room / (cnt - 1)) or E.TYPEWRITER_LETTER_MS
+				pose.typed_ms = start + (cnt - 1) * st
+				if P.type_cursor and t_ms >= start then cursor_word = wd end
+				for gi = 1, cnt do
+					local fr = (t_ms - start - (gi - 1) * st) / 1000 * fps
+					pose.letters[gi] = (fr < 0) and 0 or E.pose(base, fr, wd.em * W, P.px).alpha
+				end
+			else
+				local vars, lead = E.fit_entrance(base, timing, fps)
+				local fr = (t_ms - (start - lead)) / 1000 * fps
+				if fr < 0 then fr = 0 end
+				pose = E.pose(vars, fr, wd.em * W, P.px)
+				if t_ms < start - lead then pose.alpha = 0 end
+			end
+			-- exit: reversed entrance squeezed into the last 150 ms
+			if out_len > 0 then
+				local end_f = d_ms / 1000 * fps
+				local f_now = t_ms / 1000 * fps
+				if f_now > end_f - out_len then
+					local left = math.max(0, (end_f - f_now) / out_len)
+					local ex = E.pose(base, E.last_step(base) * left, wd.em * W, P.px)
+					pose.dx, pose.dy = pose.dx + ex.dx, pose.dy + ex.dy
+					pose.scale, pose.rot = pose.scale * ex.scale, pose.rot + ex.rot
+					pose.blur = pose.blur + ex.blur
+					pose.alpha = pose.alpha * math.min(ex.alpha, left)
+				end
+			end
+		else
+			if reveal and not wd.spoken then pose.alpha = 0 end
+		end
+		word_effects(P, wd, pose, t_ms, spoken, next_spoken)
+		if wd.sticker then pose.rot = pose.rot + P.sticker_tilt end
+		if P.focus_blur > 0 and not wd.active then pose.blur = pose.blur + P.focus_blur * P.px end
+		-- pixels -> frame-width units
+		pose.dx, pose.dy = pose.dx / W, pose.dy / W
+		-- cap entrance travel to 8% of frame width so big hero words never leave the reel safe zone (2026-12-04)
+		local dx_limit, dy_limit = math.min(0.08, P.fit_w * 0.09), math.min(0.08, P.fit_h * 0.24)
+		pose.dx = math.max(-dx_limit, math.min(dx_limit, pose.dx))
+		pose.dy = math.max(-dy_limit, math.min(dy_limit, pose.dy))
+		pose.alpha = pose.alpha * text_in
+		wd.pose = pose
+		-- colour
+		local c
+		if wd.hero then c = P.hero_col
+		elseif wd.face.kind == "l2" then c = P.l2_col
+		else c = P.col end
+		if wd.sticker then c = P.l2_col
+		elseif P.alt_by == 1 and not wd.hero and i % 2 == 0 then c = P.alt2
+		elseif P.alt_by == 2 and not wd.hero then c = ({ [0] = P.alt3, c, P.alt2 })[wd.line % 3] end
+		wd.alpha = 1
+		if not P.karaoke and not reveal and not wd.spoken then c = P.up_col; wd.alpha = P.up_opacity end
+		if P.active_on and wd.active then c = P.act_col end
+		wd.filled = nil
+		if P.fill then
+			local done = math.max(0, math.min(1, (t_ms - spoken) / math.max(1, next_spoken - spoken)))
+			local full = P.active_on and P.act_col or c
+			if done >= 1 then c, wd.alpha = full, 1
+			else c, wd.alpha = P.up_col, P.up_opacity; wd.filled = { done = done, col = full } end
+		end
+		if P.past < 1 and i < n and wd.spoken and not wd.active then wd.alpha = wd.alpha * (1 + (P.past - 1) * clamp01((t_ms - next_spoken) / 120)) end
+		wd.marked = marked(P, wd, t_ms, spoken, next_spoken)
+		if P.mark_text then
+			if P.mark == 2 and P.glide > 0 then
+				if i == P.lit then c = P.mark_text_col end
+			elseif wd.marked >= 1 then c = P.mark_text_col
+			elseif wd.marked > 0 then wd.filled = { done = wd.marked, col = P.mark_text_col, pad = P.mark == 4 and 0 or P.mark_pad } end
+		end
+		wd.col = c
+	end
+
+	-- Boxes behind the text.
+	if P.box_mode > 0 and (P.box_a > 0 or P.backdrop) then
+		local blurred = P.backdrop and blur_img(P.backdrop, P.glass_blur * P.px, W)
+		local box_mask = blurred and blank(out)
+		local groups = {}
+		if P.box_mode == 1 then groups[1] = lay.words
+		elseif P.box_mode == 2 then
+			for _, wd in ipairs(lay.words) do groups[wd.line] = groups[wd.line] or {}; table.insert(groups[wd.line], wd) end
+		else
+			for i, wd in ipairs(lay.words) do if (P.glide > 0 and i == P.focus or P.glide <= 0 and wd.active) and wd.pose.alpha > 0 then groups[1] = { wd } end end
+		end
+		for _, g in pairs(groups) do
+			local l, r, t, b, a = 1e9, -1e9, -1e9, 1e9, 0
+			for _, wd in ipairs(g) do
+				local vis = wd.pose.alpha * wd.alpha
+				if wd.pose.letters then vis = wd.pose.letters[#wd.pose.letters] > 0 and 1 or 0 end
+				if vis > 0.001 or P.box_mode == 1 then
+					l = math.min(l, wd.left + wd.pose.dx); r = math.max(r, wd.right + wd.pose.dx)
+					t = math.max(t, wd.y + ASC * wd.em * (wd.tall or 1) - wd.pose.dy); b = math.min(b, wd.y - DESC * wd.em - wd.pose.dy)
+				end
+				a = math.max(a, (P.box_mode == 1) and 1 or vis)
+			end
+			if P.box_mode == 3 and P.glide > 0 then
+				local hl, hr = highlight(P, lay, t_ms, ease_back)
+				if hl then l, r = hl, hr end
+			end
+			if r > l then
+				local em = lay.em
+				local px_, py_ = P.box_padx * em, P.box_pady * em
+				if P.box_wipe > 0 then r = l - 2 * px_ + (r - l + 2 * px_) * math.max(0.001, ease_in_out(clamp01(now / P.box_wipe))) end
+				local hw, hh = (r - l) / 2 + px_, (t - b) / 2 + py_
+				local sh = Shape()
+				sh:AddRectangle(-hw, hw, -hh, hh, math.min(P.box_radius * em, hh), 16)
+				local transformed = page_shape(sh, page, (l + r) / 2, (t + b) / 2)
+				if box_mask then
+					box_mask:Clear()
+					local coverage = a * page.alpha * P.a
+					paint(box_mask, transformed, Pixel({ R = coverage, G = coverage, B = coverage, A = coverage }), P.quality)
+					out:Merge(masked(blurred, box_mask), OVER)
+				end
+				local al = P.box_a * a * page.alpha * P.a
+				paint(out, transformed, Pixel({ R = P.box_col[1] * al, G = P.box_col[2] * al, B = P.box_col[3] * al, A = al }), P.quality)
+			end
+		end
+	end
+	draw_marks(out, P, lay, page, t_ms)
+	draw_decoration(out, P, lay, page, t_ms)
+	draw_extra(out, P, lay, page, t_ms)
+
+	-- Text layers: main/l2 together, hero separately (own glow / gradient).
+	local layers = { { hero = false }, { hero = true } }
+	if P.sticker then layers[3] = { hero = false, sticker = true } end
+	for _, layer in ipairs(layers) do
+		local L = blank(out)
+		local any = false
+		for _, wd in ipairs(lay.words) do
+			if (wd.hero or false) == layer.hero and wd.sticker == layer.sticker then
+				local pose = wd.pose
+				local a = pose.alpha * wd.alpha * P.a * page.alpha
+				if a > 0.001 then
+					any = true
+					if wd.sticker then
+						local sh, hw = Shape(), (wd.right - wd.left) / 2 + 0.2 * wd.em
+						sh:AddRectangle(-hw * pose.scale, hw * pose.scale, -0.52 * wd.em * pose.scale, 0.52 * wd.em * pose.scale, 0.09 * wd.em, 16)
+						paint(L, page_shape(sh, page, wd.cx + pose.dx, wd.cy - pose.dy + 0.09 * wd.em, -pose.rot), solid(P.sticker_col, a), P.quality)
+					end
+					local shapes = word_shapes(wd, pose, P, page, now)
+					if P.line_step ~= 1 and wd.line > 1 then
+						-- a word lying over the line above drops a soft shadow on it, and only on it
+						local fall = blank(out)
+						for _, item in ipairs(shapes) do paint(fall, item.shape, Pixel({ R = 0, G = 0, B = 0, A = 0.75 * a }), P.quality) end
+						L:Merge(masked(blur_img(fall, 0.16 * wd.em * W, W), L), OVER)
+					end
+					local grad = nil
+					if wd.hero and P.hero_grad then grad = P.hero_gradient
+					elseif not wd.hero and wd.face.kind == "l2" and P.l2_grad then grad = P.l2_gradient
+					elseif not wd.hero and wd.face.kind == "main" and P.grad then grad = P.gradient end
+					if P.alt_shade > 0 and P.alt_by == 2 and wd.line % 3 == 2 and not wd.sticker then
+						grad = { c1 = mix(P.alt2, { 0, 0, 0 }, P.alt_shade), c2 = P.alt2, angle = 0, mid = 0 }
+					end
+					if P.active_on and wd.active then grad = nil end
+					if P.act_grad and wd.active then
+						local flow = 0.5 - 0.5 * math.cos(clamp01((t_ms - wd.spoken_start) / math.max(1, wd.spoken_end - wd.spoken_start)) * math.pi)
+						grad = { c1 = mix(P.gradient.c1, P.gradient.c2, flow), c2 = mix(P.gradient.c2, P.gradient.c1, flow), angle = 90, mid = 0 }
+					end
+					local sw = P.stroke
+					if wd.hero and P.hero_stroke >= 0 then sw = P.hero_stroke end
+					local special = grad or pose.blur > 0.25 or pose.clip < 99.95 or pose.letters
+					local target = special and blank(out) or L
+					local cr, cg, cb = rgbof(wd.col)
+					if P.depth > 0 then
+						for k = 6, 1, -1 do
+							local mm = Matrix4()
+							local by = k / 6 * P.depth * wd.em * pose.scale
+							mm:Move(by * 0.55, -by, 0)
+							for _, item in ipairs(shapes) do paint(L, item.shape:TransformOfShape(mm), solid(P.depth_col, a), P.quality) end
+						end
+					end
+					-- glitch colour split (text-shadow red/cyan, behind)
+					if math.abs(pose.split) >= 0.05 then
+						for k, sc in ipairs({ { 1, 0, 0.314, 1 }, { 0, 0.863, 1, -1 } }) do
+							local al = 0.8 * a
+							for _, item in ipairs(shapes) do
+								local mm = Matrix4()
+								mm:Move(sc[4] * pose.split / W, 0, 0)
+								paint(L, item.shape:TransformOfShape(mm), Pixel({ R = sc[1] * al, G = sc[2] * al, B = sc[3] * al, A = al }), P.quality)
+							end
+						end
+					end
+					for _, item in ipairs(shapes) do
+						local s = item.shape
+						local la = a
+						if pose.letters then la = a * pose.letters[item.glyph] end
+						if la > 0.001 then
+							if sw > 0 then
+								local ok, ring = pcall(function()
+									return s:OutlineOfShape(sw * wd.em * pose.scale * page.scale, "OLT_Solid", "OJT_Round", P.quality)
+								end)
+								if ok and ring then
+									paint(L, ring, Pixel({ R = P.st_col[1] * la, G = P.st_col[2] * la, B = P.st_col[3] * la, A = la }), P.quality)
+								end
+							end
+							if grad then
+								paint(target, s, Pixel({ R = la, G = la, B = la, A = la }), P.quality)
+							else
+								paint(target, s, Pixel({ R = cr * la, G = cg * la, B = cb * la, A = la }), P.quality)
+							end
+						end
+					end
+					if special then
+						local x0 = (wd.left - 0.15 * wd.em + pose.dx) * W
+						local y0 = (wd.y - 0.35 * wd.em - pose.dy) * W
+						local bw = (wd.right - wd.left + 0.3 * wd.em) * W
+						local bh = (1.2 + ASC * ((wd.tall or 1) - 1)) * wd.em * W
+						if page.scale ~= 1 or page.rot ~= 0 or page.dx ~= 0 or page.dy ~= 0 then
+							local s = page.scale
+							local cx, cy = page.cx * W, page.cy * W
+							x0 = cx + (x0 - cx) * s + page.dx * W - bw * 0.2
+							y0 = cy + (y0 - cy) * s + page.dy * W - bh * 0.2
+							bw, bh = bw * s * 1.4, bh * s * 1.4
+						end
+						if grad then
+							local g = gradient_full(out, x0, y0, bw, bh, grad.c1, grad.c2, grad.angle, grad.mid)
+							target = masked(g, target)
+						end
+						if pose.clip < 99.95 then
+							local rmp = reveal_full(out, x0, y0, bw, bh, pose.clip, pose.edge)
+							target = target:ChannelOpOf("Multiply", rmp, { R = "fg.a", G = "fg.a", B = "fg.a", A = "fg.a" })
+						end
+						if pose.blur > 0.25 then target = blur_img(target, pose.blur * P.blur_k, W) end
+						L:Merge(target, OVER)
+					end
+					if wd.filled and wd.filled.done > 0 then
+						-- the spoken part, cut by a rectangle that grows with the voice (the word itself is never split)
+						local part, window = blank(out), blank(out)
+						local fa, fc = pose.alpha * P.a * page.alpha, wd.filled.col
+						for _, item in ipairs(shapes) do
+							if sw > 0 then
+								local ok, ring = pcall(function()
+									return item.shape:OutlineOfShape(sw * wd.em * pose.scale * page.scale, "OLT_Solid", "OJT_Round", P.quality)
+								end)
+								if ok and ring then paint(part, ring, Pixel({ R = P.st_col[1] * fa, G = P.st_col[2] * fa, B = P.st_col[3] * fa, A = fa }), P.quality) end
+							end
+						end
+						for _, item in ipairs(shapes) do
+							paint(part, item.shape, Pixel({ R = fc[1] * fa, G = fc[2] * fa, B = fc[3] * fa, A = fa }), P.quality)
+						end
+						local pad = (wd.filled.pad or 0.1) * wd.em
+						local reach = (wd.right - wd.left + 2 * pad) * wd.filled.done
+						local cut = Shape()
+						cut:AddRectangle(-reach / 2, reach / 2, wd.em, -wd.em, 0, 4)
+						paint(window, page_shape(cut, page, wd.left + pose.dx - pad + reach / 2, wd.cy - pose.dy), Pixel({ R = 1, G = 1, B = 1, A = 1 }), P.quality)
+						L:Merge(masked(part, window), OVER)
+					end
+				end
+			end
+		end
+		if any and P.gap and not layer.hero then
+			-- cut the key word, with room around it, out of the big lines
+			local cut, keep = blank(out), blank(out)
+			for _, wd in ipairs(lay.words) do
+				local a = wd.pose.alpha * wd.alpha
+				if wd.hero and a > 0.001 then
+					local solid = Pixel({ R = a, G = a, B = a, A = a })
+					for _, item in ipairs(word_shapes(wd, wd.pose, P, page, now)) do
+						paint(cut, item.shape, solid, P.quality)
+						local ok, ring = pcall(function()
+							return item.shape:OutlineOfShape(2 * P.gap_size * wd.em * page.scale, "OLT_Solid", "OJT_Round", P.quality)
+						end)
+						if ok and ring then paint(cut, ring, solid, P.quality) end
+					end
+				end
+			end
+			local all = Shape()
+			all:AddRectangle(-0.5, 1.5, H / W + 0.5, -0.5, 0, 4)
+			paint(keep, all, Pixel({ R = 1, G = 1, B = 1, A = 1 }), P.quality)
+			keep = keep:ChannelOpOf("Subtract", cut, { R = "fg.a", G = "fg.a", B = "fg.a", A = "fg.a" })
+			L = masked(L, keep)
+		end
+		if any then
+			-- engraved: light edge on the side facing the light, kept inside the letters
+			if P.engrave > 0 and (layer.hero or not P.engrave_hero) then
+				local mask = tint(L, 1, 1, 1, 1)
+				local off = 0.035 * lay.em * W
+				local ang = math.rad(P.engrave_angle or 45)
+				local shifted = blank(out)
+				shifted:Merge(mask, merge_opts(math.cos(ang) * off / W, -math.sin(ang) * off / H))
+				local edge = mask:ChannelOpOf("Subtract", shifted, { R = "fg.a", G = "fg.a", B = "fg.a", A = "fg.a" })
+				edge = edge:ChannelOpOf("Max", nil, { R = 0, G = 0, B = 0, A = 0 })
+				edge = blur_img(edge, 0.01 * lay.em * W, W)
+				edge = masked(tint(edge, P.en_col[1], P.en_col[2], P.en_col[3], P.engrave), mask)
+				L:Merge(edge, OVER)
+			end
+			if P.shine > 0 and (layer.hero or not P.has_hero) then
+				-- one band of light passes over the letters after the last word has arrived
+				local l, r, last = 1e9, -1e9, 0
+				for _, wd in ipairs(lay.words) do
+					if (wd.hero or false) == layer.hero then l = math.min(l, wd.left); r = math.max(r, wd.right); last = math.max(last, wd.spoken_start) end
+				end
+				local u = (t_ms - math.min(last + 180, d_ms * 0.6)) / 520
+				if u > 0 and u < 1 then
+					local em = lay.em * (layer.hero and P.hero_scale or 1)
+					local band, sh = blank(out), Shape()
+					sh:AddRectangle(-0.16 * em, 0.16 * em, lay.bottom - lay.top - em, lay.top - lay.bottom + em, 0, 4)
+					paint(band, page_shape(sh, page, l - 0.6 * em + (r - l + 1.2 * em) * ease_in_out(u), (lay.top + lay.bottom) / 2, -18), solid({ 1, 1, 1 }, P.shine), P.quality)
+					L:Merge(masked(blur_img(band, 0.12 * em * W, W), L), OVER)
+				end
+			end
+			if P.pixelate > 0 then
+				-- the newest word arrives as big pixels that get finer in four steps
+				local now, em = nil, lay.em * (layer.hero and P.hero_scale or 1)
+				for _, wd in ipairs(lay.words) do if (wd.hero or false) == layer.hero and t_ms >= wd.spoken_start then now = wd end end
+				local step = now and math.floor((t_ms - now.spoken_start) / P.pixel_time * 4) or 4
+				if step < 4 then
+					local cell = 0.34 * P.pixelate * em * W / 2 ^ step
+					if cell > 1.5 then
+						local room, sh, box = 0.12 * em, Shape(), blank(out)
+						sh:AddRectangle(-(now.right - now.left) / 2 - room, (now.right - now.left) / 2 + room, 0.62 * em + room, -0.62 * em - room, 0, 4)
+						paint(box, page_shape(sh, page, (now.left + now.right) / 2, now.cy), solid({ 1, 1, 1 }, 1), P.quality)
+						local rest = masked(L, box)
+						local others = L:ChannelOpOf("Subtract", rest, { R = "fg.r", G = "fg.g", B = "fg.b", A = "fg.a" })
+						others:Merge(pixelated(rest, cell, W, H), OVER)
+						L = others
+					end
+				end
+			end
+			if P.light_pass > 0 then
+				-- the line waits in the dark; a light passes over it and leaves it lit
+				local l, r = 1e9, -1e9
+				for _, wd in ipairs(lay.words) do l = math.min(l, wd.left); r = math.max(r, wd.right) end
+				local u = clamp01(t_ms / P.light_time)
+				if u < 1 then
+					local em, front = lay.em, ease_in_out(u)
+					local lit = blank(out)
+					lit:Merge(reveal_full(out, (l - em) * W, 0, (r - l + 2 * em) * W, H, front * 100, "left"), OVER)
+					local dark = 1 - P.light_pass * 0.88
+					local seen = masked(L, lit)
+					L:Gain(dark, dark, dark, dark)
+					L:Merge(seen, OVER)
+					local band, sh = blank(out), Shape()
+					sh:AddRectangle(-0.22 * em, 0.22 * em, lay.bottom - lay.top - em, lay.top - lay.bottom + em, 0, 4)
+					paint(band, page_shape(sh, page, l - 0.5 * em + (r - l + em) * front, (lay.top + lay.bottom) / 2, -12), solid(P.light_col, 1), P.quality)
+					local hot = masked(blur_img(band, 0.3 * em * W, W), tint(L, 1, 1, 1, 1))
+					hot:Gain(2, 2, 2, 2)
+					hot = hot:ChannelOpOf("Min", nil, { R = 1, G = 1, B = 1, A = 1 })
+					local halo = blur_img(hot, 0.35 * em * W, W)
+					halo:Gain(1.6, 1.6, 1.6, 1.6)
+					halo = halo:ChannelOpOf("Min", nil, { R = 1, G = 1, B = 1, A = 1 })
+					halo:Merge(L, OVER); halo:Merge(hot, OVER)
+					L = halo
+				end
+			end
+			if P.rays > 0 then
+				-- the light stands above the line and drifts slowly across it
+				local l, r = 1e9, -1e9
+				for _, wd in ipairs(lay.words) do l = math.min(l, wd.left); r = math.max(r, wd.right) end
+				local cx = l + (r - l) * (0.25 + 0.5 * clamp01(t_ms / d_ms))
+				local cy = ((lay.top + lay.bottom) / 2 + 0.9 * lay.em) * W / H
+				local ray = tint(L, P.light_col[1], P.light_col[2], P.light_col[3], P.rays * 0.16)
+				ray = blur_img(light_rays(ray, cx, cy, P.ray_length), 0.1 * lay.em * W, W)
+				ray:Merge(L, OVER)
+				L = ray
+			end
+			-- glow stages (compileGlow) then the drop shadow, chained as a CSS filter list
+			local gl = layer.hero and P.hero_glow or P.glow
+			if P.glow_pulse > 0 or P.glow_shift then
+				local since = 1e9
+				for _, wd in ipairs(lay.words) do if t_ms >= wd.spoken_start and (not layer.hero or wd.hero) then since = t_ms - wd.spoken_start end end
+				gl = { a = math.min(1, gl.a * (1 + P.glow_pulse * math.exp(-since / 160))), size = gl.size, stages = gl.stages,
+					c = P.glow_shift and mix(P.glow.c, P.hero_glow.c, clamp01(t_ms / d_ms)) or gl.c }
+			end
+			if gl.a > 0 and gl.size > 0 then
+				local size = math.min(60, gl.size)
+				for st = 1, gl.stages do
+					local frac = st / gl.stages
+					local b = math.max(1, math.floor(size * frac ^ 1.6 + 0.5))
+					L = drop_shadow(L, { r = gl.c[1], g = gl.c[2], b = gl.c[3], a = gl.a, dx = 0, dy = 0, blur = b }, P)
+				end
+			end
+			if not layer.hero and P.l2_glow.a > 0 then
+				-- second line glow rides with the main layer
+				L = drop_shadow(L, { r = P.l2_glow.c[1], g = P.l2_glow.c[2], b = P.l2_glow.c[3], a = P.l2_glow.a * 0.6, dx = 0, dy = 0, blur = 25 }, P)
+			end
+			if P.shadow.a > 0 then L = drop_shadow(L, P.shadow, P) end
+			if page.blur > 0.25 then L = blur_img(L, page.blur * P.px * P.blur_k, W) end
+			out:Merge(L, OVER)
+		end
+	end
+	draw_type_cursor(out, P, cursor_word, page, t_ms)
+	if P.streak > 0 then draw_streak(out, P, lay, page, t_ms, d_ms) end
+end
+
+------------------------------------------------------------------------------
+-- Render
+------------------------------------------------------------------------------
+
+local function num(inp, req, default)
+	local ok, v = pcall(function() return inp:GetValue(req).Value end)
+	if ok and type(v) == "number" then return v end
+	return default
+end
+local function str(inp, req, default)
+	local ok, v = pcall(function() return inp:GetValue(req).Value end)
+	if ok and type(v) == "string" and v ~= "" then return v end
+	return default
+end
+local function flag(inp, req, default) return math.floor(num(inp, req, default) + 0.5) == 1 end
+local function int(inp, req, default) return math.floor(num(inp, req, default) + 0.5) end
+local function rgb(r, g, b, req, dr, dg, db) return { num(r, req, dr), num(g, req, dg), num(b, req, db) } end
+
+local function decode_clock(value, fps)
+	local times = {}
+	for left, right in value:gmatch("(%d+),(%d+)") do
+		times[#times + 1] = { tonumber(left) / fps * 1000, tonumber(right) / fps * 1000 }
+	end
+	return times
+end
+
+-- Numbers run up to their value while the word is spoken; the digit count never changes, so the line does not jump.
+local function counted(P, t)
+	local i = 0
+	return (P.text:gsub("%S+", function(w)
+		i = i + 1
+		local digits = w:gsub("%D", "")
+		if #digits == 0 or #digits > 12 then return w end
+		local at = P.speech_clock[i] and P.speech_clock[i][1] or (i - 1) * P.word_pace * 1000
+		local u = math.max(0, math.min(1, (t - at) / 650))
+		if u >= 1 then return w end
+		local final = tonumber(digits)
+		local first = math.min(final, math.max(10 ^ (#digits - 1), final * 0.1))
+		local value = string.format("%0" .. #digits .. ".0f", math.floor(first + (final - first) * (1 - (1 - u) ^ 3)))
+		local k = 0
+		return (w:gsub("%d", function() k = k + 1; return value:sub(k, k) end))
+	end))
+end
+
+local function render(req)
+	local comp = self.Comp
+	local width = comp:GetPrefs("Comp.FrameFormat.Width")
+	local height = comp:GetPrefs("Comp.FrameFormat.Height")
+	local fps = comp:GetPrefs("Comp.FrameFormat.Rate") or 24
+	if not fps or fps <= 0 then fps = 24 end
+	local gstart = comp.GlobalStart or 0
+	local clip_len = (comp.GlobalEnd or gstart) - gstart + 1
+	if clip_len < 2 then clip_len = 120 end
+	local authored_frames = int(InCaptionFrames, req, 0)
+	if authored_frames > 0 then clip_len = authored_frames end
+
+	local short = math.min(width, height)
+	local em_px = num(InSize, req, 0.0375) * 1920 * short / 1080
+	local delay = num(InStartDelay, req, 0)
+	local pos = InPosition:GetValue(req)
+	local ent = int(InEntrance, req, 1)
+	local P = {
+		text = str(InText, req, "Glyph Motions"),
+		entrance = (ent >= 1) and E.ids[ent] or nil,
+		direction = (int(InDirection, req, 0) == 1) and "down" or "up",
+		exit = flag(InExit, req, 1),
+		type_cursor = flag(InTypeCursor, req, 0),
+		karaoke = flag(InKaraoke, req, 0),
+		speech_clock = decode_clock(str(InSpeechClock, req, ""), fps),
+		hero_index = int(InHeroIndex, req, -1),
+		speed = math.max(0.05, num(InSpeed, req, 1)),
+		word_pace = math.max(0, num(InWordPace, req, 0.3)),
+		duration = math.max(0.05, clip_len / fps - delay),
+		font = str(InFont, req, "Inter"), style = str(InFontStyle, req, "Bold"),
+		casing = int(InCasing, req, 0),
+		tracking = num(InTracking, req, 0),
+		line_spacing = num(InLineSpacing, req, 1),
+		hero_gap = num(InHeroGap, req, 0),
+		auto_lines = ({ [0] = 0, [1] = 2, [2] = 3 })[int(InAutoLines, req, 0)] or 0,
+		auto_font = flag(InAutoFont, req, 1),
+		em = em_px / width,
+		cx = pos.X, cy = pos.Y * height / width,
+		fit_w = num(InFitWidth, req, 0.68), fit_h = num(InFitHeight, req, 1) * height / width,
+		width = width, height = height, fps = fps,
+		px = short / 1080,
+		a = num(InAlpha, req, 1),
+		col = rgb(InRed, InGreen, InBlue, req, 1, 1, 1),
+		up_opacity = num(InUpOpacity, req, 0),
+		up_col = rgb(InUpRed, InUpGreen, InUpBlue, req, 1, 1, 1),
+		active_on = flag(InActiveOn, req, 0),
+		act_col = rgb(InActRed, InActGreen, InActBlue, req, 1, 0.88, 0),
+		grad = flag(InGradOn, req, 0),
+		stroke = num(InStroke, req, 0),
+		st_col = rgb(InStRed, InStGreen, InStBlue, req, 0, 0, 0),
+		engrave = num(InEngrave, req, 0),
+		en_col = rgb(InEnRed, InEnGreen, InEnBlue, req, 1, 1, 1),
+		engrave_hero = flag(InEngraveHero, req, 0),
+		jiggle = flag(InJiggle, req, 0),
+		hero_scale = num(InHeroScale, req, 2),
+		hero_font = str(InHeroFont, req, ""), hero_style = str(InHeroStyle, req, "Regular"),
+		hero_casing = int(InHeroCasing, req, 0),
+		hero_col = rgb(InHeRed, InHeGreen, InHeBlue, req, 1, 0.88, 0),
+		hero_grad = flag(InHeroGradOn, req, 0),
+		hero_stroke = num(InHeroStroke, req, -1),
+		hero_tracking = num(InHeroTracking, req, 0),
+		l2_on = flag(InL2On, req, 0),
+		l2_font = str(InL2Font, req, ""), l2_style = str(InL2Style, req, "Regular"),
+		l2_scale = num(InL2Scale, req, 1),
+		l2_col = rgb(InL2Red, InL2Green, InL2Blue, req, 1, 1, 1),
+		l2_casing = int(InL2Casing, req, 0),
+		l2_grad = flag(InL2GradOn, req, 0),
+		l2_tracking = num(InL2Tracking, req, 0),
+		box_mode = int(InBoxMode, req, 0),
+		box_col = rgb(InBxRed, InBxGreen, InBxBlue, req, 0, 0, 0),
+		box_a = num(InBoxOpacity, req, 1),
+		box_radius = num(InBoxRadius, req, 0.25),
+		box_padx = num(InBoxPadX, req, 0.4), box_pady = num(InBoxPadY, req, 0.25),
+		glass_blur = num(InGlassBlur, req, 0),
+		decoration = int(InDecoration, req, 0),
+		glide = num(InGlide, req, 0), fill = flag(InSpeechFill, req, 0),
+		hero_inline = flag(InHeroInline, req, 0),
+		gap = flag(InGapOn, req, 0), gap_size = num(InGapSize, req, 0.08), gap_overlap = num(InGapOverlap, req, 0.3),
+		mark = int(InMark, req, 0), mark_shape = int(InMarkShape, req, 0), mark_col = rgb(InMkRed, InMkGreen, InMkBlue, req, 0.72, 1, 0.2),
+		mark_a = num(InMarkOpacity, req, 1), mark_wipe = num(InMarkWipe, req, 0.16) * 1000, mark_pad = num(InMarkPad, req, 0.14),
+		mark_radius = num(InMarkRadius, req, 0.12), mark_text = flag(InMarkTextOn, req, 0), mark_text_col = rgb(InMtRed, InMtGreen, InMtBlue, req, 0.04, 0.04, 0.04),
+		act_grad = flag(InActGrad, req, 0), act_lift = num(InActLift, req, 0), act_scale = num(InActScale, req, 1),
+		past = num(InPastOpacity, req, 1), focus_blur = num(InFocusBlur, req, 0),
+		alt_by = int(InAltBy, req, 0), alt2 = rgb(InAlRed, InAlGreen, InAlBlue, req, 1, 0.84, 0), alt3 = rgb(InA3Red, InA3Green, InA3Blue, req, 0.72, 1, 0.2),
+		letters = int(InLetters, req, 0), squash = num(InSquash, req, 0), word_tilt = num(InWordTilt, req, 0), split_burst = num(InSplitBurst, req, 0),
+		count_up = flag(InCountUp, req, 0), shine = num(InShine, req, 0), depth = num(InDepth, req, 0), depth_col = rgb(InDpRed, InDpGreen, InDpBlue, req, 0.1, 0.3, 0.9),
+		glow_pulse = num(InGlowPulse, req, 0), glow_shift = flag(InGlowShift, req, 0),
+		pixelate = num(InPixelate, req, 0), pixel_time = num(InPixelTime, req, 0.3) * 1000, light_pass = num(InLightPass, req, 0),
+		light_time = num(InLightTime, req, 0.9) * 1000, rays = num(InRays, req, 0), streak = num(InStreak, req, 0),
+		tall = num(InTall, req, 1), hero_tall = num(InHeroTall, req, 1), arc = num(InArc, req, 0), arc_radius = num(InArcRadius, req, 0), line_step = num(InLineStep, req, 1), line_shift = num(InLineShift, req, 0), spread = flag(InSpread, req, 0),
+		line_fill = num(InLineFill, req, 1), sticker = flag(InSticker, req, 0), sticker_tilt = num(InStickerTilt, req, 8), alt_shade = num(InAltShade, req, 0),
+		sticker_col = rgb(InSkRed, InSkGreen, InSkBlue, req, 1, 1, 1), ray_length = num(InRayLength, req, 0.5),
+		light_col = rgb(InLtRed, InLtGreen, InLtBlue, req, 1, 0.95, 0.8), box_wipe = num(InBoxWipe, req, 0),
+		extra = int(InExtra, req, 0), extra_col = rgb(InExRed, InExGreen, InExBlue, req, 0.72, 1, 0.2),
+		ink = rgb(InDkRed, InDkGreen, InDkBlue, req, 1, 0.35, 0.25),
+		ink_weight = num(InInkWeight, req, 0.08),
+		page_scale = num(InPageScale, req, 1), page_scale_t = num(InPageScaleTime, req, 0.5),
+		page_blur = num(InPageBlur, req, 0), page_blur_t = num(InPageBlurTime, req, 0.3),
+		page_fade = num(InPageFade, req, 1), page_fade_t = num(InPageFadeTime, req, 0.33),
+		float = num(InFloat, req, 0), float_period = math.max(0.1, num(InFloatPeriod, req, 6)),
+		tilt = num(InTilt, req, 0),
+		blur_k = num(InCalBlur, req, 2.0),
+		quality = req:IsQuick() and 1 or (req:IsStampOnly() and 4 or 16),
+	}
+	P.gradient = { c1 = rgb(InG1Red, InG1Green, InG1Blue, req, 1, 1, 1), c2 = rgb(InG2Red, InG2Green, InG2Blue, req, 0.33, 0.33, 0.33),
+		angle = num(InGradAngle, req, 180), mid = num(InGradMid, req, 0.45) }
+	P.hero_gradient = { c1 = rgb(InH1Red, InH1Green, InH1Blue, req, 1, 0.6, 0), c2 = rgb(InH2Red, InH2Green, InH2Blue, req, 0.33, 0.33, 0.33),
+		angle = num(InHeroGradAngle, req, 180), mid = num(InHeroGradMid, req, 0.45) }
+	P.l2_gradient = { c1 = rgb(InL21Red, InL21Green, InL21Blue, req, 1, 0, 0.13), c2 = rgb(InL22Red, InL22Green, InL22Blue, req, 0.4, 0, 0),
+		angle = 180, mid = 0 }
+	P.shadow = { a = num(InShOpacity, req, 0), r = num(InShRed, req, 0), g = num(InShGreen, req, 0), b = num(InShBlue, req, 0),
+		dx = num(InShX, req, 0), dy = num(InShY, req, 4), blur = num(InShBlur, req, 12) }
+	P.glow = { a = num(InGlowOpacity, req, 0), c = rgb(InGlRed, InGlGreen, InGlBlue, req, 1, 1, 1),
+		size = num(InGlowSize, req, 24), stages = int(InGlowStages, req, 1) + 1 }
+	P.hero_glow = { a = num(InHeroGlow, req, 0), c = rgb(InHgRed, InHgGreen, InHgBlue, req, 1, 1, 1),
+		size = num(InHeroGlowSize, req, 20), stages = 2 }
+	P.l2_glow = { a = num(InL2Glow, req, 0), c = rgb(InL2gRed, InL2gGreen, InL2gBlue, req, 1, 1, 1) }
+
+	local attrs = {
+		IMG_Document = comp,
+		{ IMG_Channel = "Red" }, { IMG_Channel = "Green" }, { IMG_Channel = "Blue" }, { IMG_Channel = "Alpha" },
+		IMG_Width = width, IMG_Height = height, IMG_XScale = 1, IMG_YScale = 1,
+		IMAT_OriginalWidth = width, IMAT_OriginalHeight = height,
+		IMG_Quality = not req:IsQuick(), IMG_MotionBlurQuality = not req:IsNoMotionBlur(),
+		IMG_NoData = req:IsPreCalc(),
+	}
+	if not req:IsStampOnly() then attrs.IMG_ProxyScale = 1 end
+	if SourceDepth ~= 0 then attrs.IMG_Depth = SourceDepth end
+	local out = Image(attrs)
+	out:Clear()
+	if req:IsPreCalc() then OutImage:Set(req, out); return end
+
+	P.abs_time = (req:GetTime() - gstart) / fps
+	if P.count_up then P.text = counted(P, (P.abs_time - delay) * 1000) end
+	local lay = layout(P)
+	if lay then
+		if P.glass_blur > 0 and P.box_mode > 0 then
+			local ok, image = pcall(function() return InBackdrop:GetValue(req) end)
+			if ok then P.backdrop = image end
+		end
+		local now = P.abs_time - delay
+		draw(out, P, lay, now)
+	end
+	OutImage:Set(req, out)
+end
+
+function Process(req)
+	local ok, err = pcall(render, req)
+	if not ok then
+		print("[Glyph Caption Style] render failed: " .. tostring(err))
+		pcall(function()
+			local f = io.open((os.getenv("TEMP") or ".") .. "/glyphstyle_auto_error.log", "a")
+			if f then f:write(os.date("%H:%M:%S "), tostring(err), string.char(10)); f:close() end
+		end)
+		pcall(function() OutImage:Set(req, nil) end)
+	end
+end
