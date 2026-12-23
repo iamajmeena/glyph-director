@@ -242,7 +242,9 @@ def small_sounds(scene, clips, fps):
         clip['small'] = []; seen = set()
         for p in sorted((p for p in scene['pieces'] if begin <= p['start'] + .04 < after), key=lambda p: p['start']):
             role = p.get('sound') or ({'orbit': 'spin', 'dash': 'spin', 'dash-': 'spin', 'sweep': 'spin', 'sweep-': 'spin', 'drop': 'tick', 'spring': None, 'hop': 'tick', 'mist': 'tick', 'glide': 'spin', 'flip': 'spin', 'wave': 'spin', 'slide': 'spin', 'letters': 'spin', 'box': 'tick', 'fly': 'tick', 'write': 'write' if p.get('font') == 'script' else 'tick', 'type': 'keys', 'in': 'spin'}.get(p['how']) if p['kind'] == 'word' else {'line': 'draw', 'plate': 'pop', 'cone': 'pour', 'strip': 'paper', 'card': 'pop', 'cracks': 'crack', 'pill': 'pop', 'arrow': 'draw', 'stars': 'ping', 'slab': 'spin', 'squares': 'glitch', 'tag': 'pop', 'label': 'pop', 'hill': 'pop', 'glass': 'spin', 'set': {'sheet': 'paper', 'frame': 'switch', 'photo': 'spin', 'screen': 'click', 'void': 'glitch', 'ribbon': 'spin'}.get(p.get('set')), 'star': 'wipe', 'pixels': 'spin' if p.get('mode') == 'run' else None}.get(p['kind']))
-            if not role or (role, round(p['start'], 2)) in seen: continue
+            if not role:
+                clip['small'] += p.get('beats') or []; continue          # a page without a sound of its own still has moving things
+            if (role, round(p['start'], 2)) in seen: continue
             seen.add((role, round(p['start'], 2))); clip['small'].append((p['start'] + (p['end'] - p['start'] - .20 if role == 'glitch' else .42 if role == 'rise' else .4 if role == 'draw' else .1 if role == 'spin' else 0), role))
             if p['kind'] == 'set': clip['small'] += [(w[1], 'thud' if w[2] else 'tick') for w in p['words']]
             if p['kind'] in ('shot', 'hung'): clip['small'] += [(w['start'], w.get('sound') or 'tick') for w in p['told']]          # words on a full-screen picture
@@ -299,7 +301,8 @@ def rescue(scene, edit, lines):
     for i, begin in enumerate(starts):
         stop = starts[i + 1] - .05 if i + 1 < len(starts) else 1e9; bad = [w for w in wrong if begin - .2 <= w[0] < stop]
         if not bad: continue
-        group = [p for p in scene['pieces'] if begin - .2 <= p['start'] < stop and (not p.get('behind') or p.get('circle')) and isinstance(p.get('spot'), tuple) and p['kind'] not in ('card', 'float', 'page')]; seen = [v for v in (reach(p, scene, size) for p in group if p['kind'] == 'word') if v]
+        lost = {w[1].split('"')[1] for w in bad if 'leaves' in w[1]}; front = any(p['kind'] == 'word' and p.get('behind') and not p.get('circle') and p['text'] in lost for p in scene['pieces'] if begin - .2 <= p['start'] < stop)          # a word behind a head that touches the upper edge: there is no room above him, so the sentence comes to the front
+        group = [p for p in scene['pieces'] if begin - .2 <= p['start'] < stop and (front or not p.get('behind') or p.get('circle')) and isinstance(p.get('spot'), tuple) and p['kind'] not in ('card', 'float', 'page')]; seen = [v for v in (reach(p, scene, size) for p in group if p['kind'] == 'word') if v]
         if not seen: continue
         t, view, _ = seen[-1]; points = [q for v in seen for q in v[2]]; x0, x1, y0, y1 = min(q[0] for q in points), max(q[0] for q in points), min(q[1] for q in points), max(q[1] for q in points); boxes = during(edit.get('track') or [], t - .3, t + .3); rooms = [(TOP, .755)]
         if boxes:
@@ -317,6 +320,7 @@ def rescue(scene, edit, lines):
                 p['spot'] = (p['spot'][0] + (to[0] - here[0]) * .01 / near, p['spot'][1] + (to[1] - here[1]) * ratio * .01 / near, p['spot'][2])
                 if isinstance(p.get('size'), (int, float)): p['size'] *= k
                 if isinstance(p.get('box'), tuple): p['box'] = tuple(v * k for v in p['box'])
+                if front: p['behind'] = False
                 if p.get('circle'): p['circle'] = (p['circle'][0] * k, *p['circle'][1:]); p['behind'] = False
             if cost([w for w in faults(scene, edit) if begin - .2 <= w[0] < stop]) < cost(bad) or n == 2: break
             for p, old in zip(group, before): p.clear(); p.update(old)

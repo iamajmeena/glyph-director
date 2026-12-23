@@ -42,8 +42,9 @@ def opaque(file):
     from PIL import Image
     try:
         with Image.open(file) as image:
+            if 'transparency' in image.info: image = image.convert('RGBA')          # a logo saved with a palette
             if 'A' not in image.getbands(): return True
-            alpha = image.getchannel('A'); w, h = image.size; return all(alpha.getpixel(p) > 245 for p in ((w // 2, 2), (w // 2, h - 3), (2, h // 2), (w - 3, h // 2)))
+            alpha = image.getchannel('A'); w, h = image.size; return all(alpha.getpixel(p) > 245 for p in ((w // 2, 2), (w // 2, h - 3), (2, h // 2), (w - 3, h // 2))) and sum(alpha.resize((32, 32)).getdata()) > .85 * 255 * 1024          # a logo can touch all four sides and still be a cut-out thing
     except OSError: return False
 
 

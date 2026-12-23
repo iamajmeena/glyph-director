@@ -142,7 +142,7 @@ def advice(edit):
     lines = edit['lines']; total = max(.1, lines[-1]['words'][-1][2] - lines[0]['words'][0][1]); out = []
     dark = sum(l['words'][-1][2] - l['words'][0][1] for l in lines if l.get('feel') == 'bad' or l.get('mood'))
     if dark > .35 * total: out.append(f'the picture is coloured or black and white for {100 * dark / total:.0f}% of the time; keep it for the lines that hurt (under 35%)')
-    seen = sum(len(l.get('pictures', ())) for l in lines) + len(edit.get('broll', ()))
+    seen = sum(len(l.get('pictures', ())) + bool(l.get('icon')) + len(l.get('items') or ()) for l in lines) + len(edit.get('broll', ()))
     if total > 8 and not seen: out.append('no picture and no b-roll: show the things that are named')
     return out
 

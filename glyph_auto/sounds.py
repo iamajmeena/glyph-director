@@ -50,6 +50,7 @@ def events(clips, fps):
         first = group[0]; scene = first['scene']; e = scene.get('effect') or {}; at = first['start_frame'] / fps
         element = scene['elements'][0]; hero = element.get('hero_index')
         on = (first['start_frame'] + (element['word_frames'][hero][0] if hero is not None else 0)) / fps
+        if first.get('sound_at') is not None: on = first['sound_at']                # a picture that comes before its strongest word
         if e.get('opening'): out.append((at, 'open', first['text']))
         if first.get('sound'): out.append((on, first['sound'], first['text']))      # a style that knows its own pieces
         elif scene.get('behind'): out.append((on, 'back', first['text']))
@@ -133,9 +134,9 @@ def loudness(heard):
 
 
 def level_for(heard, aim=-14.0):
-    """How much to multiply a voice by so that it is as loud as other reels; at most 14 dB up, 10 dB down."""
+    """How much to multiply a voice by so that it is as loud as other reels; at most 22 dB up (a microphone recorded without gain reads about -33), 10 dB down."""
     now = loudness(heard)
-    return 1.0 if now is None else 10 ** (max(-10, min(14, aim - now)) / 20)
+    return 1.0 if now is None else 10 ** (max(-10, min(22, aim - now)) / 20)
 
 
 def limited(heard, top=.75):

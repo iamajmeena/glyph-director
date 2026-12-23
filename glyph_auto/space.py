@@ -13,7 +13,7 @@ GOLD = ((.968, .570, .035), (.972, .715, .150), (1, .965, .150))
 RED = ((.66, .02, .04), (.86, .06, .07), (1, .24, .16))
 CURTAIN = ((.56, .055, .05), (.76, .15, .15), (.58, .06, .05))            # Red Curtain: one soft beam of light down the middle of a flat red word
 SCARLET, GREEN = (.86, .06, .09), (.10, .95, .12)
-FONTS = {'pop': ('Poppins', 'SemiBold'), 'popbold': ('Poppins', 'Bold'), 'poplean': ('Poppins', 'BoldItalic'), 'soft': ('Montserrat', 'SemiBold'), 'tall': ('Anybody Compact', 'Regular'), 'bold': ('Inter', 'Bold'), 'thin': ('Inter', 'Medium'), 'script': ('Allura', 'Regular'), 'geo': ('Montserrat', 'ExtraBold'), 'caps': ('Montserrat', 'SemiBold'), 'light': ('Montserrat', 'Light'), 'lean': ('Montserrat', 'BlackItalic'), 'heavy': ('Archivo Black', 'Regular'), 'cond': ('Anton', 'Regular'), 'type': ('Inter', 'SemiBold'), 'black': ('Inter', 'Black'), 'tight': ('Jakarta Reel', 'Medium'), 'tightlight': ('Jakarta Reel', 'Light'), 'tightbold': ('Jakarta Reel', 'Bold'), 'blocky': ('Outfit Reel', 'Black'), 'round': ('Outfit Reel', 'SemiBold'), 'didone': ('Prata', 'Regular'), 'flare': ('Alegreya Sans', 'Black'), 'steel': ('Six Caps', 'Regular'), 'sign': ('Whisper', 'Regular'), 'label': ('Bebas Neue', 'Regular'), 'light2': ('Inter', 'Light'), 'brush': ('Knewave', 'Regular'), 'dm': ('DM Serif Text', 'Regular'), 'hand': ('Gochi Hand', 'Regular'), 'bent': ('DM Serif Display', 'Italic'), 'gothic': ('UnifrakturCook', 'Bold'), 'typewriter': ('Courier Prime', 'Bold'), 'monte': ('MonteCarlo', 'Regular')}
+FONTS = {'pop': ('Poppins', 'SemiBold'), 'popbold': ('Poppins', 'Bold'), 'poplean': ('Poppins', 'BoldItalic'), 'soft': ('Montserrat', 'SemiBold'), 'tall': ('Anybody Compact', 'Regular'), 'bold': ('Inter', 'Bold'), 'thin': ('Inter', 'Medium'), 'script': ('Allura', 'Regular'), 'geo': ('Montserrat', 'ExtraBold'), 'caps': ('Montserrat', 'SemiBold'), 'light': ('Montserrat', 'Light'), 'lean': ('Montserrat', 'BlackItalic'), 'heavy': ('Archivo Black', 'Regular'), 'cond': ('Anton', 'Regular'), 'type': ('Inter', 'SemiBold'), 'black': ('Inter', 'Black'), 'swiss': ('Inter', 'Medium'), 'swissbold': ('Inter', 'SemiBold'), 'tight': ('Jakarta Reel', 'Medium'), 'tightlight': ('Jakarta Reel', 'Light'), 'tightbold': ('Jakarta Reel', 'Bold'), 'blocky': ('Outfit Reel', 'Black'), 'round': ('Outfit Reel', 'SemiBold'), 'didone': ('Prata', 'Regular'), 'flare': ('Alegreya Sans', 'Black'), 'steel': ('Six Caps', 'Regular'), 'sign': ('Whisper', 'Regular'), 'label': ('Bebas Neue', 'Regular'), 'light2': ('Inter', 'Light'), 'brush': ('Knewave', 'Regular'), 'dm': ('DM Serif Text', 'Regular'), 'hand': ('Gochi Hand', 'Regular'), 'bent': ('DM Serif Display', 'Italic'), 'gothic': ('UnifrakturCook', 'Bold'), 'typewriter': ('Courier Prime', 'Bold'), 'monte': ('MonteCarlo', 'Regular')}
 ROOM = {'left': .26, 'right': .26, 'top': .62, 'bottom': .05}
 
 
@@ -91,16 +91,17 @@ def _face(name):
 def shape(text, font):
     """[(outline, where its middle is, width)] with one em = 1 and the line at y = 0. Letters that belong together (Hindi) stay together."""
     import skia, uharfbuzz as hb
+    if not text: return ()
     face, pen, shaper = _face(font)
     if any(0x900 <= ord(c) < 0x980 for c in text) and not all(face.unicharToGlyph(ord(c)) for c in text if not c.isspace()):
         import skia as s, os
         path = next(p for p in ('C:/Windows/Fonts/Nirmala.ttc', 'C:/Windows/Fonts/Nirmala.ttf', 'C:/Windows/Fonts/NirmalaB.ttf') if os.path.exists(p))
         face = s.Typeface.MakeFromFile(path); pen = s.Font(face, 1000); shaper = hb.Font(hb.Face(hb.Blob.from_file_path(path)))
     upm = shaper.face.upem; buffer = hb.Buffer(); buffer.add_str(text); buffer.guess_segment_properties(); hb.shape(shaper, buffer, {'kern': True, 'liga': False, 'lnum': True})
-    groups, x = {}, 0
+    groups, x = {}, 0; close = .026 * upm if font.startswith('swiss') else 0          # set tight, as headlines are
     for info, at in zip(buffer.glyph_infos, buffer.glyph_positions):
         outline = pen.getPath(info.codepoint) or skia.Path(); m = skia.Matrix(); m.setScaleTranslate(.001, .001, (x + at.x_offset) / upm, -at.y_offset / upm)
-        moved = skia.Path(); outline.transform(m, moved); group = groups.setdefault(info.cluster, [skia.Path(), x / upm, 0]); group[0].addPath(moved); group[2] += at.x_advance / upm; x += at.x_advance
+        moved = skia.Path(); outline.transform(m, moved); group = groups.setdefault(info.cluster, [skia.Path(), x / upm, 0]); group[0].addPath(moved); go = at.x_advance - close; group[2] += go / upm; x += go
     done = []
     for outline, left, wide in groups.values():
         m = skia.Matrix(); m.setTranslate(-(left + wide / 2), 0); centred = skia.Path(); outline.transform(m, centred); done.append((centred, left + wide / 2, wide))
@@ -667,10 +668,16 @@ def paint(canvas, scene, t, size, plate, footage, person, cover=None, moving=Fal
     if lights: canvas.drawRect(skia.Rect.MakeWH(W, H), skia.Paint(Color=_colour((0, 0, 0), smooth((lights - .5) / .5))))
 
 
+def rushing(scene, t, step):
+    """Does a page of its own (YouTube Edit) say that its camera moves now?"""
+    return any(p['start'] <= t < p['end'] and any(a - step < t < b for a, b in p.get('fast', ())) for p in scene['pieces'])
+
+
 def busy(scene, t, step):
     """Does something move fast enough to need shutter blur?"""
     if any(-step < t - start < .5 for start, _, _ in scene['keys']): return True
     if any(at - .26 < t < at for at in scene.get('rush', ())): return True
+    if rushing(scene, t, step): return True
     return any(p['start'] - step < t < p['start'] + (.55 if p.get('how') != 'wave' else 1.0) for p in scene['pieces'] if p['kind'] != 'word' or p['how'] != 'box')
 
 
@@ -756,7 +763,11 @@ def frame(scene, t, step, size, plate, picture, mask, cover=None):
     person = None
     if mask is not None: cut = solid.astype(np.uint16); cut[..., :3] = cut[..., :3] * mask[..., None] // 255; cut[..., 3] = mask; person = picture_of(cut.astype(np.uint8))
     cut = min([k for k, _, hard in scene['keys'] if hard and k > t] + swaps(scene, t), default=1e9); young = lambda how, long: any(p.get('how') == how and -step < t - p['start'] < long for p in scene['pieces']); total = 0
-    many = 1 if not busy(scene, t, step) or scene.get('grade') == 'brush' and (any(p['kind'] == 'tear' and p['start'] <= t < p['end'] for p in scene['pieces']) or not any(p['kind'] == 'card' and p['start'] - step < t < p['start'] + .5 for p in scene['pieces'])) or any(p['kind'] == 'set' and p['start'] <= t < p['end'] for p in scene['pieces']) or young('grow', .36) else 14 if any(p['kind'] == 'star' and p['start'] <= t < p['end'] for p in scene['pieces']) or young('orbit', .24) or young('flip', .24) else 22 if any(p.get('leave') and p['end'] - .2 < t < p['end'] for p in scene['pieces']) else 9 if any(young(how, .16) for how in ('dash', 'dash-', 'drop', 'heave', 'sweep', 'sweep-')) else 5          # a growing word stays crisp, one that races round a circle is smeared softly; total = 0
+    many = 1 if not busy(scene, t, step) or scene.get('grade') == 'brush' and (any(p['kind'] == 'tear' and p['start'] <= t < p['end'] for p in scene['pieces']) or not any(p['kind'] == 'card' and p['start'] - step < t < p['start'] + .5 for p in scene['pieces'])) or any(p['kind'] == 'set' and p['start'] <= t < p['end'] for p in scene['pieces']) or young('grow', .36) else 14 if any(p['kind'] == 'star' and p['start'] <= t < p['end'] for p in scene['pieces']) or young('orbit', .24) or young('flip', .24) else 22 if any(p.get('leave') and p['end'] - .2 < t < p['end'] for p in scene['pieces']) else 9 if any(young(how, .16) for how in ('dash', 'dash-', 'drop', 'heave', 'sweep', 'sweep-')) else 18 if rushing(scene, t, step) else 5          # a growing word stays crisp, one that races round a circle is smeared softly; total = 0
+    if many == 18:                                                              # as many samples as the move needs: a quick look at a quarter of the size says how far things travel while the shutter is open
+        ends = []; small = (size[0] // 4, size[1] // 4)
+        for share in (0, .52): surface = skia.Surface(*small); canvas = surface.getCanvas(); canvas.clear(skia.ColorBLACK); paint(canvas, scene, min(t + share * step, cut - 1e-4), small, plate, footage, person, None if cover is None else covered, True); ends.append(surface.toarray(colorType=skia.kBGRA_8888_ColorType)[..., :3].astype(np.int16))
+        far = float(np.abs(ends[0] - ends[1]).mean()); many = 4 if far < .9 else 8 if far < 3 else 12 if far < 6 else 18
     for i in range(many):
         surface = skia.Surface(*size); canvas = surface.getCanvas(); canvas.clear(skia.ColorBLACK); paint(canvas, scene, min(t + .55 * step * i / many, cut - 1e-4), size, plate, footage, person, None if cover is None else covered, many > 1)
         array = surface.toarray(colorType=skia.kBGRA_8888_ColorType)[..., 2::-1]
