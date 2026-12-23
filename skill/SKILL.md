@@ -13,6 +13,7 @@ It works on the video file. Never open or drive DaVinci Resolve for this skill. 
 ## Steps
 1. **Plan**: `plan "VIDEO" --style red` writes `VIDEO.edit.json` (words with times, lines, key word, shape, place, camera shot). `--language en` for English, `--from`/`--seconds` for a part (90 s at most per run).
    Style: what the user named. Nothing named: choose the one that suits the talk, say which in one line, go on. `styles` lists them.
+   **Look at the approved sample first**: open `samples/STYLE/sheet.jpg` in the engine folder (the look the owner liked, STYLE is the short name from `styles`) and read the lines of `samples/STYLE/edit.json` (which words were chosen, where a picture stands, how seldom something big happens). That is the level to reach. Copy the judgement, never its words or pictures.
 2. **Think and edit the file** (this is what makes it look like a human did it). Keep the word times as they are.
    - **First read the whole transcript, word by word, before choosing anything.** Write down for yourself: the topic, the promise, the problem, the turn, the result; every product, app, place, person, number and object that is named; and for each line how it feels. Text, pictures, b-roll, colour and sound all come from these notes, never from a pattern. The user must not have to explain this.
    - `feel` on a line: `bad` (loss, mistake, delete, problem: red or black-and-white), `hit` (the word that must land), `good` (solution, result), or `""`. The engine guesses it; correct it from the meaning. At most one line in four. Never colour a whole reel.
@@ -123,6 +124,7 @@ It works on the video file. Never open or drive DaVinci Resolve for this skill. 
    - `"music": {"file": "C:/.../bed.mp3", "start": 0, "volume": 1}` sits 17 dB under the voice and rises in the pauses. For Instagram the user may add the track inside the app instead: then leave it out and say so.
    - By hand: `"sounds": [{"file": "{SOUNDS}/...", "at": 6.4, "volume": 0.4}]` seconds in the video. Follow the user's one SFX rule set: pick from NEW-MUST (INDEX.md), UIWAVE and SaaS-sound-design first, one sound world. Big moments: the favourites. Small moments: light sounds from the other NEW-MUST folders, clearly quieter.
    - Sources: the user's own files first, then free libraries whose licence allows it, connected tools next. Say which files you want to download before downloading. Generating costs credits: state the price and wait for a yes. No logos or people the user has no right to use.
+   **Beside the sample**: `.venv/Scripts/python.exe -X utf8 -m glyph_auto.samples beside FILE.edit.json` draws six moments of the new reel under the approved sample and counts pictures, sounds and drawn pieces. Look at the picture. If the new reel looks emptier, smaller or messier than the row above it, correct the edit file before rendering. A quiet talk may have fewer pictures; a line marked `fewer than the approved level` needs a reason.
 4. **Sample**: `render FILE.edit.json --seconds 8`. The engine checks every text by itself and prints `Checked: ...` or `Please look at: SECOND TEXT problem`: correct those lines first. A word written twice in a row is reported too (listen again: `mein mein` was `mein maine`). Then make a contact sheet (`ffmpeg -i X -vf "fps=2,scale=240:-1,tile=8x3" -frames:v 1 sheet.jpg`) and LOOK at it: face never covered, text inside x 40-940 and y 200-1450 of 1080x1920, big word readable on both sides of the head, spelling. Fix the file, not the picture.
 5. **Final**: `render FILE.edit.json --height 1920 --out "NAME - Style.mp4"`. **The finished movie is never smaller than 1080x1920.** Smaller sizes (`--height 960`) are only for tests and previews; say so when you show one. Look at one more sheet, then send the movie.
 
@@ -172,6 +174,14 @@ When a line needs explaining (a map, a chart, a machine, a number growing) and t
 - Calm lines between loud ones. Two loud lines in a row cancel each other.
 - Numbers and prices deserve the big word; a picture of the thing shown just when it is named.
 - Small text goes to the empty side: slide the speaker away and use that side.
+
+## Keeping the level (after any change of the engine)
+Every style has an approved sample in `samples/`. After changing any file in `glyph_auto/` or `assets/`, run `.venv/Scripts/python.exe -X utf8 -m glyph_auto.samples check` with `GLYPH_SOUNDS` set to the sound folder (without it the sounds are NOT checked, and it says so; all 30 styles, about 2-3 minutes; or only the styles you touched, all of them before the work is called done).
+- `as approved`: nothing the viewer sees or hears has changed.
+- `CHANGED`: look at `samples/_changed/STYLE.jpg` (approved above, now in the middle, difference below). Not wanted: repair the code. Wanted: show the owner that picture; only after a yes run `samples accept STYLE --why "what he said"`. Never accept to make the check quiet.
+- The owner loves a new reel more than the sample of its style: `samples keep FILE.edit.json --why "what he liked"`; it is the level from then on.
+- What the owner corrects goes into the style's code or into this file on the same day, with a test when a rule can be measured.
+The check sees change, not beauty: whether something is better is decided by the owner's eye.
 
 ## Limits to say plainly
 - Made for one speaking person facing the camera. With no face found, words stay in the usual places and nothing goes behind.
