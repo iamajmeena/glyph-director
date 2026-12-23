@@ -71,7 +71,7 @@ def block(L, words, chief, top, foot, style=WORD, large=LARGE, small=SMALL, fill
 def stage(L, part, key, rest, tone, i, mates=()):
     words = L.words; r = L.ratio; big = [w for w in words if w not in rest]; chief = big[0] if big else max(words, key=lambda w: len(w[0])); chief = chief if len(plain(chief[0])) > 2 else max(words, key=lambda w: len(w[0])); low = max(L.chin + .022, .47 if part in NEAR else .520); u = L.u(.03)
     if part in PAGES: L.add(dict(kind='hung', by='cast', mode=part, head=L.head, start=max(0, L.start - .03), end=L.until, spot=(0, 0, .5), files=[], told=[], behind=False, how='', words=words, big=chief, sound='spin')); return
-    if i % 4 == 2 and part == 'block': L.add(dict(kind='cast_track', start=L.start + .15, end=min(L.until, L.start + 1.7), spot=(0, 0, 0), head=L.head, seed=i, behind=False, how='', sound='tick'))
+    if i == 0 or i % 4 == 2 and part == 'block': L.add(dict(kind='cast_track', start=L.start + .10, end=L.start + 2.4 if i == 0 else min(L.until, L.start + 1.5), spot=(0, 0, 0), head=L.head, seed=i, words=(low * r - .02, (low + .19) * r), behind=False, how='', sound='tick'))
     if part == 'behind':
         text = (chief[0].upper(), *chief[1:]); wide = s.width(text[0], **TALL); em = min(.91 / wide, .62); high = s.cap('cond') * em / r; top = max(.128, L.crown - .60 * high); high = min(high, L.chin - .02 - top); em = min(em, high * r / s.cap('cond')); y = top + s.cap('cond') * em / r
         p = L.text(text, .5, y, em, -.08, 'mist', fill='scarlet', behind=True, **TALL); p.update(sound='thud', melt=True); q = L.text(text, .5, y, em, -.075, 'cut', fill='hollow', behind=True, **TALL); q.update(sound=None, melt=True)

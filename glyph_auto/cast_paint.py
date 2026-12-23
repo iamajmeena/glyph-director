@@ -3,6 +3,7 @@ import math, random
 from . import space as s
 from .ink_paint import _blur, _c, _print, _smooth
 
+TRACE = (.88, .13, .13)          # tracking boxes
 RED, LILAC, SKY = (.91, .10, .12), (.80, .70, 1.0), (.80, .92, 1.0)
 
 
@@ -31,20 +32,40 @@ def draw_slit(canvas, piece, t, view, size, focus):
     if mid + half < H: canvas.drawRect(skia.Rect.MakeLTRB(0, mid + half, W, H), black)
 
 
-def draw_track(canvas, piece, t, view, size, focus):
-    """Marks as if a computer followed him: points beside him, dashed lines, thin red boxes, small numbers. Nothing lies on his face."""
+def _corners(canvas, x, y, w, h, tone, a, wide=.0024, long=.36):
+    """A thin box of which only the corners are drawn."""
     import skia
-    m = s._plane(piece, view, size); a = t - piece['start']; left = piece['end'] - t
-    if m is None or a < 0 or left <= 0: return
-    cx, cy, rx, ry = piece['head']; dice = random.Random(piece['seed']); alpha = s.clamp(a / .12) * s.clamp(left / .16); rate = int(a * 12); sway = lambda n: .004 * math.sin(3.1 * a + 2 * n); canvas.save(); canvas.concat(m); points = []
-    for n, (dx, dy) in enumerate(((-1.75, -.55), (-1.45, .45), (-2.0, 1.55), (1.60, -.75), (1.85, .35), (1.50, 1.45))): points.append((min(.93, max(.05, cx + dx * rx + sway(n))), cy + (dy + dice.uniform(-.12, .12)) * ry + sway(n + 3)))
-    line = skia.Paint(Color=_c((1, 1, 1), .62 * alpha), AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=.0016, PathEffect=skia.DashPathEffect.Make([.010, .008], .02 * a))
-    for n, k in ((0, 1), (1, 2), (3, 4), (4, 5)): canvas.drawLine(*points[n], *points[k], line) if a > .10 + .05 * n else None
-    for n, (x, y) in enumerate(points):
-        if a < .05 * n: continue
-        canvas.drawCircle(x, y, .0052, skia.Paint(Color=_c((1, 1, 1), alpha), AntiAlias=True))
-        if n in (1, 3): canvas.drawRect(skia.Rect.MakeXYWH(x - .030, y - .030, .060, .060), skia.Paint(Color=_c(RED, alpha), AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=.0026))
-        if n in (0, 4): wide = .125; _print(canvas, f'x: {int(x * 1080) + rate % 3} y: {int(y * 1080) - rate % 4}', min(.94 - wide / 2, max(.05 + wide / 2, x)), y - .018, .020, (1, 1, 1), alpha=.85 * alpha)
+    path = skia.Path()
+    for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1)): path.moveTo(x + u * w * (1 - 2 * long), y + v * h); path.lineTo(x + u * w, y + v * h); path.lineTo(x + u * w, y + v * h * (1 - 2 * long))
+    canvas.drawPath(path, skia.Paint(Color=_c(tone, a), AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=wide))
+
+
+def _crosses(p, q, head):
+    """Does the line between two points run over the face?"""
+    cx, cy, rx, ry = head; return any(((p[0] + (q[0] - p[0]) * k / 24 - cx) / rx) ** 2 + ((p[1] + (q[1] - p[1]) * k / 24 - cy) / ry) ** 2 < 1.1 for k in range(25))
+
+
+def draw_track(canvas, piece, t, view, size, focus):
+    """A computer that follows him: white points on what really moves (moving.py), joined by one dashed line, red corner boxes with the place in pixels. Everything jumps in steps and holds."""
+    import skia
+    from .moving import BEAT
+    m = s._plane(piece, view, size); a = t - piece['start']; left = piece['end'] - t; steps = piece.get('spots') or []
+    if m is None or a < 0 or left <= 0 or not steps: return
+    n = min(len(steps) - 1, int(a / BEAT)); spots = steps[n][:2 + int(a / .06)]; ratio = size[1] / size[0]; cx, cy, rx, ry = head = (piece.get('heads') or [piece['head']] * (n + 1))[n]; alpha = s.clamp(left / .10); canvas.save(); canvas.concat(m)
+    # one or two very large boxes round the whole man, they jump too
+    big = random.Random(piece['seed'] + n // 5); k = 1 + .10 * big.random(); w = min(.42, 2.5 * rx * k); high = min(.78 * ratio, cy + 5.2 * ry) - (cy - 1.35 * ry); _corners(canvas, min(.94 - w, max(.05 + w, cx + .02 * big.uniform(-1, 1))), cy - 1.35 * ry + high / 2, w, high / 2, TRACE, .90 * alpha, .0026, .22)
+    if n // 5 % 2: _corners(canvas, min(.72, max(.28, cx + big.uniform(-.2, .2))), min(.62 * ratio, cy + 3.0 * ry), .20, .24, TRACE, .75 * alpha, .0020, .30)
+    line = skia.Paint(Color=_c((1, 1, 1), .80 * alpha), AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=.0024, PathEffect=skia.DashPathEffect.Make([.0085, .0075], 0)); tip = skia.Paint(Color=_c((1, 1, 1), .9 * alpha), AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=.0024)
+    for p, q in zip(spots, spots[1:]):
+        if _crosses(p, q, head): continue
+        canvas.drawLine(p[0], p[1], q[0], q[1], line); way = math.atan2(q[1] - p[1], q[0] - p[0]); x, y = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2; path = skia.Path(); path.moveTo(x + .013 * math.cos(way + 2.6), y + .013 * math.sin(way + 2.6)); path.lineTo(x, y); path.lineTo(x + .013 * math.cos(way - 2.6), y + .013 * math.sin(way - 2.6)); canvas.drawPath(path, tip)
+    named = []
+    for i, (x, y, w, h, moves) in enumerate(spots):
+        canvas.drawCircle(x, y, .0078, skia.Paint(Color=_c((1, 1, 1), alpha), AntiAlias=True))
+        if i % 3 == 1 and not moves: continue                                  # some points stay plain
+        w, h = w * 1.25 + .012, h * 1.15 + .010; _corners(canvas, x, y, w, h, TRACE, alpha)
+        text = f'x: {int(x * 1080)}  y: {int(y * 1080)}'; em = .0200; long = .222; u, v = min(.90 - long / 2, max(.05 + long / 2, x - w + long / 2)), y - h - .010; clear = ((u - cx) / (rx + long / 2)) ** 2 + ((v - cy) / (ry * 1.1)) ** 2 > 1 and not (piece.get('words') and piece['words'][0] < v < piece['words'][1] and .10 < u < .90)          # no small numbers between the words he says
+        if clear and all(abs(u - b) > long or abs(v - c) > .024 for b, c in named) and len(named) < 4: named.append((u, v)); _print(canvas, text, u, v, em, (1, 1, 1), alpha=.95 * alpha)
     canvas.restore()
 
 

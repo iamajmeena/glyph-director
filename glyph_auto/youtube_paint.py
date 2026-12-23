@@ -193,7 +193,7 @@ PAGE = {'note': note, 'chain': chain, 'orbit': orbit, 'chapter': chapter, 'promp
 def draw_page(canvas, piece, t, footage, size):
     """A page comes over the shot within a sixth of a second and gives it back the same way. In chain and half the shot itself moves, they need no cross-over."""
     import skia
-    W, H = size; r = H / W; a, left = t - piece['start'], piece['end'] - t; own = piece['mode'] in ('chain', 'half', 'drop', 'journey'); _world.now(piece, t); q = 1 if own else s.smooth(a / .17); q = min(q, s.smooth(left / .15)) if piece['mode'] not in ('half', 'drop') and not piece.get('stays') else q; canvas.save(); canvas.scale(W, W)
+    W, H = size; r = H / W; a, left = t - piece['start'], piece['end'] - t; own = piece['mode'] in ('chain', 'half', 'drop', 'journey') or piece.get('joins'); _world.now(piece, t); q = 1 if own else s.smooth(a / .17); q = min(q, s.smooth(left / .15)) if piece['mode'] not in ('half', 'drop') and not piece.get('stays') else q; canvas.save(); canvas.scale(W, W)
     if q < 1: canvas.drawImageRect(footage, skia.Rect.MakeWH(1, r), _smooth(), skia.Paint(AntiAlias=True, ImageFilter=skia.ImageFilters.Blur(.012 * q, .012 * q))); canvas.saveLayer(skia.Rect.MakeWH(1, r), skia.Paint(Alphaf=s.clamp(q)))
     canvas.save(); PAGE[piece['mode']](canvas, piece, t, a, r, footage); canvas.restore()
     if q < 1: canvas.restore()
@@ -268,3 +268,7 @@ from . import youtube_more as _more
 PAGE.update(_more.PAGE); TOP.update(_more.TOP)
 from . import youtube_world as _world
 PAGE.update(_world.PAGE)
+from . import youtube_deep as _deep
+PAGE.update(_deep.PAGE); TOP.update(_deep.TOP)
+from . import youtube_close as _close
+PAGE.update(_close.PAGE)

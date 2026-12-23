@@ -768,6 +768,8 @@ def frame(scene, t, step, size, plate, picture, mask, cover=None):
         ends = []; small = (size[0] // 4, size[1] // 4)
         for share in (0, .52): surface = skia.Surface(*small); canvas = surface.getCanvas(); canvas.clear(skia.ColorBLACK); paint(canvas, scene, min(t + share * step, cut - 1e-4), small, plate, footage, person, None if cover is None else covered, True); ends.append(surface.toarray(colorType=skia.kBGRA_8888_ColorType)[..., :3].astype(np.int16))
         far = float(np.abs(ends[0] - ends[1]).mean()); many = 4 if far < .9 else 8 if far < 3 else 12 if far < 6 else 18
+    full = size
+    if many >= 12 and scene.get('light_blur') and size[0] >= 1600: size = (round(full[0] * .6) // 2 * 2, round(full[1] * .6) // 2 * 2)          # everything is smeared anyway: a smaller drawing, far quicker
     for i in range(many):
         surface = skia.Surface(*size); canvas = surface.getCanvas(); canvas.clear(skia.ColorBLACK); paint(canvas, scene, min(t + .55 * step * i / many, cut - 1e-4), size, plate, footage, person, None if cover is None else covered, many > 1)
         array = surface.toarray(colorType=skia.kBGRA_8888_ColorType)[..., 2::-1]
@@ -775,6 +777,7 @@ def frame(scene, t, step, size, plate, picture, mask, cover=None):
         total = total + array.astype(np.uint16)
     if any(p['kind'] == 'set' and p['start'] <= t < p['end'] for p in scene['pieces']): from .paper_paint import texture; return texture(total, t)
     done = total if many == 1 else (total // many).astype(np.uint8)
+    if size != full: from PIL import Image; size = full; done = np.asarray(Image.fromarray(done).resize(full, Image.BICUBIC))
     for at in scene.get('haze', ()):
         if at - .085 <= t < at + .13:                                          # two scenes change through a short blur
             from PIL import Image, ImageFilter

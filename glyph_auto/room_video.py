@@ -56,6 +56,8 @@ def render(scene, clips, file, ctx, target, seconds_in=0, progress=lambda _: Non
     fps, zero = fps_fraction(ctx['fps']), ctx['timeline_start']; step = max(1, round(float(fps) / 30)); rate = fps / step; scale = tall / max(ctx['width'], ctx['height']); size = tuple(max(2, round(ctx[k] * scale / 2) * 2) for k in ('width', 'height'))
     first = max(zero, min(c['start_frame'] for c in clips) - round(fps)); last = min(max(c['end_frame'] for c in clips) + round(fps / 2), ctx.get('content_end', float('inf'))); wanted = range(first, int(last), step); begin = seconds_in + float((first - zero) / fps)
     progress('Looking at the room...'); plate = plate_of(file, seconds_in, float((last - zero) / fps), size); covers = cover_frames(broll, zero, float(fps), step, size, wanted); crew = helpers()
+    from . import moving
+    moving.fill(scene, file, seconds_in, crew)
     progress(f'Drawing {len(wanted)} frames...')
     with av.open(str(target), 'w') as movie:
         out = movie.add_stream('libx264', rate=rate); out.width, out.height = size; out.pix_fmt = 'yuv420p'; out.options = {'threads': '2' if tall < 1600 else '5'}; hd_colours(out, tall); sound = movie.add_stream('aac', rate=44100, layout='stereo')

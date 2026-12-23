@@ -173,6 +173,7 @@ def render(edit, target, height=720, style=None, seconds=None, progress=print, c
     room = in_room(edit)
     if room: scene, clips = scene_of(edit, free=bool(style))
     else: clips = clips_of(edit, free=bool(style))
+    if room: scene['faces'] = edit.get('track')
     fps = float(fps_fraction(edit['context']['fps']))
     for at, word in said_twice(edit): progress(f'Please look at: {at:.1f} s "{word}" is written twice in a row')
     for text in advice(edit): progress('Please look at: ' + text)

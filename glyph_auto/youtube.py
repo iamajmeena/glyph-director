@@ -1,20 +1,20 @@
 """YouTube Edit: a wide (16:9) teaching video, built from one long video. Most of the time he simply talks, as filmed and without captions.
 When a thought needs a picture, ONE system of connected cards explains it over several sentences: a line runs from card to card and the camera follows it. Then he talks again."""
 import re
-from . import amber, props, space as s, youtube_more as more, youtube_world as world
+from . import amber, props, space as s, youtube_more as more, youtube_world as world, youtube_deep as deep, youtube_close as close
 from .tutorial import NUMBER, ordinal
 from .meaning import plain
 
 # talk: nothing on the picture. spread: the words of one line far apart, left and right of his head. points: a glowing time line low on the picture, one dot for every line. steps: dark numbered cards that light up one by one. side: one card beside him
 # note: a white page, a small picture and words that rise one by one. chain: his picture becomes a card, a line runs from it to card after card. orbit: things on a circle round one word. chapter: the name of a new part. prompt: a window in which the words are typed
-PARTS = {**{p: ('low', .50, .50, .50) for p in ('talk', 'spread', 'points', 'steps', 'side', *more.TOPS)}, **{p: ('page', .50, .50, .50) for p in ('note', 'chain', 'orbit', 'chapter', 'prompt', *more.PAGES, *world.PAGES)}}
-PAGES = ('note', 'chain', 'orbit', 'chapter', 'prompt', *more.PAGES, *world.PAGES)
-LONG = ('points', 'steps', 'chain', 'orbit', *more.MOST, *world.MOST)                              # one picture that goes on over several lines
+PARTS = {**{p: ('low', .50, .50, .50) for p in ('talk', 'spread', 'points', 'steps', 'side', *more.TOPS, *deep.TOPS)}, **{p: ('page', .50, .50, .50) for p in ('note', 'chain', 'orbit', 'chapter', 'prompt', *more.PAGES, *world.PAGES, *deep.PAGES, *close.PAGES)}}
+PAGES = ('note', 'chain', 'orbit', 'chapter', 'prompt', *more.PAGES, *world.PAGES, *deep.PAGES, *close.PAGES)
+LONG = ('points', 'steps', 'chain', 'orbit', *more.MOST, *world.MOST, *deep.MOST, *close.MOST)                              # one picture that goes on over several lines
 REACH = {p: .10 for p in PARTS}
 NEEDS_WORD, CENTRED = (), tuple(p for p in PARTS if p not in PAGES)
 STEADY = ALONE = FILMED = FULL_WISHES = True
 TONES, DEEP, BEHIND, LOUD = {'bad': 'bad', 'good': 'good', '': ''}, (), (), tuple(p for p in PARTS if p != 'talk')
-SOUNDS = {**more.SOUNDS, **world.SOUNDS, 'spread': 'picture', 'points': 'draw', 'steps': 'picture', 'side': 'picture', 'note': 'cover', 'chain': 'cover', 'orbit': 'cover', 'chapter': 'loud', 'prompt': 'cover'}
+SOUNDS = {**more.SOUNDS, **world.SOUNDS, **deep.SOUNDS, **close.SOUNDS, 'spread': 'picture', 'points': 'draw', 'steps': 'picture', 'side': 'picture', 'note': 'cover', 'chain': 'cover', 'orbit': 'cover', 'chapter': 'loud', 'prompt': 'cover'}
 MOST = {**more.MOST, 'points': 5, 'steps': 6, 'chain': 4, 'orbit': 6}
 WEAK = set('''aur ya to toh ki ka ke ko se mein me par pe hai hain tha thi the ho hota hoti hote hoga hogi raha rahi rahe jo wo woh yeh ye is us in un iska iske iski uska uske uski apna apne apni aap aapko aapke aapki aapka hum humein main maine mujhe mera mere meri
 bhi hi na nahi kya kyunki kyuki agar lekin magar phir fir ab abhi jab tab wahan yahan kar karke karna karne karo kiya kiye ek wala wali wale liye sab bahut bohot thoda sa si and or the a an to of in on for is are was it this that you your we i so but if then with aaj wajah bhai basically actually matlab yaani hum jin jis'''.split())
@@ -117,6 +117,8 @@ def compose(group, wishes, ratio, end):
             if own: k = len(g['words']); one['start'] = own.get('at', g['words'][min(k - 1, n * k // len(w['items']))][1])
     title = wish.get('title'); world.playing(items, start, end)
     if part in world.PAGES: world.plan(part, p, items, words, wish, start, end, r)
+    elif part in close.MOST: close.plan(part, p, items, words, wish, start, end, r)
+    elif part in deep.MOST: deep.plan(part, p, items, words, wish, start, end, r)
     elif part == 'spread':                                                        # left and right of his head, at the height of his chin
         text = wish.get('text'); cut = len(text.split('|')[0].split()) if text and '|' in text else 0; text = text and text.replace('|', ' '); words = [(v, min(start + .12 + .13 * n, words[min(n * len(words) // len(text.split()), len(words) - 1)][1]), end) for n, v in enumerate(text.split())] if text else ([w for w in words if plain(w[0]) not in WEAK] or words)[:4]; count = len(words); cut = cut or (count + 1) // 2; left = words[:cut]; right = words[cut:]; y = min(.80, hy + .75 * hry) * r; p['text'] = []; em = .040
         for row, x0, x1 in ((left, .055, hx - hrx - .045), (right, hx + hrx + .045, .945)):
@@ -149,7 +151,7 @@ def compose(group, wishes, ratio, end):
         begin = {1: 0, 2: 180, 3: -90, 4: -135, 5: -90, 6: -120}.get(count, -90)
         for n, v in enumerate(things): q = math.radians(begin + 360 * n / count); p['items'].append({**v, 'start': max(v['start'], start + .55 + .18 * n), 'x': .5 + a * math.cos(q), 'y': .5 * r + b * math.sin(q)})
         p['beats'] = [(start, 'pop'), (start + .25, 'spin')] + [(v['start'], 'pop') for v in p['items']] + [(v['start'] + .22, 'draw') for v in p['items']]
-    elif part == 'chapter': p['number'] = str(wish.get('number', '')); p['label'] = wish.get('label', 'Part' if p['number'] else ''); p['title'] = title or short([w[0] for w in words], 3); p['icon'] = wish.get('icon'); p['count'] = int(wish.get('of', 0)); p['em'] = min(.095, .80 / s.width(p['title'], 'swissbold')); p['beats'] = [(start, 'pop'), (start + .16, 'loud')]
+    elif part == 'chapter': p['number'] = str(wish.get('number', '')); p['label'] = wish.get('label', 'Part' if p['number'] else ''); p['title'] = title or short([w[0] for w in words], 3); p['icon'] = wish.get('icon'); p['count'] = int(wish.get('of', 0)); p['em'] = min(.095, .80 / s.width(p['title'], 'swissbold')); p['beats'] = [(start, 'pop'), (start + .16, 'thud')]
     elif part == 'prompt':
         text = wish.get('text'); words = [(v, words[min(n * len(words) // len(text.split()), len(words) - 1)][1], end) for n, v in enumerate(text.split())] if text else words; p['text'], foot = written(words, .245, .5 * r - .015, .030, .52, font='swiss', middle=False, lead=1.35); p['title'] = title or ''; p['box'] = (.20, .5 * r - .105, .80, max(.5 * r + .085, foot + .065)); p['press'] = min(end - .35, words[-1][2] + .15); p['beats'] = [(start, 'spin'), *((v[4], 'keys') for v in p['text'][::2]), (p['press'], 'click')]
     else:
@@ -167,9 +169,11 @@ def finish(scene, clips, end):
         else: groups.append([p])
     after = {p['line']: q['start'] for p, q in zip(lines, lines[1:])}
     for group in groups:
-        last = group[-1]; stop = after.get(last['line'], last['end'] + .4); said = last['words'][-1][2]; stop = min(stop + .02, max(said + .9, group[0]['start'] + 1.6)) if stop - said > .9 else stop          # a picture does not stay on when nothing more is said
+        last = group[-1]; said = last['words'][-1][2]; stop = after.get(last['line'], max(last['end'] + .4, said + .6)); stop = min(stop + .02, max(said + .9, group[0]['start'] + 1.6)) if stop - said > .9 else stop          # a picture does not stay on when nothing more is said
         new.append(compose(group, wishes, ratio, stop)); clips[group[0]['line']]['sound_at'] = new[-1]['start'] + .04
-    scene['pieces'] = new; scene.update(grade=None, sharp=True, push=.0, bad=[], flash=[], haze=[], green=[], rack=[], rim=scene.get('rim') or (.15, .39, .92)); scene['keys'][:] = [(at, view, False) for at, view, _ in scene['keys']]
+    for p, q in zip(new, new[1:]):                                             # a page that is followed by a page: the shot does not flash up between them
+        if p['kind'] == q['kind'] == 'hung' and q['start'] - p['end'] < .06: p['stays'] = q['joins'] = True; p['end'] = max(p['end'], q['start'])
+    scene['pieces'] = new; scene.update(grade=None, light_blur=True, sharp=True, push=.0, bad=[], flash=[], haze=[], green=[], rack=[], rim=scene.get('rim') or (.15, .39, .92)); scene['keys'][:] = [(at, view, False) for at, view, _ in scene['keys']]
 
 
 def faults(scene, edit):
