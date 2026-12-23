@@ -1,6 +1,6 @@
 """What a spoken line means for the edit: 'bad' (something is wrong or lost), 'hit' (the line that has to land), 'good' (the answer, the result), or ''.
 Only marked lines change the colour of the picture or get a shape; everything else stays plain. This is a word list for the app without an
-assistant. The glyph-reel skill reads the whole script and writes better marks into the edit file; those always win."""
+assistant. The glyph-director skill reads the whole script and writes better marks into the edit file; those always win."""
 import re
 
 FEELS = ('', 'bad', 'hit', 'good')

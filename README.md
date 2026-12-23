@@ -1,8 +1,8 @@
-# Glyph Reel
+# Glyph Director
 
 by Ajay K Meena. Private repository, not for sharing. All rights reserved.
 
-A skill for Claude Code that edits a talking-head video in one go: words behind the speaker, readable captions, pictures, camera and sounds, in 24 styles for reels (9:16) and one for wide YouTube videos (16:9). It works on the video file; no editing software is needed.
+A skill for Claude Code that edits a talking-head video in one go: words behind the speaker, readable captions, pictures, camera and sounds, in 30 styles: reels (9:16), wide YouTube videos and documentaries (16:9). It works on the video file; no editing software is needed.
 
 ## Install (Windows)
 
@@ -15,7 +15,7 @@ Paid sound packs are **not** in this repository. Without a sound folder the vide
 
 ## What is where
 
-- `skill/SKILL.md`: what Claude reads. `install.ps1` puts it into `~/.claude/skills/glyph-reel` with the right paths.
+- `skill/SKILL.md`: what Claude reads. `install.ps1` puts it into `~/.claude/skills/glyph-director` with the right paths.
 - `glyph_auto/`: the engine. Each style is one file (`night.py`) and its painter (`night_paint.py`).
 - `assets/`: fonts (OFL / Apache, see `Font notices.txt`), cut-out and face models, pictures of things.
 - `tests/`: `python -m unittest discover -s tests`

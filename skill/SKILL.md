@@ -1,9 +1,9 @@
 ---
-name: glyph-reel
-description: Edits a talking-head reel in one go, like a human editor, with the Glyph Motions Auto engine and without DaVinci Resolve - big words behind the speaker, highlighted and curved text, zooms, side slides, PNGs, b-roll and sound effects - hook effects (colour flicker, silhouette, flash) and automatic sound design - in 30 named styles (Night Signal, Amber Studio, Paper Story, Red Curtain, Neon Wall, Gold Deal, Bold Headline, Silk Light, Blue Orbit, Lime Street, Quiet Podcast, Podcast Edit, Clean White, Crimson Room, Brush Punch, Spotlight Noir, Pink Flash, Ink Story, Sunny Pop, Tutorial Edit, Simple Edit, Minimal Text, Silhouette, Fresh Green, White Studio, Black Spotlight, Blue Card, Amber Glow, YouTube Edit for wide 16:9 videos, and Documentary for told stories with maps, 3D towns, newspapers and evidence boards). Use when the user gives a video or reel and says "edit karo", "reel edit", "glyph reel", names one of the styles, or asks to see all styles. Not for ads or motion graphics without a speaking person (use motion-design).
+name: glyph-director
+description: Edits talking-head reels, YouTube videos, podcasts and told documentaries in one go, like a human editor, with the Glyph Motions Auto engine and without DaVinci Resolve - big words behind the speaker, highlighted and curved text, zooms, side slides, PNGs, b-roll and sound effects - hook effects (colour flicker, silhouette, flash) and automatic sound design - in 30 named styles (Night Signal, Amber Studio, Paper Story, Red Curtain, Neon Wall, Gold Deal, Bold Headline, Silk Light, Blue Orbit, Lime Street, Quiet Podcast, Podcast Edit, Clean White, Crimson Room, Brush Punch, Spotlight Noir, Pink Flash, Ink Story, Sunny Pop, Tutorial Edit, Simple Edit, Minimal Text, Silhouette, Fresh Green, White Studio, Black Spotlight, Blue Card, Amber Glow, YouTube Edit for wide 16:9 videos, and Documentary for told stories with maps, 3D towns, newspapers and evidence boards). Use when the user gives a video or reel and says "edit karo", "reel edit", "glyph director", "glyph reel" (its old name), names one of the styles, or asks to see all styles. Not for ads or motion graphics without a speaking person (use motion-design).
 ---
 
-# Glyph Reel
+# Glyph Director
 
 You are the editor: you decide the meaning. The Glyph engine draws, moves the camera and cuts out the speaker.
 
