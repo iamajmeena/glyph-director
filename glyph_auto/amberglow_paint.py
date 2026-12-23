@@ -142,7 +142,7 @@ def draw_diamonds(canvas, v, t, film, where):
 
 def draw_frame(canvas, v, t, film, where):
     import skia
-    a, left = t - v['start'], v['end'] - t; q = s.back(a / .45); w, h = v['w'], v['h']; canvas.translate(v['x'], v['y'] + .12 * (1 - s.far_out(a / .4))); canvas.scale(max(.01, .6 + .4 * q), max(.01, .6 + .4 * q)); canvas.rotate(-7 * (1 - s.far_out(a / .5))); alpha = s.clamp(a / .08) * s.clamp(left / .12); box = _round((-w / 2, -h / 2, w / 2, h / 2), .050); canvas.drawRRect(box, _pen(WHITE, .35 * alpha, .022, MaskFilter=_blur(.014))); canvas.save(); canvas.clipRRect(box, skia.ClipOp.kIntersect, True)
+    a, left = t - v['start'], v['end'] - t; q = s.back(a / .45); w, h = v['w'], v['h']; canvas.translate(v['x'], v['y'] + .12 * (1 - s.far_out(a / .4))); canvas.scale(max(.01, .6 + .4 * q), max(.01, .6 + .4 * q)); alpha = s.clamp(a / .08) * s.clamp(left / .12); box = _round((-w / 2, -h / 2, w / 2, h / 2), .050); canvas.drawRRect(box, _pen(WHITE, .35 * alpha, .022, MaskFilter=_blur(.014))); canvas.save(); canvas.clipRRect(box, skia.ClipOp.kIntersect, True)
     if v.get('file'): image = s._image(v['file']); z = max(w / image.width(), h / image.height()) * (1.10 - .10 * s.far_out(a / .8) + .010 * a); canvas.scale(z, z); canvas.drawImage(image, -image.width() / 2, -image.height() / 2, _smooth(), skia.Paint(AntiAlias=True, Alphaf=alpha))
     canvas.restore(); canvas.drawRRect(box, _pen((1, .99, .95), alpha, .009))
 
@@ -163,7 +163,7 @@ def draw_doubt(canvas, v, t, film, where):
     for n in range(41): u = n / 40; wave.lineTo(-one + 2 * one * u, .045 + .030 * math.sin(5.2 * u + 1.8 * a) + .045 * u - .015)
     wave.lineTo(one, one); wave.close(); canvas.drawPath(wave, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear([(0, 0), (0, one)], [_c((1, .42, .30)), _c((.80, .12, .08))]))); canvas.drawPath(wave, _pen((1, .82, .72), .8, .004)); canvas.restore(); canvas.drawRRect(box, _pen((1, .45, .35), .8, .0045))
     if v['figure']: p.pixels(canvas, v['figure'], 0, -.006, min(.115, .24 / s.width(v['figure'], 'swissbold')), 'swissbold', WHITE)
-    elif v['file']: image = s._image(v['file']); f = .165 / max(image.width(), image.height()); w, h = image.width() * f, image.height() * f; canvas.rotate(5 * math.sin(3 * b)); canvas.drawImageRect(image, skia.Rect.MakeXYWH(-w / 2, -h / 2 - .035, w, h), _smooth(), skia.Paint(AntiAlias=True))
+    elif v['file']: image = s._image(v['file']); f = .165 / max(image.width(), image.height()); w, h = image.width() * f, image.height() * f; canvas.drawImageRect(image, skia.Rect.MakeXYWH(-w / 2, -h / 2 - .035, w, h), _smooth(), skia.Paint(AntiAlias=True))
 
 
 DRAW = {'dawn': draw_dawn, 'dim': draw_dim, 'bits': draw_bits, 'marks': draw_marks, 'glow': draw_glow, 'pills': draw_pills, 'rows': draw_rows, 'sign': draw_sign, 'rings': draw_rings, 'diamonds': draw_diamonds, 'frame': draw_frame, 'doubt': draw_doubt}

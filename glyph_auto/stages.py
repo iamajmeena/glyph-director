@@ -3,7 +3,7 @@ the room round him fades to the stage of the style and comes back, and the thing
 from . import amber, space as s
 from .night import number, plain
 
-TOP, BOTTOM, LEFT, RIGHT = 255 / 1080, 1295 / 1080, .045, .868               # the part of a reel that Instagram leaves free
+TOP, BOTTOM, LEFT, RIGHT = 255 / 1080, 1295 / 1080, .045, .955               # words stay in here. Always round the middle of the frame and straight: Instagram's buttons never push anything aside (owner, 23 Dec 2026)
 MOVE = .55                                                                     # he slides to his new place
 
 

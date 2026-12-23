@@ -14,7 +14,7 @@ def _pen(tone, a=1, wide=None, **more):
 
 def backdrop(canvas, film, t, r, where):
     import skia
-    whole = skia.Rect.MakeWH(1, r); canvas.drawRect(whole, skia.Paint(Color=_c((.012, .013, .012)))); x = .4565 + .5 * where[0]
+    whole = skia.Rect.MakeWH(1, r); canvas.drawRect(whole, skia.Paint(Color=_c((.012, .013, .012)))); x = .5 + .5 * where[0]
     canvas.drawRect(whole, skia.Paint(Shader=skia.GradientShader.MakeRadial((x, .72), .80, [_c((.17, .175, .17)), _c((.055, .058, .055)), _c((.012, .013, .012), 0)], [0, .5, 1])))
     path = skia.Path(); path.addPoly([(x - .07, -.05), (x + .07, -.05), (x + .30, .95), (x - .30, .95)], True); canvas.drawPath(path, skia.Paint(AntiAlias=True, MaskFilter=_blur(.030), Shader=skia.GradientShader.MakeLinear([(0, 0), (0, .95)], [_c((.85, .87, .85), .62), _c((.6, .62, .6), .16), _c((.5, .5, .5), 0)], [0, .45, 1])))
 

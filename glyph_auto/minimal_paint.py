@@ -59,7 +59,7 @@ def silk(canvas, t, r, seed, dark):
     """Large folds of cloth that flow slowly: some edges sharp, most soft."""
     import numpy as np, skia
     w, h = 108, round(108 * r); x, y = _grid(w, h); p = .42 * t + 2.1 * seed; u = x + .22 * np.sin(2.3 * y + p) + .10 * np.sin(5.1 * y - 1.3 * p + 2 * x); v = y + .20 * np.sin(2.7 * x - .8 * p + seed) + .08 * np.sin(6 * x + p); f = np.sin(3.1 * u + 1.7 * v + p) + .7 * np.sin(4.3 * v - 2.2 * u - .7 * p + 1.4 * seed); g = np.clip((f + .35) / 1.9, 0, 1); g = g * g * (3 - 2 * g); fold = np.clip((np.sin(4.2 * v - 2.6 * u + .5 * p) - .45) / .32, 0, 1) ** 1.2 * .75
-    calm = np.exp(-(((x - .48) / .42) ** 2 + ((y - .42 * r) / .20) ** 2)); g = np.clip(.72 * g + .5 * fold, 0, 1) * (1 - .62 * calm); a, b = (np.array([.012, .030, .030], 'f'), np.array([.27, .385, .365], 'f')) if dark else (np.array([.965, .985, .972], 'f'), np.array([.44, .565, .535], 'f')); out = a + (b - a) * g[..., None]
+    calm = np.exp(-(((x - .5) / .42) ** 2 + ((y - .42 * r) / .20) ** 2)); g = np.clip(.72 * g + .5 * fold, 0, 1) * (1 - .62 * calm); a, b = (np.array([.012, .030, .030], 'f'), np.array([.27, .385, .365], 'f')) if dark else (np.array([.965, .985, .972], 'f'), np.array([.44, .565, .535], 'f')); out = a + (b - a) * g[..., None]
     if not dark: out -= (.13 * np.clip(np.sin(3 * u - 2 * v + p), 0, 1) ** 2 * (1 - calm))[..., None]
     a8 = (np.clip(out, 0, 1) * 255).astype('uint8'); canvas.drawImageRect(s.picture_of(np.dstack([a8, np.full((h, w), 255, 'uint8')])), skia.Rect.MakeWH(1, r), skia.SamplingOptions(skia.CubicResampler.Mitchell()), skia.Paint())
 
@@ -70,9 +70,9 @@ def draw_page(canvas, piece, t, footage, size):
     W, H = size; r = H / W; a = t - piece['start']; mode = piece['mode']; canvas.save(); canvas.scale(W, W)
     if mode == 'silk': silk(canvas, t, r, piece['seed'], piece['dark'])
     else: canvas.drawRect(skia.Rect.MakeWH(1, r), skia.Paint(Color=_c(PAPER)))
-    k = (1.0 + .16 * (1 - s.far_out(a / .55)) if mode == 'silk' and piece['start'] < .2 else 1 + .010 * a if mode != 'card' else .95 + .05 * s.far_out(a / .6) + .012 * a); canvas.translate(.48, .43 * r); canvas.scale(k, k); canvas.translate(-.48, -.43 * r)
+    k = (1.0 + .16 * (1 - s.far_out(a / .55)) if mode == 'silk' and piece['start'] < .2 else 1 + .010 * a if mode != 'card' else .95 + .05 * s.far_out(a / .6) + .012 * a); canvas.translate(.5, .43 * r); canvas.scale(k, k); canvas.translate(-.5, -.43 * r)
     if mode == 'tree':
-        v = piece['tree']; b = t - v['start']; line = lambda l, y0, e, y1, q: canvas.drawRect(skia.Rect.MakeLTRB(l, y0, e, y1), skia.Paint(Color=_c(INK, s.clamp(.35 + q)), AntiAlias=True)) if q > 0 else None; e = .0085; q1, q2, q3, q4 = s.out(b / .26), s.far_out((b - .22) / .40), s.out((b - .48) / .24), s.out((t - v['second']) / .24)
+        v = piece['tree']; b = t - v['start']; line = lambda l, y0, e, y1, q: canvas.drawRect(skia.Rect.MakeLTRB(l, y0, e, y1), skia.Paint(Color=_c(INK, s.clamp(.35 + q)), AntiAlias=True)) if q > 0 else None; e = .0085; q1, q2, q3, q4 = s.out(b / .26), s.far_out((b - .22) / .40), s.out((b - .5) / .24), s.out((t - v['second']) / .24)
         line(v['x'] - e, v['top'], v['x'] + e, v['top'] + (v['bar'] - v['top']) * q1, q1); line(v['x'] - e - (v['half']) * q2, v['bar'] - e, v['x'] + e + v['half'] * q2, v['bar'] + e, q2); line(v['x'] - v['half'] - e, v['bar'] - e, v['x'] - v['half'] + e, v['bar'] + (v['foot'] - v['bar']) * q3, q3); line(v['x'] + v['half'] - e, v['bar'] - e, v['x'] + v['half'] + e, v['bar'] + (v['foot'] - v['bar']) * q4, q4)
     if mode == 'card':                                                         # the picture has no upper edge: it comes out of the paper
         files = piece['files']; x0, y0, x1, y1 = piece['box']; q = s.far_out(a / .5); canvas.saveLayer(skia.Rect.MakeWH(1, r)); canvas.save(); canvas.clipPath(_round(piece['box'], .045), skia.ClipOp.kIntersect, True)

@@ -79,10 +79,10 @@ def block(L, words, chief, most, fill='white', gap=.020):
     r = L.ratio; at = words.index(chief); before, after = words[:at], words[at + 1:]; top = max(L.chin + .022, .515); foot = BOTTOM - .030; text = chief[0].upper(); beside = len(after) == 1 and len(after[0][0]) < 7
     em = min(most, (.70 - (.20 if beside else 0)) / s.width(text, **TOWER)); eb = row_fit(L, before, .74, .088) if before else 0; ea = row_fit(L, after, .19 if beside else .72, .070 if beside else .088) if after else 0
     rows = [.62 * eb + gap if before else 0, HIGH * em, gap + .62 * ea if after and not beside else 0]; k = min(1, (foot - top) * r / sum(rows)); em, eb = em * k, eb * k; ea = ea if beside else ea * k; rows = [v * k for v in rows]
-    y = top + ((foot - top) - sum(rows) / r) * .35; half = s.width(text, **TOWER) * em / 2; x = .48 - (.10 if beside else 0); base = y + (rows[0] + rows[1]) / r
-    if before: spread(L, before, .48, y + .62 * eb / r, eb, shade=.55, glow=.35)
+    y = top + ((foot - top) - sum(rows) / r) * .35; half = s.width(text, **TOWER) * em / 2; x = .5 - (.10 if beside else 0); base = y + (rows[0] + rows[1]) / r
+    if before: spread(L, before, .5, y + .62 * eb / r, eb, shade=.55, glow=.35)
     p = tall(L, chief, x, base, em, fill=fill)
-    if after: spread(L, after, x + half + .035 + s.width(after[0][0], **FINE) * ea / 2 if beside else .48, base if beside else base + rows[2] / r, ea, shade=.55, glow=.35)
+    if after: spread(L, after, x + half + .035 + s.width(after[0][0], **FINE) * ea / 2 if beside else .5, base if beside else base + rows[2] / r, ea, shade=.55, glow=.35)
     return p, (x - half, y + rows[0] / r, x + half, base), y + sum(rows) / r
 
 
@@ -91,8 +91,8 @@ def stage(L, part, key, rest, tone, i, mates=()):
     if part in PAGES: L.add(dict(kind='hung', by='silk', mode=part, head=L.head, start=max(0, L.start - .03), end=L.until, spot=(0, 0, .5), files=[], told=[], behind=False, how='', words=words, big=chief, sound='spin')); return
     if part == 'quiet':
         rows = split(words); em = min(row_fit(L, row, .74, .084) for row in rows); y = max(L.chin + .070, .600)
-        for n, row in enumerate(rows): spread(L, row, .48, y + n * .92 * em / r, em, shade=.6, glow=.35)
-        wide = max(sum(s.width(w[0], **FINE) for w in row) * em for row in rows) / 2; low = y + ((len(rows) - 1) * .92 + .34) * em / r; pts = [L.at(.48 + (wide * 1.05) * (2 * k / 16 - 1), low + .006 * (2 * k / 16 - 1) ** 2, .05)[:2] for k in range(17)]; L.add(s.line_of(pts, words[-1][1] + .05, L.until, z=.05, wide=.0075, grow=.40, fill=(.08, .80, .55), glow=.7)); return
+        for n, row in enumerate(rows): spread(L, row, .5, y + n * .92 * em / r, em, shade=.6, glow=.35)
+        wide = max(sum(s.width(w[0], **FINE) for w in row) * em for row in rows) / 2; low = y + ((len(rows) - 1) * .92 + .34) * em / r; pts = [L.at(.5 + (wide * 1.05) * (2 * k / 16 - 1), low + .006 * (2 * k / 16 - 1) ** 2, .05)[:2] for k in range(17)]; L.add(s.line_of(pts, words[-1][1] + .05, L.until, z=.05, wide=.0075, grow=.40, fill=(.08, .80, .55), glow=.7)); return
     if part == 'close':
         left = min(.60, L.x + 1.22 * L.rx); wide = .895 - left; file = props.thing([w[0] for w in words], [chief[0]]); y = max(TOP + .03, L.y - .75 * L.ry); size = min(.17, wide * .62)
         L.add(dict(kind='tinted', start=L.start, end=L.until, spot=L.at(left + wide / 2, y + size / 2 / r, .05), size=size * L.u(.05), file=file, logo='', behind=False, how='', sound='pop')); y += size / r + .012; line = []
@@ -115,7 +115,7 @@ def stage(L, part, key, rest, tone, i, mates=()):
         p, (x0, y0, x1, y1), low = block(L, words, chief, .200, gap=.052); p.update(sound='click'); c = L.at((x0 + x1) / 2, (y0 + y1) / 2, .045); u = L.u(.045); L.add(dict(kind='rosebar', start=chief[1] - .03, end=L.until, spot=c, box=((x1 - x0 + .09) * u, ((y1 - y0) * r + .036) * u), behind=False, how='', sound='spin')); return
     if part == 'arc':
         p, (x0, y0, x1, y1), low = block(L, words, chief, .215, 'rose', .034); p.update(aura=(1, .10, .36), shade=.45); u = L.u(.045); L.add(dict(kind='swoosh', start=chief[1] - .04, end=L.until, spot=L.at((x0 + x1) / 2, (y0 + y1) / 2, .045), box=((x1 - x0) * u, (y1 - y0) * r * u), behind=False, how='', sound='spin')); return
-    p, (x0, y0, x1, y1), low = block(L, words, chief, .290); p.update(aura=(1, .08, .34), glow=.45); u = L.u(.04); top = y0 - .004; L.add(dict(kind='helix', start=words[0][1] + .10, end=L.until, spot=L.at(.48, (top + low) / 2, .04), box=(.37 * u, ((low - top) * r + .05) * u), grow=max(.55, min(1.2, words[-1][1] - words[0][1] + .25)), behind=False, how='', sound='rise'))
+    p, (x0, y0, x1, y1), low = block(L, words, chief, .290); p.update(aura=(1, .08, .34), glow=.45); u = L.u(.04); top = y0 - .004; L.add(dict(kind='helix', start=words[0][1] + .10, end=L.until, spot=L.at(.5, (top + low) / 2, .04), box=(.37 * u, ((low - top) * r + .05) * u), grow=max(.55, min(1.2, words[-1][1] - words[0][1] + .25)), behind=False, how='', sound='rise'))
 
 
 def told(scene, page):
@@ -149,8 +149,8 @@ def told(scene, page):
                 page['box'] = (x - .022, y * r - .74 * em, x + wide + .022, y * r + .26 * em, row[0][1] - .04)
                 for p in done[-len(row):]: p['fill'] = 'white'
             y += 1.08 * em / r
-        em = min(.330, .78 / s.width(big[0].upper(), **TOWER), (.745 - (.055 if after else 0) - max(y - .02, .540)) * r / HIGH); y = max(y - .02, .540) + HIGH * em / r + .004; high(big, .485, y, em, 'rose')
-        if after: em = row_fit(L, after, .72, .082); fine(after, .485, y + .014 + .70 * em / r, em)
+        em = min(.330, .78 / s.width(big[0].upper(), **TOWER), (.745 - (.055 if after else 0) - max(y - .02, .540)) * r / HIGH); y = max(y - .02, .540) + HIGH * em / r + .004; high(big, .5, y, em, 'rose')
+        if after: em = row_fit(L, after, .72, .082); fine(after, .5, y + .014 + .70 * em / r, em)
     page.update(told=done, hit=big[1])
 
 

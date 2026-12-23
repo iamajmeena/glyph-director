@@ -20,7 +20,7 @@ def arrange(lines, keys, feels, wishes):
 
 
 def compose(film, lines):
-    r = film['ratio']; beats, items = film['beats'], film['items']; X = .4565
+    r = film['ratio']; beats, items = film['beats'], film['items']; X = .5
     for line in lines: line['on'] = line['part'] not in g.ROOM; line['chief'] = g.chief_of(line)
     for on, group in g.runs(lines, 'on'):
         a, b = group[0]['start'], group[-1]['until']; heads = [l['head'] for l in group]; cx, cy, rx, ry = (sum(v) / len(heads) for v in zip(*heads)); crown = cy - 1.10 * ry; chin = cy + 1.02 * ry; open_ = a <= film['begin'] + .01; end = group[-1] is lines[-1]

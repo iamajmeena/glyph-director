@@ -90,7 +90,7 @@ def dressed(words, chief):
 def stairs(L, words, chief, y, x=None, room=.74, most=.098, high=.20):
     """Rows of words that overlap a little, each one step further to the right."""
     done = dressed(words, chief); rows = shared([(w[0][0], w) for w in done], 1 if len(words) < 3 and sum(len(w[0]) for w in words) < 14 or len(words) == 1 else 2 if len(words) < 6 else 3); rows = [[v[1] for v in row] for row in rows]; step = .075
-    size = [most * (1.0 if n < len(rows) - 1 or len(rows) == 1 else 1.10) for n in range(len(rows))]; k = min([1] + [(room - step * n) / (wide_of(row) * em) for n, (row, em) in enumerate(zip(rows, size))] + [high * L.ratio / (1.0 * sum(size))]); size = [v * k for v in size]; far = max(step * n + wide_of(row) * em for n, (row, em) in enumerate(zip(rows, size))); left = .48 - far / 2 if x is None else x
+    size = [most * (1.0 if n < len(rows) - 1 or len(rows) == 1 else 1.10) for n in range(len(rows))]; k = min([1] + [(room - step * n) / (wide_of(row) * em) for n, (row, em) in enumerate(zip(rows, size))] + [high * L.ratio / (1.0 * sum(size))]); size = [v * k for v in size]; far = max(step * n + wide_of(row) * em for n, (row, em) in enumerate(zip(rows, size))); left = .5 - far / 2 if x is None else x
     for n, (row, base) in enumerate(zip(rows, size)):
         y += (.92 if not n else .86) * base / L.ratio; at = left + step * n; gap = .20 * base * sum(em for *_, em in row) / len(row)
         for w, style, em in row:
@@ -102,7 +102,7 @@ def stage(L, part, key, rest, tone, i, mates=()):
     words = L.words; r = L.ratio; big = [w for w in words if w not in rest]; chief = big[0] if big else max(words, key=lambda w: len(w[0])); low = max(L.chin + .022, .520); u = L.u(.04)
     if part in PAGES: L.add(dict(kind='hung', by='tutorial', mode=part, head=L.head, start=max(0, L.start - .03), end=L.until, spot=(0, 0, .5), files=[], told=[], behind=False, how='', words=words, big=chief, sound='spin')); return
     if part == 'word':
-        sentence(L, words, low + .075, .092, .76, .05, 'fade', x=.48, area=(L.chin + .022, .662), **BOLD)
+        sentence(L, words, low + .075, .092, .76, .05, 'fade', x=.5, area=(L.chin + .022, .662), **BOLD)
         return
     if part == 'pair' and two([w[0] for w in words]):
         found = two([w[0] for w in words]); cut = next((n for n, w in enumerate(words) if plain(w[0]) == found[1][1]), 1); cut = max(1, cut); halves = [words[:cut], words[cut:]]
@@ -113,7 +113,7 @@ def stage(L, part, key, rest, tone, i, mates=()):
         return
     if part == 'card':
         file = props.thing([w[0] for w in words], [chief[0]]); lines = shared(words, 1 if sum(len(w[0]) + 1 for w in words) < 15 else 2); em = min(.060, *(.44 / (sum(s.width(w[0], **LIST) for w in v) + .28 * (len(v) - 1)) for v in lines)); y = low + .095
-        L.add(dict(kind='tutor_glass', start=L.start - .04, end=L.until, spot=L.at(.48, y, .04), box=(.74 * u, .250 * u), file=file, behind=False, how='', sound='pop')); at = y - .018 - .55 * em * (len(lines) - 1) / r
+        L.add(dict(kind='tutor_glass', start=L.start - .04, end=L.until, spot=L.at(.5, y, .04), box=(.74 * u, .250 * u), file=file, behind=False, how='', sound='pop')); at = y - .018 - .55 * em * (len(lines) - 1) / r
         for v in lines:
             x = .345
             for w in v: wide = s.width(w[0], **LIST) * em; p = L.text(w, x + wide / 2, at + .30 * em / r, em, .041, 'write', **LIST); p.update(flat=True, sound='tick'); x += wide + .28 * em
@@ -124,7 +124,7 @@ def stage(L, part, key, rest, tone, i, mates=()):
     y = stairs(L, words, chief, low, high=.13 if part == 'count' else .19)
     if part == 'count':
         many = steps([w[0] for w in words]) or 3; at = next((w[1] for w in words if plain(w[0]) in NUMBER), L.start); wide = min(.215, .72 / many)
-        for n in range(many): L.add(dict(kind='tutor_gem', start=at + .16 * n, end=L.until, spot=L.at(.48 + (n - (many - 1) / 2) * wide, .722 + .004 * n, .05), size=.40 * wide * L.u(.05), number=n + 1, behind=False, how='', sound='pop'))
+        for n in range(many): L.add(dict(kind='tutor_gem', start=at + .16 * n, end=L.until, spot=L.at(.5 + (n - (many - 1) / 2) * wide, .722 + .004 * n, .05), size=.40 * wide * L.u(.05), number=n + 1, behind=False, how='', sound='pop'))
     if part == 'gallery': L.add(dict(kind='tutor_row', start=max(0, L.start), end=L.until, spot=L.at(.5, max(.235, L.crown - .010), -.10), wide=.235 * L.u(-.10), things=[], behind=True, how='', sound='spin'))
 
 
@@ -148,14 +148,14 @@ def told(scene, page, more, things, number):
     if page['mode'] == 'lesson':
         text = [w[0] for v in (words, *more) for w in v]; file = props.thing([w[0] for w in words]) or props.thing(text) or (things[number % len(things)][0] if things else props.things([], 1)[0]); chief = max(words, key=lambda w: (props.thing([w[0]]) == file, len(w[0])))
         em = .064; rows = write(L, words, .315, .2, em, .55, dict(font='type', track=-.03))[1]; high = (rows - .2) / 2; done += write(L, words, .315, .222 - high, em, .55, dict(font='type', track=-.03))[0]
-        page.update(number=number, file=file, word=plain(chief[0]).upper(), sign=plain(max((w[0] for v in more for w in v), key=len, default='')), box=(.115, .300 * r, .475, .300 * r + .640) if more else (.255, .300 * r, .705, .300 * r + .800), stars=[]); y = .318
+        page.update(number=number, file=file, word=plain(chief[0]).upper(), sign=plain(max((w[0] for v in more for w in v), key=len, default='')), box=(.115, .300 * r, .475, .300 * r + .640) if more else (.275, .300 * r, .725, .300 * r + .800), stars=[]); y = .318
         for group in more: page['stars'].append((group[0][1] - .06, .530, y * r + .5 * 1.18 * .047)); new, y = write(L, group, .575, y, .047, .300); done += new; y += .024
         page['cuts_at'] = [a + .30 + (b - a - .85) * k / 5 for k in range(6)]; page['beats'] = [(v, 'tick') for v in page['cuts_at'][1:]] + [(page['cuts_at'][3] + .02, 'pop')] + [(v[0], 'ping') for v in page['stars']]
     else:
         from .amber import card_shape
-        shape = card_shape(page['files'][0]) if page['files'] else 1.6; wide = .76 if shape < 1 else min(.52, .86 / shape); high = wide * shape; y0 = .43 * r - high / 2; page.update(box=(.48 - wide / 2, y0, .48 + wide / 2, y0 + high)); cut = (len(words) + 1) // 2 if len(words) > 2 else len(words); page['pointers'] = []; page['beats'] = []
+        shape = card_shape(page['files'][0]) if page['files'] else 1.6; wide = .76 if shape < 1 else min(.52, .86 / shape); high = wide * shape; y0 = .43 * r - high / 2; page.update(box=(.5 - wide / 2, y0, .5 + wide / 2, y0 + high)); cut = (len(words) + 1) // 2 if len(words) > 2 else len(words); page['pointers'] = []; page['beats'] = []
         for n, group in enumerate(v for v in (words[:cut], words[cut:]) if v):
-            down = not n; x = .62 if down else .30; edge = page['box'][3] if down else page['box'][1]; tip = edge + (.085 if down else -.085); long = write(L, group, .48, 0, .060, .62)[1]; new, _ = write(L, group, .48, tip / r + .008 if down else tip / r - .008 - long, .060, .62, middle=True); done += new; page['pointers'].append((group[0][1] - .12, x, edge + (-.05 if down else .05), tip)); page['beats'].append((group[0][1] - .12, 'draw'))
+            down = not n; x = .62 if down else .30; edge = page['box'][3] if down else page['box'][1]; tip = edge + (.085 if down else -.085); long = write(L, group, .5, 0, .060, .62)[1]; new, _ = write(L, group, .5, tip / r + .008 if down else tip / r - .008 - long, .060, .62, middle=True); done += new; page['pointers'].append((group[0][1] - .12, x, edge + (-.05 if down else .05), tip)); page['beats'].append((group[0][1] - .12, 'draw'))
     page['told'] = done
 
 

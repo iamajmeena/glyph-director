@@ -22,7 +22,7 @@ def arrange(lines, keys, feels, wishes):
 
 
 def compose(film, lines):
-    beats, items = film['beats'], film['items']; X = .4565; stamps = {}
+    beats, items = film['beats'], film['items']; X = .5; stamps = {}
     for line in lines: line['on'] = line['part'] not in g.ROOM; line['wrong'] = 'bad' if (line['tone'] == 'bad' or feel([w[0] for w in line['words']])[0] == 'bad') and line['part'] == 'room' else ''; line['chief'] = g.chief_of(line)
     for line in lines:
         name = subject([w[0] for w in line['words']], line['words'].index(line['chief']))

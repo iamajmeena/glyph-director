@@ -81,10 +81,10 @@ def stage(L, part, key, rest, tone, i, mates=()):
         return
     if part == 'last':
         front, back = L.words[at:], L.words[:at]; first, second = (back, front) if back else (front, []); y = low + .055; ec = min(.082, .60 / long_of(first, dict(font='tight', track=-.05))); wide = long_of(first, dict(font='tight', track=-.05)) * ec + .060; u = L.u(.04)
-        L.add(dict(kind='ink_label', start=first[0][1] - .06, end=L.until, spot=L.at(.48, y, .04), box=(wide * u, 1.55 * ec * u), behind=False, how='', sound='wipe')); x = .48 - wide / 2 + .030
+        L.add(dict(kind='ink_label', start=first[0][1] - .06, end=L.until, spot=L.at(.5, y, .04), box=(wide * u, 1.55 * ec * u), behind=False, how='', sound='wipe')); x = .5 - wide / 2 + .030
         for w in first: long = s.width(w[0], 'tight', -.05) * ec; p = L.text(w, x + long / 2, y + .36 * ec / r, ec, .05, 'fade', font='tight', track=-.05, fill='ink'); p.update(flat=True, sound='tick'); x += long + .24 * ec
         if second:
-            second = capital(second); em = min(.090, .66 / long_of(second, dict(font='tight', track=-.05))); y += (.80 * ec + 1.05 * em) / r; x = .48 - long_of(second, dict(font='tight', track=-.05)) * em / 2
+            second = capital(second); em = min(.090, .66 / long_of(second, dict(font='tight', track=-.05))); y += (.80 * ec + 1.05 * em) / r; x = .5 - long_of(second, dict(font='tight', track=-.05)) * em / 2
             for w in second: long = s.width(w[0], 'tight', -.05) * em; p = L.text(w, x + long / 2, y, em, .05, 'mist', font='tight', track=-.05); p.update(shade=.6, sound='tick'); x += long + .24 * em
         return
     talk(L)
@@ -105,12 +105,12 @@ def told(scene, page, things):
     if mode in ('paper', 'crowd'):
         turn = words.index(big) or len(words) - 1; dark = words[turn][1] if mode == 'paper' and turn else None          # the sheet turns black for the strong word; when that comes first, for the last one
         for group, begin, end in held(words, getattr(L, 'stop', L.until), 14):                      # a few words at a time; the sheet comes to rest while he speaks
-            w = (' '.join(v[0] for v in group), begin, end); em = min(.150 if mode == 'paper' else .110, .78 / s.width(w[0], **BENT)); late = dark is not None and words[turn] in group; dark = begin if late else dark; p = L.text(w, .48, .5 + .010, em, 0, 'cut', fill='ink_yellow' if late else 'ink', **BENT); p.update(end=end, flat=not late, sound='tick', **({'aura': (.80, .80, .02), 'aura_by': .8} if late else {'shade': .16})); done.append(p)
+            w = (' '.join(v[0] for v in group), begin, end); em = min(.150 if mode == 'paper' else .110, .78 / s.width(w[0], **BENT)); late = dark is not None and words[turn] in group; dark = begin if late else dark; p = L.text(w, .5, .5 + .010, em, 0, 'cut', fill='ink_yellow' if late else 'ink', **BENT); p.update(end=end, flat=not late, sound='tick', **({'aura': (.80, .80, .02), 'aura_by': .8} if late else {'shade': .16})); done.append(p)
         page.update(dark=dark, things=things if mode == 'crowd' else [])
     elif mode == 'typed':
         rows = split(capital(words), 18); y = .47
         for row in rows:
-            em = min(.125, .74 / long_of(row, dict(font='label', track=.0))); y += .74 * em / r; x = .48 - long_of(row, dict(font='label', track=.0)) * em / 2
+            em = min(.125, .74 / long_of(row, dict(font='label', track=.0))); y += .74 * em / r; x = .5 - long_of(row, dict(font='label', track=.0)) * em / 2
             for w in row: wide = s.width(w[0], 'label', 0) * em; p = L.text((w[0], w[1]), x + wide / 2, y, em, 0, 'type', font='label', track=0, fill='ink', step=min(.06, .8 * (w[2] - w[1]) / max(1, len(w[0])))); p.update(flat=True, sound='keys', ); done.append(p); x += wide + .24 * em; page.setdefault('cursor', []).append((w[1], x - .20 * em, y * r, em, p['step'], len(w[0]), wide))
             y += .30 * em / r
     else:

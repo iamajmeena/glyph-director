@@ -88,7 +88,7 @@ def groups(words):
     return [*done, now] if now else done
 
 
-def lockup(L, words, chief, y, fill, middle=.48, small=SMALL, large=LARGE, script=False, room=.74, **more):
+def lockup(L, words, chief, y, fill, middle=.5, small=SMALL, large=LARGE, script=False, room=.74, **more):
     """Small words, the strong one larger close under them, the rest small again. Returns the foot."""
     at = next((n for n, w in enumerate(words) if w is chief), 0); before, after = words[:at], words[at + 1:]; r = L.ratio
     for row in rows_of(before, room / small): y += .92 * small / r; line(L, row, middle, y, small, fill=fill, **more)
@@ -104,24 +104,24 @@ def stage(L, part, key, rest, tone, i, mates=()):
         at = words.index(chief); before, after = words[:at], words[at + 1:]; em = min(.30, .885 / s.width(chief[0], **WORD)); top = max(.150, L.crown - .010 - (.030 if before else 0)); high = s.cap('round') * em / r; y = min(L.chin - .02, max(top + (.032 if before else 0) + high, L.crown + .55 * high + .02))
         p = L.text(chief, .5, y, em, -.08, 'soft', fill='veil', behind=True, **WORD); p.update(rest=.30, flat=True, sound='thud'); half = s.width(chief[0], **WORD) * em / 2; em2 = min(SMALL, (2 * half if half > .25 else .8) / max(.1, wide_of(before))) if before else SMALL
         if before: cut = (len(before) + 1) // 2 if len(before) > 1 else 1; left = line(L, before[:cut], .5, y - high - .014, em2, behind=True, z=-.07); spread_to(L, left, .5 - max(half, .26), -1); right = line(L, before[cut:], .5, y - high - .014, em2, behind=True, z=-.07); spread_to(L, right, .5 + max(half, .26), 1)
-        if after: [line(L, row, .48, low + .044 + .040 * n, SMALL) for n, row in enumerate(rows_of(after, .74 / SMALL))]
+        if after: [line(L, row, .5, low + .044 + .040 * n, SMALL) for n, row in enumerate(rows_of(after, .74 / SMALL))]
         return
     if part == 'tiny':
         for group, begin, end in held(words, getattr(L, 'stop', L.until), 22):
-            for n, p in enumerate(line(L, group, .48, low + .042, SMALL * 1.15)): p.update(start=begin + .07 * n, end=end)
+            for n, p in enumerate(line(L, group, .5, low + .042, SMALL * 1.15)): p.update(start=begin + .07 * n, end=end)
     elif part == 'spread' and len(words) > 1:
-        wide = [s.width(w[0], **WORD) * SMALL for w in words]; gap = min(.13, (.70 - sum(wide)) / (len(words) - 1)); line(L, words, .48, low + .042, SMALL, gap=gap / SMALL)
+        wide = [s.width(w[0], **WORD) * SMALL for w in words]; gap = min(.13, (.70 - sum(wide)) / (len(words) - 1)); line(L, words, .5, low + .042, SMALL, gap=gap / SMALL)
     elif part == 'stack' and len(words) > 1:                                   # rows of one size first; when all is said, each finds its own
         rows = rows_of(words, .30 / SMALL); rows = rows if len(rows) > 1 else [[w] for w in words]; rows = rows if len(rows) < 5 else rows_of(words, .55 / SMALL); y = low; then = min(L.until - .5, words[-1][1] + .28); size = [min(.62 / wide_of(row), LARGE if chief in row else SMALL * 1.25 if len(row) == 1 and len(row[0][0]) > 4 else SMALL) for row in rows]; k = min(1, .205 * r / (.90 * sum(size))); foot = low
         for row, em in zip(rows, size):
-            y += .040; em *= k; foot += .90 * em / r; made = line(L, row, .48, y, SMALL * .96); own = .24 * em; at = .48 - wide_of(row, em) / 2
+            y += .040; em *= k; foot += .90 * em / r; made = line(L, row, .5, y, SMALL * .96); own = .24 * em; at = .5 - wide_of(row, em) / 2
             for p, w in zip(made, row): wide = s.width(w[0], **WORD) * em; p['settle'] = (max(then, w[1] + .05), L.at(at + wide / 2, foot, .03), em * L.u(.03)) if then > L.start + .4 else None; at += wide + own
     elif part == 'select':
         at = words.index(chief); before, after = words[:at], words[at + 1:]; y = low + (.030 if before else 0)
-        if before: line(L, before, .48, low + .030, SMALL)
-        em = min(LARGE * .85, .56 / s.width(chief[0], **WORD)); y += .95 * em / r + .012; half = s.width(chief[0], **WORD) * em / 2; p = line(L, [chief], .48, y, em, sound='click')[0]; p['how'] = 'drag'; u = L.u(.03)
-        L.add(dict(kind='mini_select', start=chief[1], end=min(L.until, chief[1] + 1.5), spot=L.at(.48, y - .36 * em / r, .031), box=((2 * half + .070) * u, (.95 * em + .030) * u), u=u, behind=False, how='', sound=None))
-        for n, row in enumerate(rows_of(after, .74 / SMALL)): line(L, row, .48, y + .050 + .040 * n, SMALL)
+        if before: line(L, before, .5, low + .030, SMALL)
+        em = min(LARGE * .85, .56 / s.width(chief[0], **WORD)); y += .95 * em / r + .012; half = s.width(chief[0], **WORD) * em / 2; p = line(L, [chief], .5, y, em, sound='click')[0]; p['how'] = 'drag'; u = L.u(.03)
+        L.add(dict(kind='mini_select', start=chief[1], end=min(L.until, chief[1] + 1.5), spot=L.at(.5, y - .36 * em / r, .031), box=((2 * half + .070) * u, (.95 * em + .030) * u), u=u, behind=False, how='', sound=None))
+        for n, row in enumerate(rows_of(after, .74 / SMALL)): line(L, row, .5, y + .050 + .040 * n, SMALL)
     else: lockup(L, words, chief, low, 'veil', script=part == 'script' and s.width(chief[0], **SCRIPT) * 1.35 * LARGE < .7)
 
 
@@ -146,19 +146,19 @@ def told(scene, page, number):
     elif mode == 'tree':
         a, b, c = halves([w[0] for w in words]); head, (x, y_) = words[:a], (words[a], words[c]); tail = words[c + 1:]; joint = words[b]; y = .250; title = max(head, key=lambda w: len(w[0])) if head else None
         if head: keep(gather_(L, lambda: lockup(L, head, title, y, fill, small=.054, large=.094, room=.70, z=0, shade=0)))
-        top = .372; bar = .425; foot = .468; u = min(.235, .30); page['tree'] = dict(x=.48, top=top * r, bar=bar * r, foot=foot * r, half=u, start=max(page['start'] + .15, x[1] - .45), second=y_[1] - .25)
-        for w, side in ((x, -1), (y_, 1)): em = min(.076, .40 / s.width(w[0], **WORD)); keep(gather_(L, lambda: line(L, [w], .48 + side * u, foot + .012 + .80 * em / r, em, .40, fill=fill, z=0, shade=0, rest=.55, sound='thud')))
-        keep(gather_(L, lambda: line(L, [joint], .48, foot + .012 + .60 * .046 / r, .046, .2, fill=fill, z=0, shade=0)))
-        for n, row in enumerate(rows_of(tail, .74 / .054)): keep(gather_(L, lambda: line(L, row, .48, .580 + .036 * n, .054, fill=fill, z=0, shade=0)))
+        top = .372; bar = .425; foot = .468; u = min(.235, .30); page['tree'] = dict(x=.5, top=top * r, bar=bar * r, foot=foot * r, half=u, start=max(page['start'] + .15, x[1] - .45), second=y_[1] - .25)
+        for w, side in ((x, -1), (y_, 1)): em = min(.076, .40 / s.width(w[0], **WORD)); keep(gather_(L, lambda: line(L, [w], .5 + side * u, foot + .012 + .80 * em / r, em, .40, fill=fill, z=0, shade=0, rest=.55, sound='thud')))
+        keep(gather_(L, lambda: line(L, [joint], .5, foot + .012 + .60 * .046 / r, .046, .2, fill=fill, z=0, shade=0)))
+        for n, row in enumerate(rows_of(tail, .74 / .054)): keep(gather_(L, lambda: line(L, row, .5, .580 + .036 * n, .054, fill=fill, z=0, shade=0)))
         page['beats'] = [(page['tree']['start'], 'draw'), (page['tree']['start'] + .30, 'tick'), (page['tree']['second'], 'tick')]
     elif mode == 'bracket':
         rows = rows_of(words, .72 / .066); y = .440 - .020 * (len(rows) - 1)
-        for row in rows: made = gather_(L, lambda: line(L, row, .48, y, .066, .74, fill=fill, z=0, shade=0)); keep(made); y += 1.12 * .066 / r
+        for row in rows: made = gather_(L, lambda: line(L, row, .5, y, .066, .74, fill=fill, z=0, shade=0)); keep(made); y += 1.12 * .066 / r
         page['bracket'] = (min(p['spot'][0] - s.width(p['text'], **WORD) * p['size'] / 2 for p in done), max(p['spot'][0] + s.width(p['text'], **WORD) * p['size'] / 2 for p in done), done[0]['spot'][1], done[-1]['spot'][1], .066, words[-1][1])
     else:
-        found = held(words, page['end'], 22); shape = amber.card_shape(page['files'][0]) if page['files'] else 1.0; wide = min(.80, .78 / shape, .80 if shape < 1.2 else .60); high = min(1.05, wide * shape); top = .300 * r; page['box'] = (.48 - wide / 2, top, .48 + wide / 2, top + high)
+        found = held(words, page['end'], 22); shape = amber.card_shape(page['files'][0]) if page['files'] else 1.0; wide = min(.80, .78 / shape, .80 if shape < 1.2 else .60); high = min(1.05, wide * shape); top = .300 * r; page['box'] = (.5 - wide / 2, top, .5 + wide / 2, top + high)
         for group, begin, end in found:
-            made = gather_(L, lambda: line(L, group, .48, .272, .068, .74, fill=fill, z=0)); keep(made)
+            made = gather_(L, lambda: line(L, group, .5, .272, .068, .74, fill=fill, z=0)); keep(made)
             for n, p in enumerate(made): p.update(start=begin + .07 * n, end=end)
     page['told'] = done
     if page['start'] < .2 and done: first = min(done, key=lambda p: p['start']); first['start'] = min(first['start'], -.40)          # the very first picture already has its word

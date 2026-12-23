@@ -99,9 +99,9 @@ def plates(L, words, y, bars=False, file=None):
     r = L.ratio; rows = split(words, 13) if bars else split(words, 18); em = min(.062 if bars else .066, *(fit(row, .56, .066) for row in rows)); tall = 1.55 * em / r
     for row in rows:
         room = 1.25 * em if file else 0; wide = long_of(row, WIDE) * em + .075 + room; c = y + tall / 2; u = L.u(.04)
-        L.add(dict(kind='night_plate', start=row[0][1] - .05, end=L.until, spot=L.at(.48, c, .04), box=(wide * u, tall * r * u), points=bars, behind=False, how='', sound='click' if bars else 'pop'))
-        if file: picture(L, file, .48 - wide / 2 + .035 + .5 * em, c, 1.05 * em, row[0][1] - .02); file = None
-        spread(L, row, .48, c + .36 * em / r, em, .05, how='fade', left=.48 - wide / 2 + .0375 + room, chill=False, flat=True); y += tall + .012
+        L.add(dict(kind='night_plate', start=row[0][1] - .05, end=L.until, spot=L.at(.5, c, .04), box=(wide * u, tall * r * u), points=bars, behind=False, how='', sound='click' if bars else 'pop'))
+        if file: picture(L, file, .5 - wide / 2 + .035 + .5 * em, c, 1.05 * em, row[0][1] - .02); file = None
+        spread(L, row, .5, c + .36 * em / r, em, .05, how='fade', left=.5 - wide / 2 + .0375 + room, chill=False, flat=True); y += tall + .012
     return y
 
 
@@ -127,33 +127,33 @@ def stage(L, part, key, rest, tone, i, mates=()):
         picture(L, file or props.thing(['wrong']), .845, L.y - .055, .15, chief[1] + .15, 12); return
     if part == 'count':
         figure = next((w for w in words if number(w[0])), chief); value = number(figure[0]); others = [w for w in words if w is not figure]; em = fit(others, .56, .050); text = figure[0].upper(); large = min(.150, .56 / max(.1, s.width(text, **WIDE))); high = (1.05 * large + (1.5 * em if others else 0) + .050) / r; y = low + .02; u = L.u(.04)
-        L.add(dict(kind='night_card', start=L.start - .03, end=L.until, spot=L.at(.48, y + high / 2, .04), box=(.66 * u, high * r * u), behind=False, how='', sound='pop'))
-        if others: spread(L, others, .48, y + (.030 + .72 * em) / r, em, fill='soot', how='fade', flat=True)
-        p = put(L, figure, .48, y + high - .034 / r, large, .05, WIDE, 'loss' if tone == 'bad' else 'cyan', 'fade', flat=True, chill=False)
+        L.add(dict(kind='night_card', start=L.start - .03, end=L.until, spot=L.at(.5, y + high / 2, .04), box=(.66 * u, high * r * u), behind=False, how='', sound='pop'))
+        if others: spread(L, others, .5, y + (.030 + .72 * em) / r, em, fill='soot', how='fade', flat=True)
+        p = put(L, figure, .5, y + high - .034 / r, large, .05, WIDE, 'loss' if tone == 'bad' else 'cyan', 'fade', flat=True, chill=False)
         if value and text.isdigit(): p['count'] = (round(value * .35), value, .9)
         return
     if part == 'duo':
         upper, lower = (before, [chief]) if before else ([chief], after); em = fit(upper, .70, .092); eb = fit(lower, .78, .180); y = low + .045
-        spread(L, upper, .48, y, em, fill='white' if before or lower else 'cyan', glow=.3)
-        if lower: y += (.72 * eb + .010) / r; spread(L, lower, .48, y, eb, .045, fill='cyan', sound='thud')
+        spread(L, upper, .5, y, em, fill='white' if before or lower else 'cyan', glow=.3)
+        if lower: y += (.72 * eb + .010) / r; spread(L, lower, .5, y, eb, .045, fill='cyan', sound='thud')
         rest_ = after if before else []
         if rest_:                                                              # a small white chip lies askew over the blue row, as on a desk
-            ec = fit(rest_, .40, .048); wide = long_of(rest_, WIDE) * ec + .050 + (1.3 * ec if file else 0); x, c, u = .48 - .16, y + .045, L.u(.06); L.add(dict(kind='night_chip', start=rest_[0][1] - .05, end=L.until, spot=L.at(x, c, .06), box=(wide * u, 1.7 * ec * u), turn=-5, light=True, behind=False, how='', sound='pop'))
+            ec = fit(rest_, .40, .048); wide = long_of(rest_, WIDE) * ec + .050 + (1.3 * ec if file else 0); x, c, u = .5 - .16, y + .045, L.u(.06); L.add(dict(kind='night_chip', start=rest_[0][1] - .05, end=L.until, spot=L.at(x, c, .06), box=(wide * u, 1.7 * ec * u), turn=-5, light=True, behind=False, how='', sound='pop'))
             if file: picture(L, file, x - wide / 2 + .020 + .55 * ec, c + .002, 1.1 * ec, rest_[0][1] - .03, -5, .065)
             for p in spread(L, rest_, x, c + .36 * ec / r, ec, .066, fill='soot', how='fade', flat=True, left=x - wide / 2 + .025 + (1.3 * ec if file else 0)): p['turn'] = (0, 0, -5); p['spot'] = (p['spot'][0], p['spot'][1] - math.tan(math.radians(5)) * (p['spot'][0] - L.at(x, c, .066)[0]), p['spot'][2])
         return
     if part == 'script' and at:
-        em = fit(before, .60, .092); y = low + .040; text = ' '.join(w[0] for w in before); x = .48 - long_of(before, WIDE) * em / 2; swap = max(chief[1], before[-1][1] + .55)
+        em = fit(before, .60, .092); y = low + .040; text = ' '.join(w[0] for w in before); x = .5 - long_of(before, WIDE) * em / 2; swap = max(chief[1], before[-1][1] + .55)
         for w in before:                                                       # teal handwriting first, then plain white capitals
             wide = s.width(w[0].upper(), **WIDE) * em; odd = ''.join(c.upper() if n % 2 == 0 else c.lower() for n, c in enumerate(w[0])); p = L.text((odd, *w[1:]), x + wide / 2, y, min(1.12 * em, wide * 1.12 / max(.1, s.width(odd, 'dm', -.02))), .05, 'fade', font='dm', track=-.02, slant=12, fill='neon'); p.update(hue=TEAL, end=min(p['end'], swap), sound='tick'); q = put(L, w, x + wide / 2, y, em, .05, WIDE, how='fade', glow=.3); q.update(start=swap, sound=None); x += wide + .24 * em
         tail = words[at:]; ec = fit(tail, .56, .064); wide = long_of(tail, WIDE) * ec + .070 + (1.35 * ec if file else 0); c = y + .058; u = L.u(.04); start = max(L.start, tail[0][1] - .26)
-        L.add(dict(kind='night_chip', start=start, end=L.until, spot=L.at(.48, c, .04), box=(wide * u, 1.9 * ec * u), turn=0, light=False, pulled=True, behind=False, how='', sound='spin'))
-        if file: picture(L, file, .48 - wide / 2 + .032 + .5 * ec, c, 1.1 * ec, tail[0][1] + .10, 0, .05)
-        spread(L, tail, .48, c + .36 * ec / r, ec, how='fade', flat=True, chill=False, left=.48 - wide / 2 + .035 + (1.35 * ec if file else 0)); return
+        L.add(dict(kind='night_chip', start=start, end=L.until, spot=L.at(.5, c, .04), box=(wide * u, 1.9 * ec * u), turn=0, light=False, pulled=True, behind=False, how='', sound='spin'))
+        if file: picture(L, file, .5 - wide / 2 + .032 + .5 * ec, c, 1.1 * ec, tail[0][1] + .10, 0, .05)
+        spread(L, tail, .5, c + .36 * ec / r, ec, how='fade', flat=True, chill=False, left=.5 - wide / 2 + .035 + (1.35 * ec if file else 0)); return
     rows = split(words, 14); y = low + (.020 if part == 'under' else .035)          # calm: a narrow tall row, a wide one under it
     for n, row in enumerate(rows):
-        style = NARROW if not n and part != 'under' else WIDE; em = fit(row, .72, .130 if style is NARROW else .084, style); y += s.cap(style['font']) * em / r; spread(L, row, .48, y, em, style=style, glow=.3); y += .012
-    if part == 'rows' and file and len(rows) > 1: picture(L, file, .48 - .33, y - .030, .105, words[-1][1] + .05, -8)
+        style = NARROW if not n and part != 'under' else WIDE; em = fit(row, .72, .130 if style is NARROW else .084, style); y += s.cap(style['font']) * em / r; spread(L, row, .5, y, em, style=style, glow=.3); y += .012
+    if part == 'rows' and file and len(rows) > 1: picture(L, file, .5 - .33, y - .030, .105, words[-1][1] + .05, -8)
 
 
 def told(scene, page, things):
@@ -162,7 +162,7 @@ def told(scene, page, things):
     def row(group, x, y, em, fill, style=WIDE, **more): done.extend(spread(L, group, x, y, em, 0, style, fill=fill, flat=True, **more))
     if mode == 'ring':
         page.update(card=(.335, .475 * r - .145, .625, .475 * r + .145), corner=.145, things=things); rows = split(words, 14); y = .150
-        for n, group in enumerate(rows): em = fit(group, .72, .068 if not n and len(rows) > 1 else .092); y += .72 * em / r; row(group, .48, y, em, 'slate'); y += .008
+        for n, group in enumerate(rows): em = fit(group, .72, .068 if not n and len(rows) > 1 else .092); y += .72 * em / r; row(group, .5, y, em, 'slate'); y += .008
     elif mode == 'phone':
         half = split(words, 1) if len(words) > 2 else [words]; page.update(card=None, bubbles=[]); y = .375
         for n, group in enumerate(half):
@@ -176,12 +176,12 @@ def told(scene, page, things):
         n = len(page['files']); panels = min(3, max(2, n)); at = words.index(big); groups = [words[:at + 1], words[at + 1:]] if panels == 2 else [words[:at], [big], words[at + 1:]]; groups = groups + [[]] * (panels - len(groups)); y = .128; each = (.752 - .128) / panels; page['panels'] = []
         for k, group in enumerate(groups):
             em = fit(group, .70, .066); foot = y + each - .012; head = .046
-            if group: row(group, .48, y + .036, em, 'title')
+            if group: row(group, .5, y + .036, em, 'title')
             page['panels'].append((.10, (y + (head if group or k else 0)) * r, .86, foot * r, group[0][1] - .05 if group else L.start + .12 * k)); y += each
         page.update(card=page['panels'][-1][:4] if n < panels else None, corner=.012)
     else:
         page.update(card=(.16, .440 * r, .80, .712 * r), corner=.040, other=(.16, .140 * r, .80, .424 * r)); rows = split(words, 20); em = min(fit(g, .62, .064) for g in rows); y = .432 + (.36 * em - .55 * em * (len(rows) - 1)) / r
-        for group in rows: row(group, .48, y, em, 'white', shade=.9, glow=.0); y += 1.1 * em / r
+        for group in rows: row(group, .5, y, em, 'white', shade=.9, glow=.0); y += 1.1 * em / r
     page.update(told=done, hit=big[1])
 
 

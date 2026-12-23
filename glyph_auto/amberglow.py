@@ -24,7 +24,7 @@ def arrange(lines, keys, feels, wishes):
 
 
 def compose(film, lines):
-    beats, items = film['beats'], film['items']; X = .4565; found = []; turn = 0
+    beats, items = film['beats'], film['items']; X = .5; found = []; turn = 0
     for line in lines: line['on'] = line['part'] in ('photos', 'doubt'); line['chief'] = g.chief_of(line); line['thing'] = props.thing([w[0] for w in line['words']], [line['chief'][0]]); found += [line['thing']] if line['thing'] and line['thing'] not in found else []
     for on, group in g.runs(lines, 'on'):
         a, b = group[0]['start'], group[-1]['until']; heads = [l['head'] for l in group]; cx, cy, rx, ry = (sum(v) / len(heads) for v in zip(*heads)); crown = cy - 1.10 * ry; chin = cy + 1.02 * ry; open_ = a <= film['begin'] + .01; end = group[-1] is lines[-1]

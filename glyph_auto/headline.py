@@ -52,7 +52,7 @@ def block(L, words, chief, colour, behind):
     if behind: top, foot = TOP + .004, L.crown + (.044 if not after or beside else -.020)
     else: top = max(L.chin + .014, .500); foot = BOTTOM - .008
     rows = [ink(line(before)) * eb - .10 * eb if before else 0, ink(text) * em, (ink(line(after)) - .10) * ea if after and not beside else 0]; k = min(1, (foot - top) * r / sum(rows)); em, eb = em * k, eb * k; ea = ea if beside else ea * k; rows = [v * k for v in rows]
-    y = foot - (rows[1] + rows[2]) / r if behind else top + rows[0] / r; half = s.width(text, **HEAVY) * em / 2; made = []; middle = .5 if behind else .48
+    y = foot - (rows[1] + rows[2]) / r if behind else top + rows[0] / r; half = s.width(text, **HEAVY) * em / 2; made = []; middle = .5 if behind else .5
     def put(some, x, base, size, n, **more): p = L.text((line(some) if n != 1 else text, *some[0][1:]), x, base, size, z + .004 * n, 'heave', behind=behind, **HEAVY, **more); p.update(shade=.50, grain=behind, side=1 if (n + len(words)) % 2 else -1, sound='thud' if n == 1 else 'spin'); made.append(p); return p
     base = y + rows[1] / r
     if before: w = s.width(line(before), **HEAVY) * eb / 2; put(before, min(1 - EDGE - w, max((.05 if behind else WALL + .03) + w, middle - half + w + .02)), y + .10 * eb / r, eb, 0)

@@ -51,7 +51,7 @@ def draw_card(canvas, v, t, film, where):
     last = v.get('last')
     if left < .16 and not last: k *= .5 + .5 * s.clamp(left / .16); y -= .12 * (1 - s.clamp(left / .16))
     coming = next((f for f in faces if f['how'] == 'blob' and -.40 <= t - f['start'] < .75), None)
-    if coming: b = t - coming['start']; turn += 90 * s.smooth((b + .30) / .95) if not v.get('front') else 5 * math.sin(math.pi * s.clamp((b + .30) / .80)) * (1 if n % 2 else -1)
+    if coming: b = t - coming['start']; turn += 90 * s.smooth((b + .30) / .95)
     if where[3] > .001: return
     tone = _mix_tones(faces, n, at); round_ = v.get('corner', .20 * min(w, h)); canvas.translate(v['x'], y); alpha = s.clamp(a / .06) if v['start'] > 0 else 1
     if (coming or n) and not v.get('front'):                                     # thin corners that close in round the card
@@ -60,7 +60,7 @@ def draw_card(canvas, v, t, film, where):
             e = s.far_out(b / .55); reach = w / 2 * (1.55 - .33 * e); arm = .026; pen = skia.Paint(Color=_c((.42, .43, .40), .9 * s.clamp(b / .12) * s.clamp(left / .1)), AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=.0022)
             for sx in (-1, 1):
                 for sy in (-1, 1): path = skia.Path(); path.moveTo(sx * reach, sy * (reach - arm)); path.lineTo(sx * reach, sy * reach); path.lineTo(sx * (reach - arm), sy * reach); canvas.drawPath(path, pen)
-    canvas.scale(max(.01, k), max(.01, k * grow)); canvas.save(); canvas.rotate(turn); box = _round((-w / 2, -h / 2, w / 2, h / 2), round_); middle, edge = tone; canvas.drawRRect(box, skia.Paint(AntiAlias=True, Alphaf=alpha, Shader=skia.GradientShader.MakeRadial((0, .04 * h), .60 * max(w, h), [_c(middle), _c(_mix(middle, edge, .45)), _c(edge)], [0, .46, 1]))); canvas.restore()
+    turn = 0 if v.get('front') else turn; canvas.scale(max(.01, k), max(.01, k * grow)); canvas.save(); canvas.rotate(turn); box = _round((-w / 2, -h / 2, w / 2, h / 2), round_); middle, edge = tone; canvas.drawRRect(box, skia.Paint(AntiAlias=True, Alphaf=alpha, Shader=skia.GradientShader.MakeRadial((0, .04 * h), .60 * max(w, h), [_c(middle), _c(_mix(middle, edge, .45)), _c(edge)], [0, .46, 1]))); canvas.restore()
     if v.get('file') and grow > .6:
         x0, y0, x1, y1 = v['picture']; image = s._image(v['file']); z = max((x1 - x0) / image.width(), (y1 - y0) / image.height()); near = 1.10 - .10 * s.far_out(a / .8) + .010 * a; canvas.save(); canvas.clipRRect(_round((x0, y0, x1, y1), .036), skia.ClipOp.kIntersect, True); canvas.translate((x0 + x1) / 2, (y0 + y1) / 2); canvas.scale(z * near, z * near); canvas.drawImage(image, -image.width() / 2, -image.height() / 2, _smooth(), skia.Paint(AntiAlias=True, Alphaf=s.smooth((a - .10) / .14))); canvas.restore()
     show = s.smooth((a - .08) / .14) if faces[0]['how'] in ('turn', '', 'grow') and v['start'] > 0 else 1; _words(canvas, face, t, show)

@@ -53,7 +53,7 @@ def rows_of(words, chief):
     lead = even(words[:at], 20, 2); return [*lead, words[at:]], [*[False] * len(lead), True]
 
 
-def put(L, words, chief, y, middle=.48, room=.70, most=(.066, .094), low=.745):
+def put(L, words, chief, y, middle=.5, room=.70, most=(.066, .094), low=.745):
     """The rows, close under each other; every word slips up from below right, and at the end the letters shrink away one after the other."""
     rows, hot = rows_of(words, chief); size = []; k = 1
     for n, row in enumerate(rows): em = (most[1] if hot[n] or n == len(rows) - 1 else most[0]) if len(rows) > 1 else most[1] * .92; size.append(min(em, room / (sum(s.width(w[0], **WHITE) for w in row) + .20 * (len(row) - 1))))
@@ -79,8 +79,8 @@ def stage(L, part, key, rest, tone, i, mates=()):
         return
     if part in ('card', 'follow'):
         file = '' if part == 'follow' else props.thing([w[0] for w in words]) or ''; y = put(L, words, chief or max(words, key=lambda w: len(w[0])), low, most=(.052, .072), low=min(.70, low + .078))[1]; at = next((w[1] for w in words if plain(w[0]) in FOLLOW), words[0][1])
-        L.add(dict(kind='simple_card', start=L.start, end=L.until, spot=L.at(.48, y + .022 + .066, .04), box=(.70 * u, .225 * u), file=file, press=min(L.until - .25, at + .55) if part == 'follow' else None, behind=False, how='', sound='pop')); return
-    if part == 'bars': y = put(L, words, chief or max(words, key=lambda w: len(w[0])), low, low=low + .100)[1]; L.add(dict(kind='simple_bars', start=max(0, L.start - .05), end=L.until, spot=L.at(.48, max(y + .055, low + .150), .05), box=(.80 * u, .150 * u), seed=i, behind=False, how='', sound='spin')); return
+        L.add(dict(kind='simple_card', start=L.start, end=L.until, spot=L.at(.5, y + .022 + .066, .04), box=(.70 * u, .225 * u), file=file, press=min(L.until - .25, at + .55) if part == 'follow' else None, behind=False, how='', sound='pop')); return
+    if part == 'bars': y = put(L, words, chief or max(words, key=lambda w: len(w[0])), low, low=low + .100)[1]; L.add(dict(kind='simple_bars', start=max(0, L.start - .05), end=L.until, spot=L.at(.5, max(y + .055, low + .150), .05), box=(.80 * u, .150 * u), seed=i, behind=False, how='', sound='spin')); return
     put(L, words, chief, low, low=min(.745, low + .125))
 
 

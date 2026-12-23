@@ -69,7 +69,7 @@ def stack(L, words, chief, top=None, look=LOOK, fill='glass', slant=10):
     pitch = [0] + [(.60 if b[0] != 'small' else .80) * b[5] + (.10 if a[0] == 'pink' else .02) * a[5] for a, b in zip(made, made[1:])]; first = made[0][5] * s.cap(made[0][3]); high = (first + sum(pitch)) / L.ratio; top = top or max(L.chin + .025, MIDDLE - high * .5); k = min(1, (BOTTOM - .01 - top) / high); y = top + k * first / L.ratio
     swing = iter((-.075, .070, -.050, .060, -.04))
     for n, (kind, text, some, font, track, em) in enumerate(made):
-        em *= k; y += k * pitch[n] / L.ratio; half = s.width(text, font, track) * em / 2; x = .49 if half > .33 else min(.88 - half, max(.07 + half, .48 + (next(swing) if kind == 'small' else 0)))
+        em *= k; y += k * pitch[n] / L.ratio; half = s.width(text, font, track) * em / 2; x = .49 if half > .33 else min(.88 - half, max(.07 + half, .5 + (next(swing) if kind == 'small' else 0)))
         p = L.text((text.lower() if kind == 'pink' else text, *some[0][1:]), x, y, em, .05 + (.012 if kind == 'pink' else .002 * n), 'dash', font=font, track=track, fill=fill if kind == 'pink' else 'white', slant=slant if kind == 'pink' else 0); p.update(shade=.40, sound='spin')
         if kind == 'pink': p['long'] = s.width(text.lower(), font, track)
     return made

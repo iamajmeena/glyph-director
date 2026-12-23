@@ -11,8 +11,8 @@ PARTS = {'stack': ('low', .84, .52, .40), 'hero': ('top', .78, .50, .51), 'swing
 NEEDS_WORD = ('hero', 'wave', 'cone', 'grow', 'side', 'pair', 'block', 'ellipse')
 TONES, DEEP, BEHIND, LOUD = {'bad': 'red', '': 'gold'}, ('hero', 'wave', 'grow'), ('hero', 'wave', 'cone'), ('hero', 'wave', 'grow', 'cone')
 SOUNDS = {'hero': 'back', 'wave': 'roll', 'cone': 'dots', 'ribbon': 'draw', 'ellipse': 'draw', 'block': 'prop', 'grow': 'loud', 'pair': 'loud'}   # see sounds.ROLES; bad news gets the deep dive
-LEFT, RIGHT, TOP, BOTTOM = .045, .865, .140, .750                        # the part of a tall frame that Instagram leaves free
-EDGE = 1 - RIGHT                                                         # words that stand in the middle keep this much on BOTH sides: smaller, never pushed aside or tilted because of the free part
+LEFT, RIGHT, TOP, BOTTOM = .045, .955, .140, .750                        # the same edge left and right: Instagram's buttons never push words aside (owner, 23 Dec 2026)
+EDGE = .135                                                              # words that stand in the middle keep this much on BOTH sides: smaller, never pushed aside or tilted because of the free part
 WALL = .045                                                               # huge words BEHIND the speaker are scenery: they run almost from edge to edge (the owner: a wide side margin squeezes them)
 CENTRED = ('stack', 'hero', 'swing', 'halo', 'smile', 'tilt', 'wave', 'grow', 'ellipse')
 
@@ -308,14 +308,14 @@ def rescue(scene, edit, lines):
         t, view, _ = seen[-1]; points = [q for v in seen for q in v[2]]; x0, x1, y0, y1 = min(q[0] for q in points), max(q[0] for q in points), min(q[1] for q in points), max(q[1] for q in points); boxes = during(edit.get('track') or [], t - .3, t + .3); rooms = [(TOP, .755)]
         if boxes:
             cx, cy, rx, ry = head(typical(boxes)); top, foot = (s.on_screen((cx, (cy + n * ry) * ratio, 0), view, ratio)[1] for n in (-1, 1)); rooms = [(max(TOP, foot + .02), .755), (TOP, min(.70, top - .015))]
-        wide, high = max(.01, x1 - x0), max(.01, y1 - y0); fit = lambda r: min(1, (.89 - LEFT) / wide, max(0, r[1] - r[0]) / high); mid = ((x0 + x1) / 2, (y0 + y1) / 2); before = [dict(p) for p in group]
+        wide, high = max(.01, x1 - x0), max(.01, y1 - y0); fit = lambda r: min(1, (RIGHT - LEFT) / wide, max(0, r[1] - r[0]) / high); mid = ((x0 + x1) / 2, (y0 + y1) / 2); before = [dict(p) for p in group]
         cost = lambda some: sum(3 if 'face' in w[1] else 1 for w in some)          # a word on the face is worse than one near the edge
         ways = sorted(rooms, key=lambda r: -(fit(r) + (.12 if r is rooms[0] else 0)))
         if boxes and any('face' in w[1] for w in bad): ways.append((TOP, max(TOP + .10, min(cy - .55 * ry, TOP + .16))))          # no room at all: over the hair, never over the mouth
         for n, room in enumerate(ways):
             k = fit(room)
             if k < .22: continue
-            x = min(.89 - k * wide / 2, max(LEFT + k * wide / 2, mid[0])); y = min(room[1] - k * high / 2, max(room[0] + k * high / 2, mid[1]))
+            x = min(RIGHT - k * wide / 2, max(LEFT + k * wide / 2, .5 if abs(mid[0] - .5) < .07 else mid[0])); y = min(room[1] - k * high / 2, max(room[0] + k * high / 2, mid[1]))
             for p in group:
                 here = s.on_screen(p['spot'], view, ratio); near = s.on_screen((p['spot'][0] + .01, p['spot'][1], p['spot'][2]), view, ratio)[0] - here[0] or .01; to = (x + (here[0] - mid[0]) * k, y + (here[1] - mid[1]) * k)
                 p['spot'] = (p['spot'][0] + (to[0] - here[0]) * .01 / near, p['spot'][1] + (to[1] - here[1]) * ratio * .01 / near, p['spot'][2])
@@ -342,7 +342,7 @@ def faults(scene, edit):
         points = [(q.x() / size[0], q.y() / size[1]) for q in points]; seen.add((p['start'], p['text']))
         if not points: continue
         x0, x1, y0, y1 = min(q[0] for q in points), max(q[0] for q in points), min(q[1] for q in points), max(q[1] for q in points)
-        left, right = (.012, .988) if p['behind'] and (p['font'] == 'tall' or p.get('grain')) else (LEFT - .03, .905)
+        left, right = (.012, .988) if p['behind'] and (p['font'] == 'tall' or p.get('grain')) else (LEFT - .03, 1 - LEFT + .03)
         if p['behind'] and y1 < .42: left, right = min(left, .03), max(right, .96)                  # Instagram's buttons stand lower down
         if x0 < left or x1 > right or y0 < TOP - .035 or y1 > .772: result.append((p['start'], f'"{p["text"]}" leaves the free part of the frame ({x0:.2f}-{x1:.2f}, {y0:.2f}-{y1:.2f})'))
         boxes = during(edit.get('track') or [], t - .15, t + .15) if edit.get('track') else []

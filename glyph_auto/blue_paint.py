@@ -65,14 +65,14 @@ def _kick(v, t): return max([math.exp(-6 * (t - k)) * math.sin(20 * (t - k)) for
 def draw_tile(canvas, v, t, film, where):
     """A small dark blue tile with a seal, a little turned."""
     import skia
-    a, left = t - v['start'], v['end'] - t; q = max(0, s.back(a / .42)) * s.clamp(left / .12); one = v['one']; canvas.translate(v['x'], v['y'] + .006 * math.sin(1.7 * t)); canvas.rotate(v['turn'] + 50 * (1 - s.far_out(a / .5)) + 16 * _kick(v, t)); canvas.scale(max(.01, q), max(.01, q)); box = _round((-one, -one, one, one), .42 * one)
+    a, left = t - v['start'], v['end'] - t; q = max(0, s.back(a / .42)) * s.clamp(left / .12); one = v['one']; canvas.translate(v['x'], v['y'] + .006 * math.sin(1.7 * t)); canvas.scale(1 + .10 * _kick(v, t), 1 + .10 * _kick(v, t)); canvas.scale(max(.01, q), max(.01, q)); box = _round((-one, -one, one, one), .42 * one)
     canvas.drawRRect(box, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeLinear([(-one, -one), (one, one)], [_c((.05, .20, .50)), _c((.02, .08, .26))]))); canvas.drawRRect(box, _pen((.55, .82, 1), .8, .0042)); _seal(canvas, .42 * one, .42 * one, .27 * one)
 
 
 def draw_key(canvas, v, t, film, where):
     """A thin glowing pill with an arrow."""
     import skia
-    a, left = t - v['start'], v['end'] - t; q = max(0, s.back(a / .42)) * s.clamp(left / .12); canvas.translate(v['x'] - .10 * (1 - s.far_out(a / .5)), v['y'] - .006 * math.sin(1.5 * t + 1)); canvas.scale(max(.01, q), max(.01, q)); canvas.rotate(-9 * _kick(v, t)); w, h = .078, .034; box = _round((-w, -h, w, h), h)
+    a, left = t - v['start'], v['end'] - t; q = max(0, s.back(a / .42)) * s.clamp(left / .12); canvas.translate(v['x'] - .10 * (1 - s.far_out(a / .5)), v['y'] - .006 * math.sin(1.5 * t + 1)); canvas.scale(max(.01, q), max(.01, q)); canvas.scale(1 + .06 * _kick(v, t), 1 + .06 * _kick(v, t)); w, h = .078, .034; box = _round((-w, -h, w, h), h)
     canvas.drawRRect(box, _pen(SKY, .55, .012, MaskFilter=_blur(.008))); canvas.drawRRect(box, _pen((.04, .22, .52), .85)); canvas.drawRRect(box, _pen((.45, .88, 1), 1, .0045)); x, y, o = .036, 0, .012; canvas.drawLine(x - o, y + o, x + o, y - o, _pen(WHITE, 1, .005)); canvas.drawLine(x - .4 * o, y - o, x + o, y - o, _pen(WHITE, 1, .005)); canvas.drawLine(x + o, y - o, x + o, y + .4 * o, _pen(WHITE, 1, .005))
 
 
