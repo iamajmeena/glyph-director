@@ -600,6 +600,7 @@ def paint(canvas, scene, t, size, plate, footage, person, cover=None, moving=Fal
     import skia
     whole_ = next((p for p in scene['pieces'] if p['kind'] in ('set', 'page', 'shot') and p['start'] <= t < p['end']), None)
     hung = next((p for p in scene['pieces'] if p['kind'] == 'hung' and p['start'] <= t < p['end']), None)
+    if hung and hung.get('by') == 'stages': from .stages_paint import draw_page; return draw_page(canvas, hung, t, footage, size, person)
     if hung and hung.get('by') == 'clean': from .clean_paint import draw_page; return draw_page(canvas, hung, t, footage, size)
     if hung and hung.get('by') == 'flash': from .flash_paint import draw_page; return draw_page(canvas, hung, t, footage, size, person)
     if hung and hung.get('by') == 'ink': from .ink_paint import draw_page; return draw_page(canvas, hung, t, footage, size)

@@ -219,7 +219,7 @@ def build(edit, touches=lambda a, b: {}, look=None):
             'scene_id': f'scene_{i + 1:04d}', 'caption_id': f'scene_{i + 1:04d}_r1', 'row': 0, 'shot': part, 'start_frame': start + ctx['timeline_start'], 'end_frame': max(start + 2, round(until * fps)) + ctx['timeline_start'], 'scene': {'behind': part in look.BEHIND, 'length': 1, 'elements': [{'hero_index': 0, 'word_frames': [[round(line[key or 0][1] * fps) - start, round(line[key or 0][2] * fps) - start]]}], 'effect': {k: v for k, v in (('mood', 'mono' if feels[i] == 'bad' else ''), ('opening', 'flash' if wish.get('opening') else '')) if v}}})
     if getattr(look, 'FULL_WISHES', False): scene['wishes'] = edit['lines']
     if hasattr(look, 'finish'): look.finish(scene, clips, finish)
-    if edit.get('style') != 'youtube': rescue(scene, edit, lines)
+    if edit.get('style') != 'youtube' and not any(p.get('by') == 'stages' for p in scene['pieces']): rescue(scene, edit, lines)
     scene['own'] = edit.get('grade') != 'style'; scene['lit'] = []             # the owner: the video keeps its own colours; the light of the style comes only for a moment, where the line means something bad
     for a, b in scene['bad']:
         if not scene['lit'] or a - scene['lit'][-1][1] > 4: scene['lit'].append((a, min(b, a + 2.4)))
@@ -238,8 +238,9 @@ def card_shape(file):
 
 def small_sounds(scene, clips, fps):
     """Every piece that moves names its own quiet sound (sounds.SMALL): clip['small'] = [(seconds, role)]."""
+    whole = [v for p in scene['pieces'] if p.get('by') == 'stages' for v in p['beats']]          # one film for the whole reel: every beat belongs to the line that runs then
     for clip, (begin, _, _), after in zip(clips, scene['keys'], [k[0] for k in scene['keys'][1:]] + [1e9]):
-        clip['small'] = []; seen = set()
+        clip['small'] = [v for v in whole if (begin <= v[0] or clip is clips[0]) and v[0] < after]; seen = set()
         for p in sorted((p for p in scene['pieces'] if begin <= p['start'] + .04 < after), key=lambda p: p['start']):
             role = p.get('sound') or ({'orbit': 'spin', 'dash': 'spin', 'dash-': 'spin', 'sweep': 'spin', 'sweep-': 'spin', 'drop': 'tick', 'spring': None, 'hop': 'tick', 'mist': 'tick', 'glide': 'spin', 'flip': 'spin', 'wave': 'spin', 'slide': 'spin', 'letters': 'spin', 'box': 'tick', 'fly': 'tick', 'write': 'write' if p.get('font') == 'script' else 'tick', 'type': 'keys', 'in': 'spin'}.get(p['how']) if p['kind'] == 'word' else {'line': 'draw', 'plate': 'pop', 'cone': 'pour', 'strip': 'paper', 'card': 'pop', 'cracks': 'crack', 'pill': 'pop', 'arrow': 'draw', 'stars': 'ping', 'slab': 'spin', 'squares': 'glitch', 'tag': 'pop', 'label': 'pop', 'hill': 'pop', 'glass': 'spin', 'set': {'sheet': 'paper', 'frame': 'switch', 'photo': 'spin', 'screen': 'click', 'void': 'glitch', 'ribbon': 'spin'}.get(p.get('set')), 'star': 'wipe', 'pixels': 'spin' if p.get('mode') == 'run' else None}.get(p['kind']))
             if not role:
@@ -329,6 +330,7 @@ def rescue(scene, edit, lines):
 def faults(scene, edit):
     """[(seconds, what)]: words that stand on the face or outside the free part of the frame once they have settled. Words that travel out with the camera are meant to."""
     if edit.get('style') == 'youtube': from .youtube import faults as own; return own(scene, edit)
+    if any(p.get('by') == 'stages' for p in scene['pieces']): from .stages import faults as own; return own(scene, edit)
     ctx = edit['context']; ratio = ctx['height'] / ctx['width']; size = (900, round(900 * ratio)); result, seen = [], set()
     for p in scene['pieces']:
         if p['kind'] != 'word' or (p['start'], p['text']) in seen: continue

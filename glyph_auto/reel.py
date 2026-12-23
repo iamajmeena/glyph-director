@@ -9,7 +9,7 @@ The edit file is the place to be creative: a person or an assistant corrects wor
 the camera of every line, and adds pictures and b-roll. Everything left out is chosen by the style."""
 import argparse, json, re, sys
 from pathlib import Path
-from . import amber, brush, camera, cards, cast, shade, fresh, gild, clean, crimson, curtain, flash, headline, silk, night, ink, tutorial, simple, minimal, youtube, lime, mixing, neon, noir, orbit, podcast, own_video, paper, room_video, sounds, sunny
+from . import amber, amberglow, blue, brush, camera, cards, cast, shade, fresh, gild, clean, crimson, curtain, flash, headline, silk, night, ink, tutorial, simple, minimal, youtube, lime, mixing, neon, noir, orbit, podcast, own_video, paper, room_video, sounds, spot, studio, sunny
 from .captions import CaptionError, Word, fps_fraction
 from .meaning import FEELS, marks
 from .scenes import Options
@@ -76,7 +76,7 @@ def check(edit):
         for text, start, end in line['words']:
             if not str(text).strip() or not before - .001 <= start < end: raise CaptionError(f'Line {n}: the word "{text}" is empty or its time is not after the word before it.')
             before = start
-        for field, known in (('part', {**amber.PARTS, **curtain.PARTS, **neon.PARTS, **orbit.PARTS, **lime.PARTS, **paper.PARTS, **crimson.PARTS, **brush.PARTS, **noir.PARTS, **podcast.PARTS, **sunny.PARTS, **clean.PARTS, **flash.PARTS, **headline.PARTS, **silk.PARTS, **night.PARTS, **ink.PARTS, **tutorial.PARTS, **simple.PARTS, **minimal.PARTS, **youtube.PARTS, **cast.PARTS, **shade.PARTS, **fresh.PARTS, **gild.PARTS}), ('shape', mixing.SHAPES), ('place', PLACES), ('shot', SHOTS)):
+        for field, known in (('part', {**amber.PARTS, **curtain.PARTS, **neon.PARTS, **orbit.PARTS, **lime.PARTS, **paper.PARTS, **crimson.PARTS, **brush.PARTS, **noir.PARTS, **podcast.PARTS, **sunny.PARTS, **clean.PARTS, **flash.PARTS, **headline.PARTS, **silk.PARTS, **night.PARTS, **ink.PARTS, **tutorial.PARTS, **simple.PARTS, **minimal.PARTS, **youtube.PARTS, **cast.PARTS, **shade.PARTS, **fresh.PARTS, **gild.PARTS, **studio.PARTS, **spot.PARTS, **blue.PARTS, **amberglow.PARTS}), ('shape', mixing.SHAPES), ('place', PLACES), ('shot', SHOTS)):
             if line.get(field) and line[field] not in known and not (field == 'shape' and (line['shape'] in mixing.BACK or line['shape'] in amber.PARTS or line['shape'] in curtain.PARTS)): raise CaptionError(f'Line {n}: unknown {field} "{line[field]}". Choose one of: {", ".join(known)}')
         for field, known in EFFECTS.items():
             if line.get(field, '') not in known: raise CaptionError(f'Line {n}: unknown {field} "{line[field]}". Choose one of: {", ".join(filter(None, known))}')
@@ -116,7 +116,7 @@ def scene_of(edit, free=False):
     if free: edit = {**edit, 'lines': [{k: v for k, v in line.items() if k in ('words', 'key', 'feel', 'pictures')} for line in edit['lines']]}
     from .reading import readable
     edit = readable(edit); ctx, last = edit['context'], edit['lines'][-1]['words'][-1][2]          # whole sentences that stay long enough to be read
-    return {'red': curtain, 'neon': neon, 'orbit': orbit, 'lime': lime, 'paper': paper, 'crimson': crimson, 'brush': brush, 'noir': noir, 'podcast': podcast, 'sunny': sunny, 'clean': clean, 'flash': flash, 'headline': headline, 'silk': silk, 'night': night, 'ink': ink, 'tutorial': tutorial, 'simple': simple, 'minimal': minimal, 'youtube': youtube, 'cast': cast, 'silhouette': shade, 'fresh': fresh, 'gold': gild}.get(edit['style'], amber).build(edit, room_video.study(edit['video'], edit.get('start', 0), last, ctx['height'] / ctx['width']))
+    return {'red': curtain, 'neon': neon, 'orbit': orbit, 'lime': lime, 'paper': paper, 'crimson': crimson, 'brush': brush, 'noir': noir, 'podcast': podcast, 'sunny': sunny, 'clean': clean, 'flash': flash, 'headline': headline, 'silk': silk, 'night': night, 'ink': ink, 'tutorial': tutorial, 'simple': simple, 'minimal': minimal, 'youtube': youtube, 'cast': cast, 'silhouette': shade, 'fresh': fresh, 'gold': gild, 'studio': studio, 'spot': spot, 'blue': blue, 'amberglow': amberglow}.get(edit['style'], amber).build(edit, room_video.study(edit['video'], edit.get('start', 0), last, ctx['height'] / ctx['width']))
 
 
 def extras(edit, clips):
