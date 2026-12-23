@@ -41,7 +41,7 @@ def phrases(lines):
 
 def readable(edit):
     """The same edit with whole sentences, whose words are all there when the sentence begins. "reading": "spoken" in the edit brings every word only when it is said."""
-    if edit.get('reading') == 'spoken' or edit.get('style') == 'youtube' or edit.get('settled'): return edit
+    if edit.get('reading') == 'spoken' or edit.get('style') in ('youtube', 'amber') or edit.get('settled'): return edit
     lines = []
     for line in edit['lines'] if edit.get('phrased') else phrases(edit['lines']):
         first = line['words'][0][1]; lines.append({**line, 'words': [[w, round(min(a, first + FLOW * n), 3), max(b, round(min(a, first + FLOW * n), 3) + .05)] for n, (w, a, b) in enumerate(line['words'])]})

@@ -461,13 +461,13 @@ def draw_plate(canvas, piece, t, view, size, focus):
     import skia
     a = t - piece['start']
     if a < 0 or t >= piece['end']: return
-    x, y, z = piece['spot']; r = piece['size']; late = a - piece['roll']; p = smooth(late / .30) if late > 0 else 0; star = p > .5
-    if piece['roll'] and piece.get('to') and late > 0: x, y = x + (piece['to'][0] - x) * p, y + (piece['to'][1] - y) * p - .10 * math.sin(math.pi * p)
+    x, y, z = piece['spot']; r = piece['size']; late = a - piece['roll'] if piece['roll'] else -1; p = smooth(late / .30) if late > 0 else 0; star = p > .5
+    if piece['roll'] and piece.get('to') and late > 0: x, y = x + (piece['to'][0] - x) * p, y + (piece['to'][1] - y) * p - piece.get('arc', .10) * math.sin(math.pi * p)
     arrive = far_out(a / .26); lean = -5 + 5 * math.sin(1.9 * a) + 200 * p * (0 if p >= 1 else 1); m = _plane(piece, view, size, (0, 0, lean if late > 0 and p < 1 else -5 + 5 * math.sin(1.9 * a)), (x, y + .35 * (1 - arrive), z + .35 * (1 - arrive)))
     if m is None: return
     path = skia.Path()
     if star:
-        for i in range(10): q = math.pi * i / 5; k = 1.5 * r * (1 if i % 2 == 0 else .50); (path.moveTo if not i else path.lineTo)(k * math.sin(q), -k * math.cos(q))
+        for i in range(10): q = math.pi * i / 5; k = piece.get('point', 1.5) * r * (1 if i % 2 == 0 else .50); (path.moveTo if not i else path.lineTo)(k * math.sin(q), -k * math.cos(q))
         path.close()
     else: path.addRect(skia.Rect.MakeLTRB(-r, -r, r, r))
     canvas.save(); canvas.concat(m); canvas.drawPath(path, skia.Paint(Color=_colour((1, .55, .02), .55), AntiAlias=True, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, .16 * r + .15 * (1 - arrive))))

@@ -187,6 +187,7 @@ def curve(points, steps=14):
 def build(edit, touches=lambda a, b: {}, look=None):
     """look: the module of another style with the same names as this one (curtain.py). The whole reel as one scene description for space.frame, and one plain clip per line for sounds and checks."""
     import sys
+    if look is None: from . import amber_room; return amber_room.build(edit, touches)          # Amber Studio itself; the code below serves the styles that grew out of it
     from .captions import Word
     from . import cards, mixing
     look = look or sys.modules[__name__]; cards.dress(edit); accent = mixing.EDITS.get(edit.get('style'), {}).get('accent') or '#FFB52E'; rim = tuple(int(accent[n:n + 2], 16) / 255 for n in (1, 3, 5))

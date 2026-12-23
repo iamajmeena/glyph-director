@@ -60,7 +60,7 @@ def plan(video, style, language='hi', start=0, seconds=own_video.LONGEST, progre
         key = next((i for i, w in enumerate(part) if w.text.strip('.,!?').lower() == hero.strip('.,!?').lower()), None)
         edit['lines'].append({'words': [[w.text, round(w.start, 3), round(w.end, 3)] for w in part], 'key': key, **({'part': first['part'], 'scene': first['opens']} if 'part' in first else {'shape': first['shape'], 'place': first['place']}), 'shot': first['shot']})
     for line, feel in zip(edit['lines'], marks([[w[0] for w in line['words']] for line in edit['lines']])): line['feel'] = feel      # a first guess from single words; correct it from the meaning
-    if in_room(edit) and style != 'youtube':                                    # short lines become whole sentences first, then the style chooses what each looks like
+    if in_room(edit) and style not in ('youtube', 'amber'):                                    # short lines become whole sentences first, then the style chooses what each looks like
         from .reading import phrases
         edit['lines'] = phrases([{k: v for k, v in line.items() if k in ('words', 'key', 'feel')} for line in edit['lines']]); edit['phrased'] = True
         for line, clip in zip(edit['lines'], scene_of(edit)[1]): line.update(part=clip['part'], scene=clip['opens'])

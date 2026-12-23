@@ -1,8 +1,8 @@
 """Amber Studio in the 3D room: every word shown, off the face, inside the free part of the frame, and it moves like the reel."""
-import json, tempfile, unittest
+import json, math, tempfile, unittest
 from pathlib import Path
 import numpy as np
-from glyph_auto import amber, cards, space
+from glyph_auto import amber, amber_room, cards, space
 from glyph_auto.meaning import feel, marks
 
 LINES = ['to iska main', 'ek exact solution', 'aapko batata hoon', 'pichhli reel mein maine', 'timeline ko smooth', 'render cache delete kar diye', 'aur aapko', 'storage ki wajah se', 'aapki original file', 'yeh wahan par dikhega', 'agle hafte milte hain', 'bilkul free template']
@@ -34,12 +34,39 @@ class Amber(unittest.TestCase):
 
     def test_scenes_hold_several_texts_in_different_places(self):
         _, clips = amber.build(edit()); scenes = []
-        for c in clips: scenes.append([]) if c['opens'] else None; scenes[-1].append(amber.PARTS[c['part']][0])
-        self.assertTrue(any(len(z) > 1 for z in scenes)); self.assertTrue(all(len(set(z)) == len(z) for z in scenes)); self.assertGreaterEqual(len({c['part'] for c in clips}), 6)
+        for c in clips: scenes.append([]) if c['opens'] else None; scenes[-1].append(c['part'])
+        self.assertTrue(any(len(set(z)) > 2 for z in scenes)); self.assertGreaterEqual(len({c['part'] for c in clips}), 7); self.assertEqual(clips[0]['part'], 'stack')
+        for z in scenes: self.assertTrue(all(z.count(p) < 2 or p in (*amber_room.JOIN, 'smile') for p in z), z)          # a design comes once in a scene; only a curve or a stack may be continued
 
-    def test_bad_news_is_red_and_the_room_grey(self):
-        scene, clips = amber.build(edit()); word = next(p for p in scene['pieces'] if p['kind'] == 'word' and p['text'] == 'DELETE'); self.assertEqual(word['fill'], 'red'); self.assertTrue(any(a <= word['start'] < b for a, b in scene['bad'])); self.assertLess(sum(b - a for a, b in scene['bad']), 8)
+    def test_only_white_ice_gold_and_orange(self):
+        """The reel has no red and never turns grey (the owner, 23 Dec 2026: the original and ours differ a lot)."""
+        scene, _ = amber.build(edit()); self.assertEqual(scene['bad'], []); self.assertLessEqual({p['fill'] for p in scene['pieces'] if p['kind'] == 'word'}, {'white', 'ice', 'gold', 'orange'})
         self.assertEqual(feel(['render', 'cache', 'delete'])[0], 'bad'); self.assertLessEqual(sum(map(bool, marks([l.split() for l in LINES]))), 7)
+
+    def test_the_camera_starts_near_and_draws_back(self):
+        """Never wider than filmed; inside a scene it only goes back, and what already stands there is not cut."""
+        for face in ((.40, .20, .67, .42), (.42, .17, .60, .30)):
+            scene, clips = amber.build(edit(face)); before = None
+            for (_, view, _), c in zip(scene['keys'], clips): self.assertGreaterEqual(view[0], 1); self.assertTrue(c['opens'] or view[0] <= before + .001); before = view[0]
+            self.assertTrue(any(v[0] > 1.15 for _, v, _ in scene['keys']))
+
+    def test_the_opening_can_be_read(self):
+        e = edit(); shift = .35
+        for n, l in enumerate(e['lines']): l['words'] = [[w, round(max(0, a - (shift if n else .1)), 2), round(b - (shift if n else .1), 2)] for w, a, b in l['words']]
+        scene, clips = amber.build(e); some = [p for p in scene['pieces'] if p['kind'] == 'word'][:3]; self.assertEqual(clips[0]['part'], 'stack')
+        for p in some: self.assertGreater(p['end'] - p['start'], .65)
+
+    def test_two_words_can_be_the_big_one(self):
+        for part in ('hero', 'wave', 'grow'):
+            scene, _ = amber.build(edit(**{'ek exact solution': {'part': part, 'scene': True, 'key': 1, 'span': 2}})); self.assertIn('EXACT SOLUTION', [p['text'] for p in scene['pieces'] if p['kind'] == 'word'])
+
+    def test_two_phrases_on_one_curve_do_not_touch(self):
+        e = edit(); e['lines'] = [{**l, 'part': 'cone' if n % 3 == 0 else 'swing', 'scene': n % 3 == 0} for n, l in enumerate(e['lines'])]; scene, _ = amber.build(e); curves = {}
+        for p in scene['pieces']:
+            if p.get('circle'): curves.setdefault((round(p['end'], 2), p['size']), []).append(p)
+        for some in curves.values():
+            self.assertEqual(len({(p['spot'], p['circle'][0]) for p in some}), 1); some.sort(key=lambda p: p['circle'][1])
+            for a, b in zip(some, some[1:]): self.assertGreater(math.radians(b['circle'][1] - a['circle'][1]) * a['circle'][0], (space.width(a['text'], 'bold', -.045) * a['size'] + space.width(b['text'], 'bold', -.045) * b['size']) / 2)
 
     def test_the_camera_never_shows_where_an_arm_was_cut_off(self):
         scene, _ = amber.build(edit(), lambda a, b: {'left': True, 'right': True})

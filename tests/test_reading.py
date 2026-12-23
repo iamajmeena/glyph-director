@@ -7,7 +7,7 @@ from test_amber import LINES, edit
 
 class Reading(unittest.TestCase):
     def test_short_lines_become_sentences_that_stand(self):
-        lines = readable(edit())['lines']; self.assertLess(len(lines), len(LINES)); starts = [l['words'][0][1] for l in lines]
+        lines = readable({**edit(), 'style': 'night'})['lines']; self.assertLess(len(lines), len(LINES)); starts = [l['words'][0][1] for l in lines]
         self.assertEqual(' '.join(w[0] for l in lines for w in l['words']), ' '.join(LINES)); self.assertGreater(sorted(b - a for a, b in zip(starts, starts[1:]))[len(starts) // 2], 1.5)
         for l in lines: self.assertLessEqual(len(l['words']), WORDS); self.assertLess(l['words'][-1][1] - l['words'][0][1], .6)
 
