@@ -1,6 +1,6 @@
 # Glyph Director
 
-by Ajay K Meena. Private repository, not for sharing. All rights reserved.
+by Ajay K Meena.
 
 A skill for Claude Code that edits a talking-head video in one go: words behind the speaker, readable captions, pictures, camera and sounds, in 30 styles: reels (9:16), wide YouTube videos and documentaries (16:9). It works on the video file; no editing software is needed.
 
